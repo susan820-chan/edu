@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UbD 逆向設計 10 分申論記憶神器｜演算法的俘虜？</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Noto Sans TC 與 Inter 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 3D 閃卡翻轉效果樣式 */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* 挖空文字互動樣式 */
+        .cloze-blank {
+            display: inline-block;
+            padding: 2px 8px;
+            margin: 0 2px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            font-weight: 700;
+        }
+        .cloze-hidden {
+            background-color: #e2e8f0;
+            color: transparent;
+            border-bottom: 2px dashed #6366f1;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
+        }
+        .cloze-hidden:hover {
+            background-color: #cbd5e1;
+        }
+        .cloze-revealed {
+            background-color: #eef2ff;
+            color: #4338ca;
+            border-bottom: 2px solid #6366f1;
+        }
+
+        /* 隱藏捲軸但保留滾動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- 頂部導覽列與標題區 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-indigo-100 text-indigo-700">10分申論骨幹</span>
+                        <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700">國中八年級・健教＋資訊</span>
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-black text-slate-900 mt-1 tracking-tight">
+                        【演算法的俘虜？】UbD 逆向設計記憶神器
+                    </h1>
+                </div>
+                
+                <!-- 記憶熟練度儀表 -->
+                <div class="flex items-center gap-3 bg-slate-100 px-3.5 py-2 rounded-xl border border-slate-200 self-start sm:self-auto">
+                    <div class="text-xs font-semibold text-slate-500">閃卡熟練度</div>
+                    <div class="w-24 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div id="global-mastery-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div id="global-mastery-text" class="text-xs font-bold text-slate-700">0/11</div>
+                </div>
+            </div>
+
+            <!-- 功能模式切換分頁 -->
+            <nav class="flex gap-2 mt-4 overflow-x-auto no-scrollbar pb-1" aria-label="學習模式">
+                <button onclick="switchTab('overview')" id="tab-overview" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-indigo-600 text-white shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                    架構與口訣
+                </button>
+                <button onclick="switchTab('cloze')" id="tab-cloze" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    挖空自測
+                </button>
+                <button onclick="switchTab('flashcards')" id="tab-flashcards" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    記憶閃卡
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex-shrink-0 px-4 py-2.5 rounded-xl text-sm font-bold transition-all flex items-center gap-2 bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    考點快篩測驗
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- ================= 模式一：架構與口訣 ================= -->
+        <section id="panel-overview" class="tab-panel space-y-6">
+            <!-- 核心前提與總口訣卡片 -->
+            <div class="bg-gradient-to-br from-indigo-600 to-violet-700 rounded-2xl p-5 sm:p-6 text-white shadow-md">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full">
+                            UbD 逆向設計核心要素
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-bold">以「大概念 (Big Idea)」引導持久理解與核心問題</h2>
+                        <p class="text-indigo-100 text-sm leading-relaxed">
+                            申論破題三步驟：① 確認預期的學習結果 (4分) → ② 決定可接受的學習證據 (3分) → ③ 設計學習經驗與活動 (3分)
+                        </p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-4 md:min-w-[260px]">
+                        <div class="text-xs font-bold text-indigo-200 mb-1">考場 10 秒速記口訣</div>
+                        <div class="text-sm font-bold leading-relaxed">
+                            1️⃣ <span class="text-amber-300">UQ-KS</span> 定目標<br>
+                            2️⃣ <span class="text-emerald-300">GRASPS</span> 雙配對＋兩證據<br>
+                            3️⃣ <span class="text-sky-300">WH → E1 → RE2 → TO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 三大階段卡片網格 -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+                
+                <!-- 階段一 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-indigo-50 border-b border-indigo-100 p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-indigo-600 uppercase">Stage 1</span>
+                            <h3 class="text-lg font-black text-slate-900">確定預期結果</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold">配分 4 分</span>
+                    </div>
+                    <div class="p-4 space-y-4 flex-1 text-sm">
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-indigo-700 flex items-center justify-between mb-1">
+                                <span>1. 核心理解 (U)</span>
+                                <span class="text-[11px] bg-indigo-100 px-2 py-0.5 rounded text-indigo-700">賣・強・選</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">平台販售「注意力」；演算法強化情緒；唯有「有意識選擇」才能自主。</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-indigo-700 flex items-center justify-between mb-1">
+                                <span>2. 關鍵問題 (Q)</span>
+                                <span class="text-[11px] bg-indigo-100 px-2 py-0.5 rounded text-indigo-700">為何・如何</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">為何滑短影音會時間黑洞？如何拿回專注力控制權？</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-indigo-700 flex items-center justify-between mb-1">
+                                <span>3. 知識與技能 (K & S)</span>
+                                <span class="text-[11px] bg-indigo-100 px-2 py-0.5 rounded text-indigo-700">知理・判數</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">
+                                <strong class="text-slate-900">(K)</strong> 知曉演算法與變動獎賞；<br>
+                                <strong class="text-slate-900">(S)</strong> 判讀螢幕時間數據並執行減量策略。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 階段二 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-emerald-50 border-b border-emerald-100 p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-emerald-600 uppercase">Stage 2・GRASPS</span>
+                            <h3 class="text-lg font-black text-slate-900">決定可接受證據</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">配分 3 分</span>
+                    </div>
+                    <div class="p-4 space-y-3 flex-1 text-sm">
+                        <div class="text-xs font-bold text-emerald-700 uppercase tracking-wider">1. 核心表現任務（兩兩配對記）</div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-emerald-700 mb-1">A. 目標 (G) 與 角色 (R)</div>
+                            <p class="text-slate-700 leading-relaxed">擔任「數位健康顧問」，解決考前滑手機分心與熬夜問題。</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-emerald-700 mb-1">B. 對象 (A) 與 情境 (S)</div>
+                            <p class="text-slate-700 leading-relaxed">針對自己與同儕，於段考前兩週真實情境診斷。</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-emerald-700 mb-1">C. 產品表現 (P) 與 標準 (S)</div>
+                            <p class="text-slate-700 leading-relaxed">產出《螢幕時間診斷與改造報告書》（數據分析＋介面反制＋5日反思）；依數據客觀性、策略適切度與反思深度評量。</p>
+                        </div>
+                        <div class="bg-emerald-50/60 rounded-xl p-3 border border-emerald-100">
+                            <div class="font-bold text-emerald-800 mb-1">2. 其他證據</div>
+                            <p class="text-slate-700">課堂討論單（拆解 App 留人設計）、同儕互評表。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 階段三 -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+                    <div class="bg-amber-50 border-b border-amber-100 p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs font-bold text-amber-600 uppercase">Stage 3・WHERETO</span>
+                            <h3 class="text-lg font-black text-slate-900">規劃學習經驗</h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-amber-600 text-white text-xs font-bold">配分 3 分</span>
+                    </div>
+                    <div class="p-4 space-y-3 flex-1 text-sm">
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-amber-700 flex items-center justify-between mb-1">
+                                <span>1. 動機與方向 (W & H)</span>
+                                <span class="text-[11px] bg-amber-100 px-2 py-0.5 rounded text-amber-800">衝突開場</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">統計全班螢幕時間製造認知衝突，揭示終極任務。</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-amber-700 flex items-center justify-between mb-1">
+                                <span>2. 探索與裝備 (E1)</span>
+                                <span class="text-[11px] bg-amber-100 px-2 py-0.5 rounded text-amber-800">反派體驗</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">扮演「邪惡 App 設計師」，拆解演算法與介面陷阱。</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-amber-700 flex items-center justify-between mb-1">
+                                <span>3. 反思與自評 (R & E2)</span>
+                                <span class="text-[11px] bg-amber-100 px-2 py-0.5 rounded text-amber-800">實作修正</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">執行「5 日數位實驗室」，每日記錄破功原因並修正策略。</p>
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
+                            <div class="font-bold text-amber-700 flex items-center justify-between mb-1">
+                                <span>4. 個別化與組織 (T & O)</span>
+                                <span class="text-[11px] bg-amber-100 px-2 py-0.5 rounded text-amber-800">差異發表</span>
+                            </div>
+                            <p class="text-slate-700 leading-relaxed">依手機依賴程度設定差異化目標，最終舉辦成果發表。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 模式二：挖空自測 ================= -->
+        <section id="panel-cloze" class="tab-panel hidden space-y-5">
+            <!-- 控制列 -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">點擊灰底空格即可偷看／隱藏答案</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">建議先在腦中默念出完整句子，再點擊核對關鍵字。</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span id="cloze-counter" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700">已核對 0 / 0</span>
+                    <button onclick="setAllCloze(false)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 text-white hover:bg-slate-700 transition">全部遮蔽</button>
+                    <button onclick="setAllCloze(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-700 hover:bg-indigo-200 transition">全部顯示</button>
+                </div>
+            </div>
+
+            <!-- 挖空申論骨幹本文 -->
+            <div id="cloze-container" class="bg-white rounded-2xl p-5 sm:p-7 border border-slate-200 shadow-sm space-y-6 text-sm sm:text-base leading-loose">
+                
+                <!-- 課程與核心要素 -->
+                <div class="pb-4 border-b border-slate-100">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-2">破題與核心要素</div>
+                    <p>
+                        • 核心要素：以 <span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">大概念（Big Idea）</span> 引導 <span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">持久理解</span> 與 <span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">核心問題</span>。<br>
+                        • 逆向設計三階段：① <span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">確認預期的學習結果</span> → ② <span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">決定可接受的學習證據</span> → ③ <span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">設計學習經驗與活動</span>。<br>
+                        • 課程主題：【<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">演算法的俘虜？</span>】我的數位生活自主權（國中八年級／<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">健教＋資訊</span>）
+                    </p>
+                </div>
+
+                <!-- 階段一挖空 -->
+                <div class="pb-4 border-b border-slate-100 space-y-2">
+                    <h3 class="text-base font-black text-indigo-700">一、階段一：確定預期結果（4分）</h3>
+                    <p>1. <strong>核心理解 (U)</strong>：平台販售「<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">注意力</span>」；演算法強化<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">情緒</span>；唯有「<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">有意識選擇</span>」才能自主。</p>
+                    <p>2. <strong>關鍵問題 (Q)</strong>：為何滑短影音會<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">時間黑洞</span>？如何拿回<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">專注力控制權</span>？</p>
+                    <p>3. <strong>知識與技能 (K & S)</strong>：知曉<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">演算法與變動獎賞</span>（K）；判讀<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">螢幕時間數據</span>並執行<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">減量策略</span>（S）。</p>
+                </div>
+
+                <!-- 階段二挖空 -->
+                <div class="pb-4 border-b border-slate-100 space-y-2">
+                    <h3 class="text-base font-black text-emerald-700">二、階段二：決定可接受的證據（3分）</h3>
+                    <p class="font-bold text-slate-700">1. 核心表現任務（GRASPS）：</p>
+                    <div class="pl-4 space-y-2">
+                        <p>A. <strong>目標 (G) 與角色 (R)</strong>：擔任「<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">數位健康顧問</span>」，解決考前滑手機<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">分心與熬夜</span>問題。</p>
+                        <p>B. <strong>對象 (A) 與情境 (S)</strong>：針對<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">自己與同儕</span>，於<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">段考前兩週</span>真實情境診斷。</p>
+                        <p>C. <strong>產品表現 (P) 與標準 (S)</strong>：產出《<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">螢幕時間診斷與改造報告書</span>》（<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">數據分析</span>＋<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">介面反制</span>＋<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">5日反思</span>）；依<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">數據客觀性</span>、<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">策略適切度</span>與<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">反思深度</span>評量。</p>
+                    </div>
+                    <p>2. <strong>其他證據</strong>：<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">課堂討論單</span>（拆解 App 留人設計）、<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">同儕互評表</span>。</p>
+                </div>
+
+                <!-- 階段三挖空 -->
+                <div class="space-y-2">
+                    <h3 class="text-base font-black text-amber-700">三、階段三：規劃學習經驗（3分，WHERETO）</h3>
+                    <p>1. <strong>引發動機與告知方向 (W & H)</strong>：統計全班螢幕時間製造<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">認知衝突</span>，揭示<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">終極任務</span>。</p>
+                    <p>2. <strong>探索與裝備 (E1)</strong>：扮演「<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">邪惡 App 設計師</span>」，拆解<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">演算法與介面陷阱</span>。</p>
+                    <p>3. <strong>反思修正與自我評估 (R & E2)</strong>：執行「<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">5 日數位實驗室</span>」，每日記錄<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">破功原因</span>並修正策略。</p>
+                    <p>4. <strong>個別化與組織 (T & O)</strong>：依<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">手機依賴程度</span>設定<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">差異化目標</span>，最終舉辦<span class="cloze-blank cloze-hidden" onclick="toggleCloze(this)">成果發表</span>。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 模式三：3D 記憶閃卡 ================= -->
+        <section id="panel-flashcards" class="tab-panel hidden space-y-5">
+            <!-- 閃卡篩選與狀態 -->
+            <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center gap-2">
+                    <button onclick="filterFlashcards('all')" id="fc-filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">全部卡片 (11)</button>
+                    <button onclick="filterFlashcards('unmastered')" id="fc-filter-unmastered" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">待加強 (<span id="unmastered-count">11</span>)</button>
+                </div>
+                <div class="text-xs font-bold text-slate-500">
+                    進度：<span id="fc-index-display" class="text-indigo-600">1 / 11</span>
+                </div>
+            </div>
+
+            <!-- 3D 閃卡本體 -->
+            <div class="max-w-xl mx-auto">
+                <div id="flashcard-empty-state" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-8 text-center space-y-3">
+                    <div class="text-4xl">🎉</div>
+                    <h3 class="text-lg font-black text-emerald-800">太棒了！所有閃卡都已標記為熟練！</h3>
+                    <p class="text-sm text-emerald-700">你可以切換回「全部卡片」重新複習，或前往「考點快篩測驗」實戰測試。</p>
+                    <button onclick="resetMastery()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold hover:bg-emerald-700 transition">重置所有熟練度</button>
+                </div>
+
+                <div id="flashcard-stage" class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer" onclick="flipCard()">
+                    <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        <!-- 正面：題目 -->
+                        <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span id="fc-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700">階段一・4分</span>
+                                <span id="fc-mastered-tag" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700">✓ 已記熟</span>
+                            </div>
+                            <div class="text-center space-y-2">
+                                <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">請回想教案內容</div>
+                                <h3 id="fc-front-title" class="text-2xl sm:text-3xl font-black text-slate-900">核心理解 (U)</h3>
+                                <p id="fc-front-hint" class="text-sm text-slate-500">提示：三個分號（賣・強・選）</p>
+                            </div>
+                            <div class="text-center text-xs font-semibold text-indigo-500">點擊卡片翻面看答案 ↻</div>
+                        </div>
+
+                        <!-- 背面：答案 -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-slate-900 text-white rounded-3xl border-2 border-indigo-500 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span id="fc-back-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-white/15 text-indigo-200">答案核對</span>
+                                <span class="text-xs text-slate-400">點擊翻回正面</span>
+                            </div>
+                            <div class="text-center px-2">
+                                <p id="fc-back-answer" class="text-lg sm:text-xl font-bold leading-relaxed text-white"></p>
+                            </div>
+                            <div id="fc-back-tip" class="bg-white/10 rounded-xl p-3 text-xs text-amber-300 text-center font-medium"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 閃卡操作按鈕 -->
+                <div id="flashcard-controls" class="mt-5 grid grid-cols-3 gap-3">
+                    <button onclick="prevCard()" class="py-3 px-4 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-100 transition shadow-sm">
+                        ← 上一張
+                    </button>
+                    <button onclick="toggleMastered()" id="btn-mastered" class="py-3 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition shadow-sm">
+                        ✓ 標記已記熟
+                    </button>
+                    <button onclick="nextCard()" class="py-3 px-4 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition shadow-sm">
+                        下一張 →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= 模式四：考點快篩測驗 ================= -->
+        <section id="panel-quiz" class="tab-panel hidden space-y-5">
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+                <!-- 測驗進度與分數 -->
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-600 uppercase">GRASPS & WHERETO 易混考點快測</span>
+                        <h2 class="text-lg font-black text-slate-900 mt-0.5">第 <span id="quiz-num">1</span> / <span id="quiz-total">8</span> 題</h2>
+                    </div>
+                    <div class="px-3.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 font-bold text-sm">
+                        得分：<span id="quiz-score">0</span>
+                    </div>
+                </div>
+
+                <!-- 題目區 -->
+                <div id="quiz-active-area" class="space-y-5">
+                    <p id="quiz-question" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed"></p>
+                    <div id="quiz-options" class="grid grid-cols-1 gap-3"></div>
+                    
+                    <!-- 即時解析回饋 -->
+                    <div id="quiz-feedback" class="hidden rounded-xl p-4 text-sm leading-relaxed"></div>
+
+                    <div class="flex justify-end pt-2">
+                        <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition">
+                            下一題 →
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 測驗結束畫面 -->
+                <div id="quiz-result-area" class="hidden text-center py-6 space-y-4">
+                    <div class="text-5xl" id="quiz-result-emoji">🏆</div>
+                    <h3 class="text-2xl font-black text-slate-900">測驗完成！</h3>
+                    <p class="text-slate-600 font-medium">你的最終得分是 <span id="quiz-final-score" class="text-2xl font-black text-indigo-600"></span> 分</p>
+                    <p id="quiz-result-msg" class="text-sm text-slate-500 max-w-md mx-auto"></p>
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-bold text-sm hover:bg-indigo-700 transition shadow-sm">
+                        再測一次
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="text-center py-5 text-xs text-slate-400 border-t border-slate-200 bg-white mt-auto">
+        UbD 逆向設計申論記憶輔助工具｜提示：搭配「挖空自測」與「手寫默背」效果最佳
+    </footer>
+
+    <!-- JavaScript 互動邏輯 -->
+    <script>
+        // ==================== 1. 分頁切換邏輯 ====================
+        function switchTab(tabName) {
+            // 隱藏所有面板
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            // 顯示目標面板
+            const targetPanel = document.getElementById(`panel-${tabName}`);
+            if (targetPanel) targetPanel.classList.remove('hidden');
+
+            // 更新按鈕樣式
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+            });
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+                activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+            }
+        }
+
+        // ==================== 2. 挖空自測邏輯 ====================
+        function toggleCloze(el) {
+            if (el.classList.contains('cloze-hidden')) {
+                el.classList.remove('cloze-hidden');
+                el.classList.add('cloze-revealed');
+            } else {
+                el.classList.remove('cloze-revealed');
+                el.classList.add('cloze-hidden');
+            }
+            updateClozeCounter();
+        }
+
+        function setAllCloze(reveal) {
+            const blanks = document.querySelectorAll('.cloze-blank');
+            blanks.forEach(el => {
+                if (reveal) {
+                    el.classList.remove('cloze-hidden');
+                    el.classList.add('cloze-revealed');
+                } else {
+                    el.classList.remove('cloze-revealed');
+                    el.classList.add('cloze-hidden');
+                }
+            });
+            updateClozeCounter();
+        }
+
+        function updateClozeCounter() {
+            const total = document.querySelectorAll('.cloze-blank').length;
+            const revealed = document.querySelectorAll('.cloze-revealed').length;
+            const counterEl = document.getElementById('cloze-counter');
+            if (counterEl) {
+                counterEl.textContent = `已核對 ${revealed} / ${total}`;
+            }
+        }
+
+        // ==================== 3. 3D 記憶閃卡邏輯 ====================
+        const flashcardsData = [
+            {
+                id: 1,
+                stage: '核心要素',
+                badgeClass: 'bg-slate-200 text-slate-700',
+                frontTitle: 'UbD 核心要素與三階段順序',
+                frontHint: '提示：大概念引導什麼？三階段依序為何？',
+                answer: '以「大概念 (Big Idea)」引導持久理解與核心問題。三階段：① 確認預期的學習結果 → ② 決定可接受的學習證據（評量） → ③ 設計學習經驗與活動。',
+                tip: '口訣：先定終點(1) → 再看證據(2) → 最後排活動(3)'
+            },
+            {
+                id: 2,
+                stage: '階段一・4分',
+                badgeClass: 'bg-indigo-100 text-indigo-700',
+                frontTitle: '核心理解 (U)',
+                frontHint: '提示：三個分號（賣・強・選）',
+                answer: '平台販售「注意力」；演算法強化情緒；唯有「有意識選擇」才能自主。',
+                tip: '聯想：滑手機時，你不是消費者，你的「注意力」才是商品！'
+            },
+            {
+                id: 3,
+                stage: '階段一・4分',
+                badgeClass: 'bg-indigo-100 text-indigo-700',
+                frontTitle: '關鍵問題 (Q)',
+                frontHint: '提示：一個「為何」、一個「如何」',
+                answer: '為何滑短影音會時間黑洞？如何拿回專注力控制權？',
+                tip: '口訣：問原因（時間黑洞）＋ 問解方（拿回控制權）'
+            },
+            {
+                id: 4,
+                stage: '階段一・4分',
+                badgeClass: 'bg-indigo-100 text-indigo-700',
+                frontTitle: '知識與技能 (K & S)',
+                frontHint: '提示：知道什麼原理(K)？操作什麼能力(S)？',
+                answer: '知曉演算法與變動獎賞（K）；判讀螢幕時間數據並執行減量策略（S）。',
+                tip: 'K = 懂原理（演算法＋變動獎賞）；S = 動手做（判數據＋減量）'
+            },
+            {
+                id: 5,
+                stage: '階段二・3分',
+                badgeClass: 'bg-emerald-100 text-emerald-700',
+                frontTitle: '核心表現任務：目標 (G) 與角色 (R)',
+                frontHint: '提示：當什麼顧問？解決什麼問題？',
+                answer: '擔任「數位健康顧問」，解決考前滑手機分心與熬夜問題。',
+                tip: '角色(R)＝數位健康顧問；目標(G)＝解決考前分心與熬夜'
+            },
+            {
+                id: 6,
+                stage: '階段二・3分',
+                badgeClass: 'bg-emerald-100 text-emerald-700',
+                frontTitle: '核心表現任務：對象 (A) 與情境 (S)',
+                frontHint: '提示：給誰看？什麼時間點？',
+                answer: '針對自己與同儕，於段考前兩週真實情境診斷。',
+                tip: '對象(A)＝自己與同儕；情境(S)＝段考前兩週'
+            },
+            {
+                id: 7,
+                stage: '階段二・3分',
+                badgeClass: 'bg-emerald-100 text-emerald-700',
+                frontTitle: '核心表現任務：產品表現 (P) 與標準 (S)',
+                frontHint: '提示：報告書三大內容 ＋ 評量三大標準',
+                answer: '產出《螢幕時間診斷與改造報告書》（數據分析＋介面反制＋5日反思）；依數據客觀性、策略適切度與反思深度評量。',
+                tip: '報告書三元素剛好對應三標準：數據→客觀性、反制→適切度、反思→深度！'
+            },
+            {
+                id: 8,
+                stage: '階段二・3分',
+                badgeClass: 'bg-emerald-100 text-emerald-700',
+                frontTitle: '其他證據 (Other Evidence)',
+                frontHint: '提示：兩項輔助評量工具',
+                answer: '課堂討論單（拆解 App 留人設計）、同儕互評表。',
+                tip: '口訣：一單一表（課堂討論單＋同儕互評表）'
+            },
+            {
+                id: 9,
+                stage: '階段三・3分',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                frontTitle: 'WHERETO：引發動機與告知方向 (W & H)',
+                frontHint: '提示：怎麼開場製造震撼？',
+                answer: '統計全班螢幕時間製造認知衝突，揭示終極任務。',
+                tip: 'H (Hook)＝螢幕時間衝擊；W (Where)＝揭示終極任務'
+            },
+            {
+                id: 10,
+                stage: '階段三・3分',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                frontTitle: 'WHERETO：探索與裝備 (E1)',
+                frontHint: '提示：角色扮演什麼反派？',
+                answer: '扮演「邪惡 App 設計師」，拆解演算法與介面陷阱。',
+                tip: 'E1 (Equip/Explore)＝換位當邪惡設計師，摸清敵人招數'
+            },
+            {
+                id: 11,
+                stage: '階段三・3分',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                frontTitle: 'WHERETO：R & E2 與 T & O',
+                frontHint: '提示：實作實驗室(R&E2) ＋ 差異化收尾(T&O)',
+                answer: '(R & E2) 執行「5 日數位實驗室」，每日記錄破功原因並修正策略。(T & O) 依手機依賴程度設定差異化目標，最終舉辦成果發表。',
+                tip: 'R&E2＝5日實驗室記破功；T＝依賴度差異化；O＝成果發表'
+            }
+        ];
+
+        let masteredSet = new Set();
+        let currentFilter = 'all';
+        let currentCardIndex = 0;
+        let isFlipped = false;
+
+        function getFilteredCards() {
+            if (currentFilter === 'unmastered') {
+                return flashcardsData.filter(c => !masteredSet.has(c.id));
+            }
+            return flashcardsData;
+        }
+
+        function renderFlashcard() {
+            const list = getFilteredCards();
+            const stageEl = document.getElementById('flashcard-stage');
+            const controlsEl = document.getElementById('flashcard-controls');
+            const emptyEl = document.getElementById('flashcard-empty-state');
+            const unmasteredCount = flashcardsData.length - masteredSet.size;
+
+            // 更新全局與篩選計數
+            document.getElementById('unmastered-count').textContent = unmasteredCount;
+            document.getElementById('global-mastery-text').textContent = `${masteredSet.size}/${flashcardsData.length}`;
+            document.getElementById('global-mastery-bar').style.width = `${(masteredSet.size / flashcardsData.length) * 100}%`;
+
+            if (list.length === 0) {
+                stageEl.classList.add('hidden');
+                controlsEl.classList.add('hidden');
+                emptyEl.classList.remove('hidden');
+                document.getElementById('fc-index-display').textContent = '0 / 0';
+                return;
+            }
+
+            stageEl.classList.remove('hidden');
+            controlsEl.classList.remove('hidden');
+            emptyEl.classList.add('hidden');
+
+            if (currentCardIndex >= list.length) currentCardIndex = 0;
+            if (currentCardIndex < 0) currentCardIndex = list.length - 1;
+
+            const card = list[currentCardIndex];
+
+            // 重置翻面狀態
+            isFlipped = false;
+            document.getElementById('flashcard-inner').classList.remove('rotate-y-180');
+
+            // 填入資料
+            const badge = document.getElementById('fc-badge');
+            badge.textContent = card.stage;
+            badge.className = `px-3 py-1 rounded-full text-xs font-bold ${card.badgeClass}`;
+
+            document.getElementById('fc-front-title').textContent = card.frontTitle;
+            document.getElementById('fc-front-hint').textContent = card.frontHint;
+            document.getElementById('fc-back-answer').textContent = card.answer;
+            document.getElementById('fc-back-tip').textContent = `💡 記憶小撇步：${card.tip}`;
+            document.getElementById('fc-index-display').textContent = `${currentCardIndex + 1} / ${list.length}`;
+
+            // 更新熟練標記按鈕
+            const isMastered = masteredSet.has(card.id);
+            const masteredTag = document.getElementById('fc-mastered-tag');
+            const btnMastered = document.getElementById('btn-mastered');
+
+            if (isMastered) {
+                masteredTag.classList.remove('hidden');
+                btnMastered.textContent = '↺ 取消熟練';
+                btnMastered.className = 'py-3 px-4 rounded-xl bg-slate-200 text-slate-700 font-bold text-sm hover:bg-slate-300 transition shadow-sm';
+            } else {
+                masteredTag.classList.add('hidden');
+                btnMastered.textContent = '✓ 標記已記熟';
+                btnMastered.className = 'py-3 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition shadow-sm';
+            }
+        }
+
+        function flipCard() {
+            isFlipped = !isFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            if (isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextCard() {
+            const list = getFilteredCards();
+            if (list.length === 0) return;
+            currentCardIndex = (currentCardIndex + 1) % list.length;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            const list = getFilteredCards();
+            if (list.length === 0) return;
+            currentCardIndex = (currentCardIndex - 1 + list.length) % list.length;
+            renderFlashcard();
+        }
+
+        function toggleMastered() {
+            const list = getFilteredCards();
+            if (list.length === 0) return;
+            const card = list[currentCardIndex];
+
+            if (masteredSet.has(card.id)) {
+                masteredSet.delete(card.id);
+            } else {
+                masteredSet.add(card.id);
+            }
+            renderFlashcard();
+        }
+
+        function filterFlashcards(mode) {
+            currentFilter = mode;
+            currentCardIndex = 0;
+
+            const btnAll = document.getElementById('fc-filter-all');
+            const btnUn = document.getElementById('fc-filter-unmastered');
+
+            if (mode === 'all') {
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+                btnUn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            } else {
+                btnUn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition';
+                btnAll.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+            }
+            renderFlashcard();
+        }
+
+        function resetMastery() {
+            masteredSet.clear();
+            filterFlashcards('all');
+        }
+
+        // ==================== 4. 考點快篩測驗邏輯 ====================
+        const quizQuestions = [
+            {
+                q: '在階段一的「知識與技能 (K & S)」中，「判讀螢幕時間數據並執行減量策略」屬於哪一項？',
+                options: ['知識 (K)', '技能 (S)', '核心理解 (U)', '關鍵問題 (Q)'],
+                correct: 1,
+                explain: '「知曉演算法與變動獎賞」屬於知識 (K)；「判讀數據並執行減量策略」是可操作的技能 (S)。'
+            },
+            {
+                q: '「擔任數位健康顧問，解決考前滑手機分心與熬夜問題」對應 GRASPS 的哪兩個元素？',
+                options: ['目標 (G) 與角色 (R)', '對象 (A) 與情境 (S)', '產品 (P) 與標準 (S)', '動機 (W) 與裝備 (E1)'],
+                correct: 0,
+                explain: '解決分心熬夜是「目標 (G)」，數位健康顧問是「角色 (R)」。'
+            },
+            {
+                q: '「扮演『邪惡 App 設計師』，拆解演算法與介面陷阱」在階段三 WHERETO 中屬於哪一個步驟？',
+                options: ['引發動機與告知方向 (W & H)', '探索與裝備 (E1)', '反思修正與自我評估 (R & E2)', '個別化與組織 (T & O)'],
+                correct: 1,
+                explain: '讓學生透過扮演邪惡設計師來拆解陷阱，是讓學生裝備知識並探索核心概念，屬於 E1 (Equip/Explore)。'
+            },
+            {
+                q: '《螢幕時間診斷與改造報告書》的「評量標準 (S)」包含以下哪三項？',
+                options: [
+                    '字數多寡、美編創意、報告時間',
+                    '數據客觀性、策略適切度、反思深度',
+                    '演算法背誦度、手機沒收天數、段考成績',
+                    '同儕投票數、簡報技巧、破功次數'
+                ],
+                correct: 1,
+                explain: '完美對應報告書的三個部分：數據分析（客觀性）＋介面反制（適切度）＋5日反思（深度）。'
+            },
+            {
+                q: '「統計全班螢幕時間製造認知衝突，揭示終極任務」屬於 WHERETO 的哪個項目？',
+                options: ['W & H（方向與動機）', 'E1（探索與裝備）', 'R & E2（反思與自評）', 'T & O（個別化與組織）'],
+                correct: 0,
+                explain: '用全班螢幕時間數據製造認知衝突來吸引學生 (Hook)，並說明終極任務走向 (Where)。'
+            },
+            {
+                q: '下列哪一項屬於階段二「其他證據 (Other Evidence)」而非核心表現任務？',
+                options: [
+                    '《螢幕時間診斷與改造報告書》',
+                    '課堂討論單（拆解 App 留人設計）與同儕互評表',
+                    '5 日數位實驗室策略修正',
+                    '依手機依賴程度設定差異化目標'
+                ],
+                correct: 1,
+                explain: '階段二除了核心表現任務 (GRASPS) 外，還包含「課堂討論單」與「同儕互評表」作為其他證據。'
+            },
+            {
+                q: '「執行『5 日數位實驗室』，每日記錄破功原因並修正策略」對應 WHERETO 的哪個代碼？',
+                options: ['W & H', 'E1', 'R & E2', 'T & O'],
+                correct: 2,
+                explain: '記錄破功原因並修正策略，正好體現了反思修正 (Rethink/Revise) 與自我評估 (Evaluate, E2)。'
+            },
+            {
+                q: '「依手機依賴程度設定差異化目標，最終舉辦成果發表」對應 WHERETO 的哪個代碼？',
+                options: ['W & H', 'E1', 'R & E2', 'T & O'],
+                correct: 3,
+                explain: '差異化目標對應個別化調整 (Tailored, T)，舉辦成果發表作為學習歷程收尾對應組織安排 (Organized, O)。'
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            const qObj = quizQuestions[quizIndex];
+            quizAnswered = false;
+
+            document.getElementById('quiz-num').textContent = quizIndex + 1;
+            document.getElementById('quiz-total').textContent = quizQuestions.length;
+            document.getElementById('quiz-score').textContent = quizScore;
+            document.getElementById('quiz-question').textContent = qObj.q;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 transition font-medium text-slate-700 text-sm sm:text-base';
+                btn.textContent = `${String.fromCharCode(65 + idx)}. ${opt}`;
+                btn.onclick = () => handleQuizAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+        }
+
+        function handleQuizAnswer(selectedIdx, clickedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const qObj = quizQuestions[quizIndex];
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+            const feedbackEl = document.getElementById('quiz-feedback');
+
+            allBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === qObj.correct) {
+                    btn.classList.remove('border-slate-200', 'hover:border-indigo-400');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800', 'font-bold');
+                }
+            });
+
+            if (selectedIdx === qObj.correct) {
+                quizScore += 1;
+                document.getElementById('quiz-score').textContent = quizScore;
+                feedbackEl.className = 'rounded-xl p-4 text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-800';
+                feedbackEl.innerHTML = `<strong>✓ 答對了！</strong> ${qObj.explain}`;
+            } else {
+                clickedBtn.classList.remove('border-slate-200');
+                clickedBtn.classList.add('border-rose-500', 'bg-rose-50', 'text-rose-800');
+                feedbackEl.className = 'rounded-xl p-4 text-sm leading-relaxed bg-rose-50 border border-rose-200 text-rose-800';
+                feedbackEl.innerHTML = `<strong>✕ 再記一次：</strong> ${qObj.explain}`;
+            }
+
+            feedbackEl.classList.remove('hidden');
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = quizIndex === quizQuestions.length - 1 ? '查看總成績 →' : '下一題 →';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (quizIndex < quizQuestions.length - 1) {
+                quizIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-active-area').classList.add('hidden');
+            const resultArea = document.getElementById('quiz-result-area');
+            resultArea.classList.remove('hidden');
+
+            const percent = Math.round((quizScore / quizQuestions.length) * 100);
+            document.getElementById('quiz-final-score').textContent = `${quizScore} / ${quizQuestions.length} (${percent}%)`;
+
+            const emojiEl = document.getElementById('quiz-result-emoji');
+            const msgEl = document.getElementById('quiz-result-msg');
+
+            if (percent === 100) {
+                emojiEl.textContent = '🏆';
+                msgEl.textContent = '滿分過關！這題 10 分申論的 GRASPS 與 WHERETO 結構你已經完全掌握了！';
+            } else if (percent >= 75) {
+                emojiEl.textContent = '🌟';
+                msgEl.textContent = '表現很棒！再針對剛剛答錯的 1～2 個細節用「挖空自測」看一遍就能拿滿分。';
+            } else {
+                emojiEl.textContent = '💪';
+                msgEl.textContent = '建議先回到「架構與口訣」或「記憶閃卡」熟悉代號配對，再回來挑戰一次！';
+            }
+        }
+
+        function restartQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-area').classList.add('hidden');
+            document.getElementById('quiz-active-area').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        // ==================== 初始化 ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            updateClozeCounter();
+            renderFlashcard();
+            renderQuizQuestion();
+        });
+    </script>
+</body>
+</html>
