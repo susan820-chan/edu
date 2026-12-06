@@ -109,7 +109,7 @@
         </section>
 
         <!-- 題庫連結卡片網格 -->
-        <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
             <!-- 由 JS 動態渲染卡片 -->
         </section>
 
@@ -128,22 +128,21 @@
 
     <script>
         /* =========================================================================
-         * ★★★ 連結資料設定區（請在這裡修改或新增你的題庫連結）★★★
+         * ★★★ 連結資料設定區（只分年份與選擇題／問答題，不分科目）★★★
          * =========================================================================
          * 【使用說明】
          * 1. 每個大括號 { ... } 代表一個「年份」。
-         * 2. 每個年份裡分成兩個陣列：
-         *    - mcq   : 放置「選擇題」的網頁連結
-         *    - essay : 放置「問答題（非選擇題）」的網頁連結
+         * 2. 每個年份裡只分成兩個陣列（不分科目）：
+         *    - mcq   : 放置該年份「選擇題」的網頁連結
+         *    - essay : 放置該年份「問答題（非選擇題）」的網頁連結
          * 3. 欄位說明：
-         *    - subject : 科別標籤（例如：'全科整合'、'教育理念與實務'、'課程教學與評量'、'學習者發展與適性輔導'、'國語文'）
-         *    - color   : 標籤顏色，可填 'indigo' | 'blue' | 'purple' | 'emerald' | 'amber' | 'rose'
-         *    - title   : 卡片主標題
-         *    - desc    : 簡短說明（例如題數、收錄範圍或特色）
-         *    - url     : ★ 填入你的檔案路徑或網址！
-         *                範例：'./115/essay.html' 或 './115_essay.html' 或 'https://...'
-         *                若留空 ''，卡片會自動顯示「尚未放入連結（建置中）」。
-         *    - newTab  : true = 另開新分頁；false = 在原分頁直接開啟（預設建議 false 或依個人習慣調整）
+         *    - title  : 卡片主標題
+         *    - desc   : 簡短說明（可自由修改或留白）
+         *    - url    : ★ 填入你的檔案路徑或網址！
+         *               範例：'./115_mcq.html' 或 './115_essay.html' 或 'https://...'
+         *               若留空 ''，卡片會自動顯示「尚未放連結」。
+         *    - newTab : true = 另開新分頁；false = 在原分頁直接開啟
+         * 4. 若同一年份有多個檔案（例如分上下冊），在陣列裡複製一個 { ... } 貼上即可。
          * =========================================================================
          */
         const EXAM_DATA = [
@@ -153,73 +152,21 @@
             {
                 year: '115',
                 label: '115 學年度',
-                // 115 年 - 選擇題連結區
+                // 115 年 - 選擇題連結
                 mcq: [
                     {
-                        subject: '教育理念與實務',
-                        color: 'purple',
-                        title: '115 教育理念與實務・選擇題',
-                        desc: '歷屆選擇題練習與解析（請在 url 填入對應 HTML 連結）。',
-                        url: '',       // <-- 請把 115 選擇題連結貼在引號內，例如：'./115_phi_mcq.html'
-                        newTab: false
-                    },
-                    {
-                        subject: '學習者發展與適性輔導',
-                        color: 'emerald',
-                        title: '115 學習者發展與適性輔導・選擇題',
-                        desc: '發展心理學、輔導諮商與班級經營選擇題練習。',
-                        url: '',       // <-- 請貼上連結
-                        newTab: false
-                    },
-                    {
-                        subject: '課程教學與評量',
-                        color: 'blue',
-                        title: '115 課程教學與評量・選擇題',
-                        desc: '課程設計、教學策略與教育測驗評量選擇題練習。',
-                        url: '',       // <-- 請貼上連結
-                        newTab: false
-                    },
-                    {
-                        subject: '國語文能力測驗',
-                        color: 'amber',
-                        title: '115 國語文能力測驗・選擇題',
-                        desc: '國音字形、成語、文意理解與教學應用選擇題。',
-                        url: '',       // <-- 請貼上連結
+                        title: '115 學年度・教檢選擇題',
+                        desc: '115 學年度歷屆選擇題練習與解析。',
+                        url: '',       // <-- 請把 115 選擇題連結貼在引號內，例如：'./115_mcq.html'
                         newTab: false
                     }
                 ],
-                // 115 年 - 問答題連結區
+                // 115 年 - 問答題連結
                 essay: [
                     {
-                        subject: '全科整合',
-                        color: 'indigo',
-                        title: '115 教檢問答題・三科完整分科複習庫',
-                        desc: '收錄《課程教學與評量》、《教育理念與實務》、《學習者發展與適性輔導》滿分擬答與背誦遮蔽模式。',
-                        url: './115_essay.html', // <-- 範例連結！請將先前做好的 115 問答題頁面改名為 115_essay.html 或修改此路徑
-                        newTab: false
-                    },
-                    {
-                        subject: '教育理念與實務',
-                        color: 'purple',
-                        title: '115 教育理念與實務・問答題專區',
-                        desc: '存在主義/實用主義、性別階層化、SWOT、品味區判、美感教育、四則法。',
-                        url: '',       // <-- 若你有分科獨立檔案，可貼在這裡
-                        newTab: false
-                    },
-                    {
-                        subject: '課程教學與評量',
-                        color: 'blue',
-                        title: '115 課程教學與評量・問答題專區',
-                        desc: '形成性與總結性評鑑、結構/開放式探究、定期評量回饋、高齡社會跨領域 PBL。',
-                        url: '',       // <-- 若你有分科獨立檔案，可貼在這裡
-                        newTab: false
-                    },
-                    {
-                        subject: '學習者發展與適性輔導',
-                        color: 'emerald',
-                        title: '115 學習者發展與適性輔導・問答題專區',
-                        desc: 'CASEL SEL、精緻化與組織化策略、古典/操作制約、Selman 社會觀點取替、行為輔導。',
-                        url: '',       // <-- 若你有分科獨立檔案，可貼在這裡
+                        title: '115 學年度・教檢問答題',
+                        desc: '115 學年度非選擇題與綜合題完整擬答、背誦遮蔽複習庫。',
+                        url: './115_essay.html', // <-- 範例連結！請確認檔案名稱一致，或改成你的路徑
                         newTab: false
                     }
                 ]
@@ -231,39 +178,19 @@
             {
                 year: '114',
                 label: '114 學年度',
-                // 114 年 - 選擇題連結區
+                // 114 年 - 選擇題連結
                 mcq: [
                     {
-                        subject: '教育理念與實務',
-                        color: 'purple',
-                        title: '114 教育理念與實務・選擇題',
-                        desc: '114 學年度選擇題題庫與詳解。',
-                        url: '',       // <-- 請貼上連結
-                        newTab: false
-                    },
-                    {
-                        subject: '學習者發展與適性輔導',
-                        color: 'emerald',
-                        title: '114 學習者發展與適性輔導・選擇題',
-                        desc: '114 學年度選擇題題庫與詳解。',
-                        url: '',       // <-- 請貼上連結
-                        newTab: false
-                    },
-                    {
-                        subject: '課程教學與評量',
-                        color: 'blue',
-                        title: '114 課程教學與評量・選擇題',
-                        desc: '114 學年度選擇題題庫與詳解。',
-                        url: '',       // <-- 請貼上連結
+                        title: '114 學年度・教檢選擇題',
+                        desc: '114 學年度歷屆選擇題練習與解析。',
+                        url: '',       // <-- 請貼上連結，例如：'./114_mcq.html'
                         newTab: false
                     }
                 ],
-                // 114 年 - 問答題連結區
+                // 114 年 - 問答題連結
                 essay: [
                     {
-                        subject: '全科整合',
-                        color: 'indigo',
-                        title: '114 教檢問答題・全科整理',
+                        title: '114 學年度・教檢問答題',
                         desc: '114 學年度非選擇題與綜合題擬答整理。',
                         url: '',       // <-- 請貼上連結，例如：'./114_essay.html'
                         newTab: false
@@ -277,23 +204,21 @@
             {
                 year: '113',
                 label: '113 學年度',
+                // 113 年 - 選擇題連結
                 mcq: [
                     {
-                        subject: '全科整合',
-                        color: 'indigo',
-                        title: '113 教檢選擇題・歷屆測驗',
-                        desc: '113 學年度各科選擇題練習入口。',
-                        url: '',       // <-- 請貼上連結
+                        title: '113 學年度・教檢選擇題',
+                        desc: '113 學年度歷屆選擇題練習與解析。',
+                        url: '',       // <-- 請貼上連結，例如：'./113_mcq.html'
                         newTab: false
                     }
                 ],
+                // 113 年 - 問答題連結
                 essay: [
                     {
-                        subject: '全科整合',
-                        color: 'indigo',
-                        title: '113 教檢問答題・歷屆擬答',
-                        desc: '113 學年度各科非選擇題與綜合題複習入口。',
-                        url: '',       // <-- 請貼上連結
+                        title: '113 學年度・教檢問答題',
+                        desc: '113 學年度非選擇題與綜合題擬答整理。',
+                        url: '',       // <-- 請貼上連結，例如：'./113_essay.html'
                         newTab: false
                     }
                 ]
@@ -305,23 +230,21 @@
             {
                 year: '112',
                 label: '112 學年度',
+                // 112 年 - 選擇題連結
                 mcq: [
                     {
-                        subject: '全科整合',
-                        color: 'indigo',
-                        title: '112 教檢選擇題・歷屆測驗',
-                        desc: '112 學年度各科選擇題練習入口。',
-                        url: '',       // <-- 請貼上連結
+                        title: '112 學年度・教檢選擇題',
+                        desc: '112 學年度歷屆選擇題練習與解析。',
+                        url: '',       // <-- 請貼上連結，例如：'./112_mcq.html'
                         newTab: false
                     }
                 ],
+                // 112 年 - 問答題連結
                 essay: [
                     {
-                        subject: '全科整合',
-                        color: 'indigo',
-                        title: '112 教檢問答題・歷屆擬答',
-                        desc: '112 學年度各科非選擇題與綜合題複習入口。',
-                        url: '',       // <-- 請貼上連結
+                        title: '112 學年度・教檢問答題',
+                        desc: '112 學年度非選擇題與綜合題擬答整理。',
+                        url: '',       // <-- 請貼上連結，例如：'./112_essay.html'
                         newTab: false
                     }
                 ]
@@ -331,16 +254,6 @@
         // =========================================================================
         // 以下為主畫面渲染與互動邏輯（一般情況下無須修改）
         // =========================================================================
-
-        // 標籤顏色樣式對照表
-        const COLOR_MAP = {
-            indigo:  'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300',
-            blue:    'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300',
-            purple:  'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300',
-            emerald: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300',
-            amber:   'bg-amber-100 text-amber-700 dark:bg-amber-900/50 dark:text-amber-300',
-            rose:    'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300'
-        };
 
         // 記住使用者上次瀏覽的年份與題型
         let state = {
@@ -487,14 +400,18 @@
 
             container.innerHTML = items.map(item => {
                 const hasUrl = item.url && item.url.trim() !== '';
-                const badgeClass = COLOR_MAP[item.color] || COLOR_MAP.indigo;
+                const isMcq = state.activeType === 'mcq';
+                const typeBadgeText = isMcq ? '☑️ 選擇題' : '✍️ 問答題';
+                const typeBadgeClass = isMcq
+                    ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'
+                    : 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300';
                 const targetAttr = item.newTab ? 'target="_blank" rel="noopener noreferrer"' : '';
 
                 // 卡片內部的共用內容
                 const cardInner = `
                     <div class="flex items-start justify-between gap-2 mb-3">
-                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${badgeClass}">
-                            ${item.subject}
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${typeBadgeClass}">
+                            ${typeBadgeText}
                         </span>
                         ${hasUrl
                             ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
