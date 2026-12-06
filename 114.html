@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>114 教檢問答題分科複習系統</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Inter 與 Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 平滑捲動與列印樣式優化 */
+    html {
+      scroll-behavior: smooth;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .answer-panel {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-sm shadow-sm">114</span>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+              教師資格考試・問答題分科複習
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            收錄《課程教學與評量》與《學習者發展與適性輔導》共 14 題完整擬答與考前速記
+          </p>
+        </div>
+
+        <!-- 複習進度條 -->
+        <div class="flex items-center gap-3 bg-slate-100/80 px-3.5 py-2 rounded-xl border border-slate-200/80">
+          <div class="text-right">
+            <div class="text-xs text-slate-500 font-medium">已熟練進度</div>
+            <div id="progress-text" class="text-sm font-bold text-indigo-700">0 / 14 題 (0%)</div>
+          </div>
+          <div class="w-20 sm:w-24 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 科別分頁籤 (Subject Tabs) -->
+      <nav class="flex flex-wrap items-center gap-2 mt-4 no-print" aria-label="科別篩選">
+        <button data-subject="all" class="subject-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm">
+          全部科目 <span class="ml-1 text-xs opacity-85" id="count-all">14</span>
+        </button>
+        <button data-subject="curriculum" class="subject-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          課程教學與評量 <span class="ml-1 text-xs opacity-75" id="count-curriculum">7</span>
+        </button>
+        <button data-subject="learner" class="subject-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          學習者發展與適性輔導 <span class="ml-1 text-xs opacity-75" id="count-learner">7</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+    <!-- 工具列：搜尋、篩選、自測模式切換 -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-sm no-print">
+      <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <!-- 搜尋框 -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="搜尋關鍵字（例如：泰勒、檔案評量、溫納、馬西亞、探究、我訊息...）"
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
+          />
+        </div>
+
+        <!-- 輔助按鈕群組 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 題型篩選 -->
+          <select id="type-filter" class="px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">所有題型</option>
+            <option value="非選擇題">僅看非選擇題</option>
+            <option value="綜合題">僅看綜合題</option>
+            <option value="unmastered">僅看未熟練題目</option>
+          </select>
+
+          <!-- 展開/隱藏所有答案 -->
+          <button id="toggle-all-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors cursor-pointer">
+            <svg id="toggle-all-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            <span id="toggle-all-label">全部隱藏答案（自測）</span>
+          </button>
+
+          <!-- 列印按鈕 -->
+          <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer" title="列印或另存 PDF">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span class="hidden sm:inline">列印</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 檔案整合小提示 -->
+      <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <span>💡 提示：已自動整合完整滿分擬答與 PDF 考前速記表；點擊各題「已熟練」會自動儲存在瀏覽器中。</span>
+        <span id="result-count" class="font-semibold text-slate-600 shrink-0 ml-2">顯示 14 題</span>
+      </div>
+    </section>
+
+    <!-- 題目卡片列表容器 -->
+    <div id="questions-container" class="space-y-6"></div>
+
+    <!-- 空狀態提示 -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-base font-bold text-slate-800">找不到符合條件的題目</h3>
+      <p class="text-sm text-slate-500 mt-1">請嘗試清除搜尋關鍵字或切換其他科別與篩選條件。</p>
+      <button id="reset-filters-btn" class="mt-4 px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-xl hover:bg-indigo-700 transition-colors cursor-pointer">
+        重設所有篩選
+      </button>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>114 學年度高級中等以下學校及幼兒園教師資格考試・個人複習整理</span>
+      <button id="clear-progress-btn" class="text-slate-400 hover:text-rose-600 transition-colors cursor-pointer">
+        清除所有熟練紀錄
+      </button>
+    </div>
+  </footer>
+
+  <!-- 訊息提示框 (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast-content" class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2">
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 題庫資料定義：依科別完整收錄所有題目、情境、滿分擬答與考前速記
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      // ==================== 科目一：課程教學與評量 ====================
+      {
+        id: "cur-1",
+        subjectKey: "curriculum",
+        subjectName: "課程教學與評量",
+        type: "非選擇題",
+        number: "第一題",
+        points: 10,
+        tags: ["泰勒", "課程組織", "順序性", "繼續性", "統整性"],
+        scenario: "",
+        question: "何謂課程組織的「順序性」、「繼續性」及「統整性」(6 分)？並舉出一個應用「統整性」課程組織的例子(4 分)。",
+        answerHtml: `
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">一、課程組織三大規準之涵義 (6 分)</h4>
+              <ul class="space-y-2 text-slate-700 list-disc pl-5">
+                <li><strong class="text-indigo-700">順序性 (Sequence)</strong>：指課程內容與學習經驗的排列，依據學生的認知發展階層或學科知識的邏輯結構，進行<strong>「由簡入繁、由淺入深、由具體到抽象」</strong>的累積性遞進。<br><span class="text-sm text-slate-500">例：數學科先學習基礎的加減運算，再進階學習乘除與代數概念。</span></li>
+                <li><strong class="text-indigo-700">繼續性 (Continuity)</strong>：指課程中重要的核心概念、技能或價值，在不同學期、年級或學習階段中，進行<strong>「直線式、縱向的重複出現」</strong>，以幫助學生鞏固長期記憶與基礎能力。<br><span class="text-sm text-slate-500">例：公民科在國小、國中與高中各階段，皆重複出現「民主法治」之核心概念。</span></li>
+                <li><strong class="text-indigo-700">統整性 (Integration)</strong>：指打破單一學科邊界，將不同領域或學科的知識與經驗進行<strong>「橫向聯繫與融合」</strong>，協助學生將分散的學科知識融會貫通，以培養解決真實生活問題的綜合能力。</li>
+              </ul>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">二、應用「統整性」課程組織之例子 (4 分)</h4>
+              <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3.5 text-slate-700">
+                <p class="font-semibold text-indigo-900 mb-1.5">主題案例：「家族永續旅遊小達人」跨領域主題專題課程</p>
+                <p class="text-sm mb-2">以「解決真實生活中的家族旅遊規劃問題」為核心任務，橫向統整多學科範疇：</p>
+                <ul class="space-y-1 text-sm list-disc pl-5">
+                  <li><strong>社會與地理領域</strong>：引導學生繪製旅遊路線地圖，並分析當地的地理環境、景點與文化特色。</li>
+                  <li><strong>數學與生活知能領域</strong>：進行行程費用編列、門票與交通工具之預算規劃與比價算式。</li>
+                  <li><strong>資訊科技領域</strong>：運用網路搜尋工具進行景點資料彙整，並設計線上問卷蒐集家族成員的旅遊偏好。</li>
+                </ul>
+                <p class="text-sm mt-2 text-indigo-800 font-medium">→ 統整成果：打破學科藩籬，將各科知識轉化為實務旅遊規劃方案，解決真實生活問題。</p>
+              </div>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-semibold">組織規準</th>
+                  <th class="py-2 px-3 font-semibold">軸向關係</th>
+                  <th class="py-2 px-3 font-semibold">核心定義</th>
+                  <th class="py-2 px-3 font-semibold">記憶口訣 / 關鍵字</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">順序性 (Sequence)</td>
+                  <td class="py-2 px-3">縱向 (Vertical)</td>
+                  <td class="py-2 px-3">內容依難易程度排列、加深加廣</td>
+                  <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-semibold">螺線遞進</span> 由淺入深、由簡入繁</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">繼續性 (Continuity)</td>
+                  <td class="py-2 px-3">縱向 (Vertical)</td>
+                  <td class="py-2 px-3">重要核心概念在不同階段反覆出現</td>
+                  <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-semibold">直線重複</span> 重複、螺旋累積、熟練</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">統整性 (Integration)</td>
+                  <td class="py-2 px-3">橫向 (Horizontal)</td>
+                  <td class="py-2 px-3">打破學科邊界，串聯不同領域經驗</td>
+                  <td class="py-2 px-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-semibold">橫向融合</span> 跨領域、融會貫通</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "cur-2",
+        subjectKey: "curriculum",
+        subjectName: "課程教學與評量",
+        type: "非選擇題",
+        number: "第二題",
+        points: 10,
+        tags: ["教學計畫", "教案設計", "起點行為", "教學策略", "評量", "教具"],
+        scenario: "",
+        question: "擬定教學計畫時，除考量課程主題、設計理念、學習目標外，還需納入哪些重要的元素？請寫出四項並分別說明考慮該元素的理由。(10 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <p class="text-sm text-slate-600">擬定教學計畫時，除課程主題、設計理念與學習目標外，尚需納入以下四項重要元素及考慮理由（答題時務必明確標示「元素名稱」與「考慮理由」）：</p>
+            <ol class="space-y-3 list-decimal pl-5">
+              <li>
+                <strong class="text-indigo-700">學生起點行為與特質分析 (2.5 分)</strong><br>
+                <span class="font-semibold text-slate-800">考慮理由：</span>尊重學生的適性差異與先備知識。掌握學生的認知發展階段、學習風格與興趣，方能因材施教，設計切合學生理解能力與起點經驗的教學內容，提供適當的學習鷹架。
+              </li>
+              <li>
+                <strong class="text-indigo-700">教學策略與活動流程（含時間分配） (2.5 分)</strong><br>
+                <span class="font-semibold text-slate-800">考慮理由：</span>確保教學活動能循序漸進引導學生達成學習目標。透過講述、合作學習或問題導向探究等策略之適性運用，並合理規劃時間脈絡（引起動機、發展活動、綜合活動），以維持課堂流暢度與學生的學習專注度。
+              </li>
+              <li>
+                <strong class="text-indigo-700">學習評量方式 (2.5 分)</strong><br>
+                <span class="font-semibold text-slate-800">考慮理由：</span>即時檢核學習成效並提供教學回饋。採行形成性與多元評量（如課堂問答、實作評量、檔案評量），能全方位評估不同適性學生的學習表現，並作為教師調整教學策略與進行補救教學之依據。
+              </li>
+              <li>
+                <strong class="text-indigo-700">教學資源與媒體教具 (2.5 分)</strong><br>
+                <span class="font-semibold text-slate-800">考慮理由：</span>提升學習動機並輔助抽象概念之理解。妥善規劃多媒體簡報、教具或數位學習平台等資源，能藉由多重感官刺激吸引學生注意力，化抽象知識為具體，提升課堂互動與教學效益。
+              </li>
+            </ol>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-semibold w-1/3">教學計畫元素</th>
+                  <th class="py-2 px-3 font-semibold">考慮該元素的核心理由 (Why)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">1. 學生起點行為</td>
+                  <td class="py-2 px-3">診斷先備知識與適性差異，以提供適當學習鷹架與因材施教。</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">2. 教學策略與流程</td>
+                  <td class="py-2 px-3">建立明確教學脈絡與時間管理，引導學生循序漸進達成學習目標。</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">3. 學習評量設計</td>
+                  <td class="py-2 px-3">全方位檢核學習成效，提供即時診斷與回饋，發揮「促進學習的評量」功能。</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">4. 教學資源與教具</td>
+                  <td class="py-2 px-3">透過多重感官刺激吸引學習動機，協助抽象概念之具體化理解。</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">5. 議題融入（備選）</td>
+                  <td class="py-2 px-3">連結真實生活情境，涵養十二年國教之跨領域核心素養。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "cur-3",
+        subjectKey: "curriculum",
+        subjectName: "課程教學與評量",
+        type: "非選擇題",
+        number: "第三題",
+        points: 10,
+        tags: ["檔案評量", "學習結果的評量", "促進學習的評量", "評量即學習", "AoL", "AfL", "AaL"],
+        scenario: "吳老師打算運用檔案評量，以達成「學習結果的評量」、「促進學習的評量」、「評量即學習」這三種不同評量的目的。題目已給定「學習結果的評量」之目的（評估學生總結性的學習成果）與做法（蒐集檔案依規準評分作為學期總成績）。",
+        question: "請寫出表格中「促進學習的評量」對應的目的 (A) 及檔案評量做法 (B)，以及「評量即學習」對應的目的 (C) 及檔案評量做法 (D)。(10 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <p><strong class="text-indigo-700">A（促進學習的評量－評量目的）：</strong>在學習歷程中，即時診斷學生的學習進度與困難，提供形成性回饋，以協助學生改進學習，並作為教師調整教學策略之依據。</p>
+              <p><strong class="text-indigo-700">B（促進學習的評量－檔案評量做法）：</strong>教師在檔案累積過程中，定期審閱學生的學習檔案作品，給予具體的評語與修訂建議（形成性回饋），引導學生據以修正與完善檔案內容。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <p><strong class="text-emerald-700">C（評量即學習－評量目的）：</strong>培養學生的「後設認知」與自我調節學習能力，使學生轉化為評量的主體，透過自我評量與反思，主動監控與管理自身的學習歷程。</p>
+              <p><strong class="text-emerald-700">D（評量即學習－檔案評量做法）：</strong>引導學生運用「自我評量規準表 (Rubric)」對自己的檔案作品進行評估，並撰寫「學習省思札記 (Reflection Journal)」或進行同儕互評，記錄個人學習成長與訂定未來改進目標。</p>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-semibold">評量類型</th>
+                  <th class="py-2 px-3 font-semibold">核心英文</th>
+                  <th class="py-2 px-3 font-semibold">主體</th>
+                  <th class="py-2 px-3 font-semibold">核心目的</th>
+                  <th class="py-2 px-3 font-semibold">檔案評量具體做法</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">學習結果的評量</td>
+                  <td class="py-2 px-3 font-mono text-xs">Assessment OF Learning (AoL)</td>
+                  <td class="py-2 px-3">教師</td>
+                  <td class="py-2 px-3">總結性評估、給予成績打分</td>
+                  <td class="py-2 px-3">彙整最終檔案作品，依規準評分作為學期總成績。</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-indigo-800">促進學習的評量</td>
+                  <td class="py-2 px-3 font-mono text-xs">Assessment FOR Learning (AfL)</td>
+                  <td class="py-2 px-3">教師 / 師生</td>
+                  <td class="py-2 px-3">診斷困難、提供形成性回饋、調整教學</td>
+                  <td class="py-2 px-3">教師定期審閱檔案，給予評語與修改建議，引導學生修訂。</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-emerald-800">評量即學習</td>
+                  <td class="py-2 px-3 font-mono text-xs">Assessment AS Learning (AaL)</td>
+                  <td class="py-2 px-3">學生自己</td>
+                  <td class="py-2 px-3">培養後設認知、自我監控與調節</td>
+                  <td class="py-2 px-3">學生進行自我評量、同儕互評、撰寫學習省思札記。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-xs text-rose-700 font-medium mt-2">⚠️ 易錯提醒：「學生自我反思、寫反思筆記」屬於 <strong>評量即學習 (AaL)</strong>，切勿誤寫到促進學習的評量 (AfL)！</p>
+        `
+      },
+      {
+        id: "cur-4",
+        subjectKey: "curriculum",
+        subjectName: "課程教學與評量",
+        type: "綜合題",
+        number: "第四題",
+        points: 4,
+        tags: ["自主學習", "自我反思與調整", "提問設計", "綠色消費"],
+        scenario: "陳老師為青青高中自主學習的指導老師，某位學生的自主學習計畫為「綠色消費之研究」，目標為瞭解綠色消費知識、探討不同社經背景市民的差別並提出小論文報告。執行進度：第 1-2 週認識小論文體例；第 3-6 週蒐集與閱讀資料；第 7-10 週設計問卷與調查；第 11-14 週分析結果形成結論；第 15-18 週撰寫小論文報告。",
+        question: "陳老師想瞭解學生在該計畫執行後「自我反思與調整」能力的提升情形。請提出兩項提問，以引導學生反思自主學習的規畫、執行或結果。(4 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <p class="text-sm text-slate-600">（作答技巧：題目要求「提出提問」，務必寫成教師對學生說的<strong>直接問句「……？」</strong>）</p>
+            <ol class="space-y-3 list-decimal pl-5">
+              <li>
+                <strong class="text-indigo-700">引導「執行歷程與時間策略」之反思與調整：</strong><br>
+                「回顧第 7 至 10 週進行問卷設計與施測的過程，當初規劃的時間是否充裕？若遇到問卷回收不如預期或進度延宕時，你採取了哪些調整策略來克服困難？」
+              </li>
+              <li>
+                <strong class="text-indigo-700">引導「資料蒐集與先備知識」之反思與調整：</strong><br>
+                「在第 3 至 6 週閱讀綠色消費文獻時，你發現自己現有的先備知識是否足夠理解相關內容？在面對理解瓶頸時，你如何尋求資源或調整閱讀方法以完成小論文？」
+              </li>
+            </ol>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="space-y-2 text-sm text-slate-700">
+            <p class="font-semibold text-slate-900">📌 反思提問設計黃金公式：</p>
+            <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 font-medium text-xs sm:text-sm">
+              【結合文本具體週次/任務】＋【詢問遭遇情境/困難】＋【詢問如何調整/未來改進】
+            </div>
+            <ul class="space-y-1 list-disc pl-5 text-xs sm:text-sm">
+              <li><strong>反思「規畫 (Planning)」</strong>：「當初設定目標／時間分配是否合理？若重新規劃會如何修改？」</li>
+              <li><strong>反思「執行 (Execution)」</strong>：「執行問卷／蒐集資料時遇到什麼未預期的困難？你採取了什麼替代策略？」</li>
+              <li><strong>反思「結果與收穫 (Outcome)」</strong>：「最終產出的小論文是否達成當初目標？這段自主學習過程讓你學到最寶貴的能力是什麼？」</li>
+            </ul>
+          </div>
+        `
+      },
+      {
+        id: "cur-5",
+        subjectKey: "curriculum",
+        subjectName: "課程教學與評量",
+        type: "綜合題",
+        number: "第五題",
+        points: 6,
+        tags: ["自主學習", "108課綱", "核心素養", "解決問題", "資訊素養"],
+        scenario: "（續第四題）陳老師為青青高中自主學習的指導老師，某位學生的自主學習計畫為「綠色消費之研究」，包含認識小論文體例、蒐集與閱讀資料、設計與實施問卷、分析結果及撰寫小論文報告。",
+        question: "除了「自我反思與調整」能力以及「計畫的規畫、執行與管理」能力之外，請另寫出透過自主學習想要培養學生的兩種能力或態度，並說明理由。(6 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <ol class="space-y-3 list-decimal pl-5">
+              <li>
+                <strong class="text-indigo-700">系統思考與解決問題能力 (3 分)</strong><br>
+                <span class="font-semibold text-slate-800">理由：</span>學生在自主學習過程中，需自行界定探究主題（如「綠色消費」）與研究問題，並透過文獻蒐集、問卷調查設計、數據分析到小論文撰寫等完整實作歷程，學習如何整合資訊並提出合理結論，能實質提升其面對複雜問題時的邏輯分析與系統化解決問題能力。
+              </li>
+              <li>
+                <strong class="text-indigo-700">資訊整合與媒體素養能力（或「主動探究之終身學習態度」）(3 分)</strong><br>
+                <span class="font-semibold text-slate-800">理由：</span>學生在自主學習期間，需主動尋找、閱讀並判讀大量與「綠色消費」相關的圖書與文獻資料，過程中能培養學生篩選有效資訊、摘要統整與數據解讀的資訊素養；同時打破被動接收知識的傳統模式，激發其對社會議題主動探索與終身學習之熱情。
+              </li>
+            </ol>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3 bg-white rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">🧠 認知與技能層面（對照 108 課綱）</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700 text-xs sm:text-sm">
+                <li><strong>系統思考與解決問題能力</strong>（界定問題、實施探究、分析數據、形成結論）</li>
+                <li><strong>資訊整合與媒體素養能力</strong>（文獻檢索、資料判讀、資訊彙整與摘述）</li>
+                <li><strong>符號運用與溝通表達能力</strong>（小論文格式、數據圖表呈現、成果發表）</li>
+              </ul>
+            </div>
+            <div class="p-3 bg-white rounded-xl border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">❤️ 情意與態度層面</div>
+              <ul class="list-disc pl-4 space-y-1 text-slate-700 text-xs sm:text-sm">
+                <li><strong>主動探究與終身學習態度</strong>（出於內在興趣、主動求知、保持好奇心）</li>
+                <li><strong>挫折忍受力與自我效能感</strong>（面對探究瓶頸尋找解方，建立獨立學習自信）</li>
+              </ul>
+            </div>
+          </div>
+          <p class="text-xs text-rose-700 font-medium mt-2">⚠️ 審題避雷：避免寫「後設認知能力」，因後設認知的計畫與監控容易與題目已排除的「計畫管理」及「自我反思」重疊。</p>
+        `
+      },
+      {
+        id: "cur-6",
+        subjectKey: "curriculum",
+        subjectName: "課程教學與評量",
+        type: "綜合題",
+        number: "第六題",
+        points: 4,
+        tags: ["探究教學", "引導性探究", "結構性探究", "開放性探究", "SDG11"],
+        scenario: "幸福國中以「SDG11 永續城市」為主題開設彈性學習課程，教師提出的探究問題為「交通系統的設計如何影響城市的碳排放？」再讓學生分組設計資料蒐集方法進行探究。課程實施後，發現學生未能積極投入探究過程。",
+        question: "探究教學類型包含開放性探究、引導性探究和結構性探究。請根據情境判斷該校彈性學習課程採何種探究教學類型(2 分)？並說明理由(2 分)。",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <p><strong class="text-indigo-700">探究教學類型：</strong><span class="font-bold text-slate-900">引導性探究（Guided Inquiry）</span>。</p>
+            <div>
+              <strong class="text-indigo-700">理由：</strong>
+              <ul class="list-disc pl-5 space-y-1.5 mt-1">
+                <li><strong>扣合文本特徵：</strong>情境中探究的主題與問題由教師給定（「交通系統設計如何影響城市碳排放？」），但後續的探究程序與資料蒐集方式則由學生分組自行設計與執行，符合引導性探究「教師定題、學生設計程序」之特徵。</li>
+                <li><strong>概念對比劃分：</strong>相較於<strong>結構性探究</strong>（教師同時提供問題與操作步驟程序），本課程將資料蒐集方法交由學生自主規劃；相較於<strong>開放性探究</strong>（由學生自行發現並提出探究問題），本課程之問題係由教師引導提出，故屬引導性探究。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <p class="text-sm font-bold text-indigo-800 mb-2">⚡ 考前速記：教師定題、學生設計程序 ＝ 引導性探究</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-semibold">探究類型</th>
+                  <th class="py-2 px-3 font-semibold">探究問題 (Question)</th>
+                  <th class="py-2 px-3 font-semibold">探究程序 (Procedure)</th>
+                  <th class="py-2 px-3 font-semibold">解答/結論 (Solution)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">結構性探究 (Structured)</td>
+                  <td class="py-2 px-3">教師提供</td>
+                  <td class="py-2 px-3">教師提供</td>
+                  <td class="py-2 px-3">學生自行導出</td>
+                </tr>
+                <tr class="bg-indigo-50/50">
+                  <td class="py-2 px-3 font-bold text-indigo-800">引導性探究 (Guided) ★</td>
+                  <td class="py-2 px-3 font-medium">教師提供</td>
+                  <td class="py-2 px-3 font-medium text-indigo-700">學生自行設計</td>
+                  <td class="py-2 px-3 font-medium">學生自行導出</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">開放性探究 (Open)</td>
+                  <td class="py-2 px-3">學生自行提出</td>
+                  <td class="py-2 px-3">學生自行設計</td>
+                  <td class="py-2 px-3">學生自行導出</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "cur-7",
+        subjectKey: "curriculum",
+        subjectName: "課程教學與評量",
+        type: "綜合題",
+        number: "第七題",
+        points: 6,
+        tags: ["探究教學", "鷹架", "起點行為", "自主調節", "合作學習"],
+        scenario: "（續第六題）幸福國中以「SDG11 永續城市」為主題開設彈性學習課程，教師提出探究問題「交通系統的設計如何影響城市的碳排放？」再讓學生分組設計資料蒐集方法進行探究。課程實施後，發現學生未能積極投入探究過程。",
+        question: "針對情境中「學生未能積極投入探究過程」的問題，分別從「教師教學」和「學生學習」兩方面，各提出兩項可能的成因。(6 分)",
+        answerHtml: `
+          <div class="space-y-4 text-slate-700">
+            <div>
+              <h4 class="font-bold text-indigo-800 mb-1.5">一、教師教學方面（兩項成因，3 分）</h4>
+              <ol class="list-decimal pl-5 space-y-2">
+                <li><strong>未進行起點行為診斷，探究問題與學生生活經驗脫節：</strong>教師提出的問題「交通系統如何影響城市碳排放」過於宏觀且抽象，未連結學生的在地經驗與生活情境（未了解學生的起點行為與興趣），導致無法引發學生的學習動機與探究渴望。</li>
+                <li><strong>未提供充分的探究鷹架與引導（鷹架支持不足）：</strong>在引導性探究中，教師直接要求學生「自主設計資料蒐集方法」，但未在前期提供具體的探究步驟範例、資料搜尋工具或組間討論架構（鷹架不足），使學生因不知如何著手而產生無力感。</li>
+              </ol>
+            </div>
+            <div>
+              <h4 class="font-bold text-emerald-800 mb-1.5">二、學生學習方面（兩項成因，3 分）</h4>
+              <ol class="list-decimal pl-5 space-y-2">
+                <li><strong>缺乏探究與資料蒐集之先備知識與技能：</strong>學生可能尚未具備設計問卷、進行實地訪談或分析碳排放數據等「探究技能 (Inquiry Skills)」，面對高開放度的探究任務時，容易因能力落差而挫折退縮。</li>
+                <li><strong>缺乏自主調節學習能力與小組合作技能：</strong>學生習慣被動接收知識，缺乏自主規劃時間與進度之自我調節能力；同時在分組合作中，若缺乏溝通協調與分工技能，易導致組員參與度不均或推諉責任，進而降低整體投入度。</li>
+              </ol>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950 space-y-1">
+            <div class="font-bold">⚡ 秒記口訣（兩方面、各兩項，共四點不可漏寫）：</div>
+            <div>• <strong>教師教學端</strong>：不懂學生（未診斷起點行為／缺乏生活連結）、不會搭鷹架（鷹架指引不足）。</div>
+            <div>• <strong>學生學習端</strong>：不會探究（缺乏探究先備技能）、不會自主管理（缺乏自主調節 SRL 與合作分工能力）。</div>
+          </div>
+        `
+      },
+
+      // ==================== 科目二：學習者發展與適性輔導 ====================
+      {
+        id: "lrn-1",
+        subjectKey: "learner",
+        subjectName: "學習者發展與適性輔導",
+        type: "非選擇題",
+        number: "第一題",
+        points: 10,
+        tags: ["我訊息", "I-message", "同儕關係", "SEL", "角色扮演", "班級輔導"],
+        scenario: "小江天生觸覺敏銳，不喜歡別人碰他。導師觀察到小江常因同學無意間碰到他的手臂，便大叫：「走開！你幹嘛？」導致同儕關係不佳。小江雖想改善與同學的關係，但不知該怎麼做。",
+        question: "(1) 寫出小江可如何運用「我訊息」(I-message) 改善同儕關係的例句。(4 分)\n(2) 除了「我訊息」，簡述兩項導師可以協助小江的輔導做法，並分別說明理由。(6 分)",
+        answerHtml: `
+          <div class="space-y-4 text-slate-700">
+            <div>
+              <h4 class="font-bold text-teal-800 mb-1.5">(1) 運用「我訊息」(I-message) 的例句 (4 分)</h4>
+              <p class="text-sm text-slate-600 mb-2">依「情境（發生什麼）→ 感受（我有何感受）→ 原因（為什麼）→ 請求（希望如何）」結構撰寫：</p>
+              <div class="p-3.5 bg-teal-50/70 border border-teal-200 rounded-xl text-teal-950 font-medium">
+                「剛剛你不小心碰到我手臂的時候（情境），我覺得很不舒服而且有點嚇到（感受），因為我的皮膚比較敏感、不習慣突然被碰觸（原因），下次找我說話時，希望你可以先叫我的名字就好，不要直接拍或碰我，謝謝你（請求）。」
+              </div>
+            </div>
+            <div>
+              <h4 class="font-bold text-teal-800 mb-1.5">(2) 兩項導師可協助小江的輔導做法與理由 (6 分)</h4>
+              <ol class="list-decimal pl-5 space-y-2.5">
+                <li>
+                  <strong>班級輔導與角色扮演（改變環境，增進同理）：</strong><br>
+                  導師可在班會或輔導活動中，設計「尊重身體界線與個別差異」的班級輔導課程，透過角色扮演引導全班同學理解每個人對觸覺的敏感度不同，破除同學對小江大叫的誤解，營造接納與尊重的友善班級氛圍。
+                </li>
+                <li>
+                  <strong>個別輔導與社會情緒學習 SEL（調節自己，改善溝通）：</strong><br>
+                  透過個別輔導與小江建立信任關係，結合 SEL（社會情緒學習）教導其情緒覺察與自我調節技巧（如深呼吸、暫停三秒冷靜），並實際演練正向人際溝通與替代行為，減少衝動大叫的情況，逐步建立良好同儕關係。
+                </li>
+              </ol>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                  <th class="py-2 px-3 font-semibold">項目</th>
+                  <th class="py-2 px-3 font-semibold">核心重點</th>
+                  <th class="py-2 px-3 font-semibold">速記口訣</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">我訊息 (I-message)</td>
+                  <td class="py-2 px-3">情境、感受、原因、請求</td>
+                  <td class="py-2 px-3 font-medium text-teal-800">發生什麼 → 我有何感受 → 為什麼 → 希望如何</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">輔導做法一</td>
+                  <td class="py-2 px-3">角色扮演、班級輔導</td>
+                  <td class="py-2 px-3 font-medium text-teal-800">改變環境，增進同理</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-semibold text-slate-900">輔導做法二</td>
+                  <td class="py-2 px-3">SEL、個別輔導</td>
+                  <td class="py-2 px-3 font-medium text-teal-800">調節自己，改善溝通</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: "lrn-2",
+        subjectKey: "learner",
+        subjectName: "學習者發展與適性輔導",
+        type: "非選擇題",
+        number: "第二題",
+        points: 10,
+        tags: ["長期記憶", "陳述性知識", "程序性知識", "自我調整知識", "條件性知識"],
+        scenario: "",
+        question: "人類長期記憶中的知識分為陳述性知識 (declarative knowledge)、程序性知識 (procedural knowledge)、及自我調整的知識 (self-regulatory knowledge)／條件性知識 (conditional knowledge)。舉例說明這三種知識並提出可增進該種知識的具體做法。(10 分)",
+        answerHtml: `
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse border border-slate-200 rounded-xl overflow-hidden">
+              <thead>
+                <tr class="bg-teal-50 text-teal-900 border-b border-teal-200">
+                  <th class="py-2.5 px-3 font-bold w-1/5">知識類型</th>
+                  <th class="py-2.5 px-3 font-bold w-2/5">舉例說明</th>
+                  <th class="py-2.5 px-3 font-bold w-2/5">增進知識的具體作法</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                <tr>
+                  <td class="py-3 px-3 font-bold text-slate-900 align-top">陳述性知識<br><span class="text-xs font-normal text-slate-500">Knowing WHAT</span></td>
+                  <td class="py-3 px-3 align-top">背誦英文單字字義、歷史事件年份或科學定理（關於「是什麼」的事實與概念知識）。</td>
+                  <td class="py-3 px-3 align-top">採用<strong>「精緻化編碼策略」</strong>（用自己的話自我解釋／舉例）與<strong>「組織化策略」</strong>（繪製概念圖／階層圖），並搭配<strong>「自我檢測（提取練習）」</strong>以加深記憶存取。</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold text-slate-900 align-top">程序性知識<br><span class="text-xs font-normal text-slate-500">Knowing HOW</span></td>
+                  <td class="py-3 px-3 align-top">打羽球的發球技巧、騎腳踏車或解數學二次方程式（關於「如何做」的動作或認知步驟技能）。</td>
+                  <td class="py-3 px-3 align-top">透過<strong>「教師示範（示範引導）」</strong>，將複雜技能<strong>「拆解為小步驟分段練習」</strong>，並給予即時修正回饋，進行<strong>「過度練習」</strong>以達到自動化運作。</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-bold text-slate-900 align-top">自我調整／條件性知識<br><span class="text-xs font-normal text-slate-500">Knowing WHEN &amp; WHY</span></td>
+                  <td class="py-3 px-3 align-top">知道「何時 (WHEN)」該使用劃重點策略、「何時與為何 (WHY)」應改用語意心智圖來準備考試的條件判斷知識。</td>
+                  <td class="py-3 px-3 align-top">指導學生撰寫<strong>「學習策略反思日誌」</strong>，比較不同學習策略在各學科單元的使用效果與適用時機，培養自我監控與策略選擇能力。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700 space-y-1">
+            <div>⚡ <strong>三知識秒殺口訣</strong>：</div>
+            <div>• 陳述性 (<strong>WHAT</strong>) → 精緻化 + 組織化（概念圖）+ 提取練習</div>
+            <div>• 程序性 (<strong>HOW</strong>) → 示範 + 拆解分段練習 + 回饋 + 過度練習</div>
+            <div>• 條件性 / 自我調整 (<strong>WHEN &amp; WHY</strong>) → 學習策略反思日誌 + 比較策略適用時機</div>
+          </div>
+        `
+      },
+      {
+        id: "lrn-3",
+        subjectKey: "learner",
+        subjectName: "學習者發展與適性輔導",
+        type: "非選擇題",
+        number: "第三題",
+        points: 10,
+        tags: ["柯柏格", "Kohlberg", "道德發展", "塞爾門", "Selman", "友誼發展"],
+        scenario: "小齊和小光是高中摯友，許多內心事只願意跟對方說。某天，小光偷了同學的筆電，並找小齊一起用這台筆電玩遊戲。",
+        question: "(1) 小齊對小光的偷竊行為感到不解，並表示不妥。依據柯柏格 (L. Kohlberg) 的道德發展理論，寫出道德成規期階段三與階段四的名稱 (A、C)，並分別舉例小齊在這兩個階段可能回應小光的語句 (B、D)。(6 分)\n(2) 小齊接著嚴正拒絕使用這台筆電，並表示從未想過小光會做這種糟糕的事情；儘管如此，仍努力靜下心來瞭解小光偷竊筆電的理由。在塞爾門 (R. Selman) 友誼發展階段論中（短暫的友伴、單向協助、雙向合作、親密互享、自主相互依賴），小齊較可能處於哪一個階段？並說明二項原因。(4 分)",
+        answerHtml: `
+          <div class="space-y-4 text-slate-700">
+            <div>
+              <h4 class="font-bold text-teal-800 mb-2">(1) 柯柏格道德發展階段與回應語句 (6 分)</h4>
+              <div class="space-y-2.5">
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <p><strong>A（階段三名稱）：</strong>尋求認可取向（或「人際和諧取向／好孩子取向」）</p>
+                  <p class="mt-1"><strong>B（回應小光的語句）：</strong>「我們是這麼好的朋友，你偷東西會讓大家覺得我們是不誠實的人，也會破壞大家的信任，你應該趕快還回去做個好孩子。」</p>
+                </div>
+                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                  <p><strong>C（階段四名稱）：</strong>順從權威與維護社會秩序取向（或「法律與秩序取向」）</p>
+                  <p class="mt-1"><strong>D（回應小光的語句）：</strong>「偷竊是違法的行為，每個人都必須遵守法律與學校規則，不可以據為己有，我必須通報老師處理。」</p>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-bold text-teal-800 mb-2">(2) 塞爾門友誼發展階段與原因 (4 分)</h4>
+              <p class="mb-2"><strong>階段名稱：</strong><span class="font-bold text-slate-900">自主相互依賴 (Autonomous Interdependent) 階段</span></p>
+              <p class="font-semibold text-slate-800 mb-1">二項原因：</p>
+              <ol class="list-decimal pl-5 space-y-1.5">
+                <li><strong>具備個人自主性與獨立立場 (Autonomy)：</strong>小齊能嚴正拒絕不當行為，敢於對摯友表達不同立場與道德界線，不因親密關係而盲從附和。</li>
+                <li><strong>具備深層理解與相互依賴 (Interdependence)：</strong>小齊在面對衝突時，仍願意靜下心傾聽並理解小光偷竊背後的動機，尊重對方的獨立人格，同時維持彼此深厚的情感連結。</li>
+              </ol>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700 space-y-1.5">
+            <div>⚡ <strong>柯柏格成規期區分</strong>：階段三看重「人際評價、當好人、不辜負信任」；階段四看重「法律、校規、社會秩序」。</div>
+            <div>⚡ <strong>塞爾門最高階段（自主相互依賴）關鍵</strong>：拆解字面即答案——<strong>自主</strong>（堅持原則、不盲從）＋<strong>相互依賴</strong>（面對衝突仍願意傾聽理解、維繫情感）。</div>
+          </div>
+        `
+      },
+      {
+        id: "lrn-4",
+        subjectKey: "learner",
+        subjectName: "學習者發展與適性輔導",
+        type: "綜合題",
+        number: "第四題",
+        points: 6,
+        tags: ["溫納", "Weiner", "歸因理論", "能力歸因", "運氣歸因", "三向度"],
+        scenario: "期中考試後，老師聽到班上兩位學生在聊天：\n甲生：「反正我就不是讀書的料，怎麼讀都沒用。我這次也是考卷一發下來，寫完姓名後，把選擇題猜一猜，便趴在桌上睡覺。」\n乙生：「好衰，我明明很努力準備，還熬夜讀書，結果這次考出來的很多題目我剛好都沒讀到。」",
+        question: "根據溫納 (B. Weiner) 的歸因理論，分別從三向度分析甲生、乙生對自己學習成敗的解釋。(6 分)",
+        answerHtml: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-slate-700">
+            <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-200">
+              <h4 class="font-bold text-rose-900 mb-2">1. 甲生之歸因分析：能力歸因 (3 分)</h4>
+              <p class="text-sm mb-2">甲生表示「不是讀書的料、怎麼讀都沒用」，係將失敗歸因於<strong>「能力 (Ability)」不足</strong>。三向度分析如下：</p>
+              <ul class="list-disc pl-5 text-sm space-y-1">
+                <li><strong>因素來源 (Locus of Control)：</strong>內部（能力屬於個體內在特徵）。</li>
+                <li><strong>穩定性 (Stability)：</strong>穩定（能力為長期相對固定的特質）。</li>
+                <li><strong>可控性 (Controllability)：</strong>不可控（個體無法自主掌控或隨意改變自身能力）。</li>
+              </ul>
+            </div>
+            <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-200">
+              <h4 class="font-bold text-sky-900 mb-2">2. 乙生之歸因分析：運氣歸因 (3 分)</h4>
+              <p class="text-sm mb-2">乙生表示「好衰、考出來的題目剛好沒讀到」，係將失敗歸因於<strong>「運氣 (Luck)」不佳</strong>。三向度分析如下：</p>
+              <ul class="list-disc pl-5 text-sm space-y-1">
+                <li><strong>因素來源 (Locus of Control)：</strong>外部（運氣屬於外在環境情境）。</li>
+                <li><strong>穩定性 (Stability)：</strong>不穩定（運氣隨時空情境而變動）。</li>
+                <li><strong>可控性 (Controllability)：</strong>不可控（個體無法經由意志掌控運氣好壞）。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700">
+            ⚡ <strong>溫納歸因三向度口訣</strong>：來源（內／外）、穩定性（穩／不穩）、可控性（可控／不可控）。<br>
+            • <strong>能力</strong> ＝ 內、穩、不可控（最容易產生習得無助感，如甲生趴桌睡覺）<br>
+            • <strong>運氣</strong> ＝ 外、不穩、不可控<br>
+            • <strong>努力（最理想）</strong> ＝ 內、不穩、可控
+          </div>
+        `
+      },
+      {
+        id: "lrn-5",
+        subjectKey: "learner",
+        subjectName: "學習者發展與適性輔導",
+        type: "綜合題",
+        number: "第五題",
+        points: 4,
+        tags: ["後設認知", "理解的錯覺", "提取練習", "錯題分析", "研讀策略"],
+        scenario: "（續第四題）乙生請教老師：「老師，我已經很努力的把課本從頭到尾讀了幾遍，也把過去的小考考卷重寫一遍，還是沒考好。我該怎麼辦？」",
+        question: "依據後設認知 (Metacognition) 的觀點，指出一項乙生的問題 (2 分)，並建議一項可改善該問題的研讀策略 (2 分)。",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <div>
+              <h4 class="font-bold text-teal-800 mb-1">1. 乙生的問題（後設認知觀點，2 分）</h4>
+              <p>乙生缺乏<strong>「後設認知監控 (Metacognitive Monitoring)」</strong>與自我評估的能力，產生了<strong>「理解的錯覺 (Illusion of Knowing)」</strong>。乙生僅使用維持性複誦等初階認知策略（無差別地將課本從頭讀到尾），無法在閱讀過程中即時監控自己的理解狀態，導致無法精準識別學習盲點與未精熟的概念。</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-teal-800 mb-1">2. 可改善的研讀策略 (2 分)</h4>
+              <p>實施<strong>「錯題診斷與自我提問／提取練習 (Retrieval Practice) 策略」</strong>。指導乙生在平時複習與練習小考考卷時，建立「錯題分析本」，將做錯的題目依「觀念混淆、題目理解錯誤、計算瑕疵」進行歸類與原因註記；並在閱讀課本時採用「蓋上課本自我摘要與提問」的方式，針對錯題與盲點進行聚焦式的精緻化複習與請教，避免無差別的盲目重讀。</p>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700">
+            ⚡ <strong>關鍵學術名詞</strong>：問題寫「缺乏後設認知監控／理解的錯覺 (Illusion of Knowing)」；策略寫「錯題診斷分析本 + 自我提問／提取練習 (Retrieval Practice)」。
+          </div>
+        `
+      },
+      {
+        id: "lrn-6",
+        subjectKey: "learner",
+        subjectName: "學習者發展與適性輔導",
+        type: "綜合題",
+        number: "第六題",
+        points: 4,
+        tags: ["馬西亞", "Marcia", "認同預定", "認同延緩", "自我認同", "生涯發展"],
+        scenario: "小埼是個 15 歲的國中生，對於未來職涯的走向沒有特別想法。因為雙親都是老師，也經常表達希望小埼日後也能為人師表。小埼因此想著自己日後應該跟雙親一樣，成為一名老師。但就在這個學期，小埼的導師定期邀請班上從事不同職業的家長來跟同學分享自己職業的特性與故事。小埼慢慢發現，自己對於其他職業，像是律師或會計師等，好像也都頗感興趣。他漸漸思考著，自己未來真的要走老師這條路嗎……同時，看到其他同學好像已經確定志願，小埼深感焦慮。他決定尋求導師的幫助。",
+        question: "依據馬西亞 (J. Marcia) 的理論，判斷小埼認同類型的變化為何？並從文本中指出情境線索。(4 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <div>
+              <h4 class="font-bold text-teal-800 mb-1">1. 認同類型變化 (2 分)</h4>
+              <p>小埼的生涯認同類型由<strong>「認同預定（早閉型，Identity Foreclosure）」</strong>轉變為<strong>「認同延緩（尋求型，Identity Moratorium）」</strong>。</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-teal-800 mb-1">2. 文本情境線索 (2 分)</h4>
+              <ul class="list-disc pl-5 space-y-2">
+                <li><strong>轉變前——「認同預定」之線索：</strong>文本提及小埼<em>「對於未來職涯的走向沒有特別想法」</em>，僅因<em>「雙親都是老師，也經常表達希望小埼日後也能為人師表」</em>，便<em>「想著自己日後應該跟雙親一樣，成為一名老師」</em>。反映出其未經過個人自主探索，直接接受父母權威安排之<strong>低探索、高投入</strong>特徵。</li>
+                <li><strong>轉變後——「認同延緩」之線索：</strong>文本提及小埼在聽完職業分享後，<em>「發現自己對於其他職業，像是律師或會計師等，好像也都頗感興趣」</em>，並開始<em>「思考著自己未來真的要走老師這條路嗎」</em>，且因未確定志願而<em>「深感焦慮，決定尋求導師幫助」</em>。反映出其正處於積極探索多元職業可能性，但尚未做出最終承諾與投入之<strong>高探索、低投入（危機處理中）</strong>特徵。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700">
+            ⚡ <strong>馬西亞認同狀態四象限速記</strong>：<br>
+            • 認同定向 (Achievement)：高探索、高投入<br>
+            • <strong>認同延緩 (Moratorium)</strong>：高探索、低投入（正在危機與探索中，常伴隨焦慮）<br>
+            • <strong>認同預定 (Foreclosure)</strong>：低探索、高投入（直接承襲父母期望）<br>
+            • 認同混淆 (Diffusion)：低探索、低投入
+          </div>
+        `
+      },
+      {
+        id: "lrn-7",
+        subjectKey: "learner",
+        subjectName: "學習者發展與適性輔導",
+        type: "綜合題",
+        number: "第七題",
+        points: 6,
+        tags: ["生涯輔導", "認同延緩", "Holland興趣測驗", "職場影隨", "職業訪談"],
+        scenario: "（續第六題）小埼（15 歲國中生）從原本盲從父母期望想當老師（認同預定），轉變為對律師、會計師等多種職業產生興趣，並對未確定的未來感到焦慮（進入認同延緩／尋求型）。他決定尋求導師的幫助。",
+        question: "若你是小埼的導師，提出兩項輔導小埼生涯發展的具體做法。(6 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <ol class="list-decimal pl-5 space-y-3">
+              <li>
+                <strong class="text-teal-800">運用測驗工具與多元試探活動，接納焦慮並深化自我興趣探索 (3 分)</strong>
+                <ul class="list-disc pl-5 mt-1 space-y-1 text-sm">
+                  <li><strong>同理與焦慮常態化：</strong>首先傾聽小埼的焦慮，肯定其主動探索多元職業的勇氣，告知此為自我認同發展的健康歷程，以降低其與同儕比較的焦慮感。</li>
+                  <li><strong>科學施測與試探：</strong>結合輔導室資源，協助小埼進行 <strong>Holland 興趣測驗</strong> 或 <strong>性向測驗</strong>，協助其梳理個人特質與潛能；並鼓勵他參加校外職業試探營隊、寒暑假探索活動或相關社團，從實踐中釐清個人真正的興趣所在。</li>
+                </ul>
+              </li>
+              <li>
+                <strong class="text-teal-800">實施「職場影隨 (Job Shadowing) 與職業訪談」，澄清價值觀與真實工作體驗 (3 分)</strong>
+                <ul class="list-disc pl-5 mt-1 space-y-1 text-sm">
+                  <li><strong>一日教師助理體驗：</strong>安排小埼擔任「一日導師助理」，實地參與教學準備、班級管理與學生輔導等細節，協助他超越「父母期待」的模糊想像，真實評估自身對教師職業的適性。</li>
+                  <li><strong>多元職人訪談：</strong>引導小埼訪問班上擔任律師、會計師等不同職業的家長，撰寫「職業訪談紀錄表」，比較不同職業的工作內容、所需能力與生涯發展，協助其區分「父母的生涯寄望」與「個人的自主意願」，進而做出適性決策。</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950 space-y-1">
+            <div class="font-bold">🔑 生涯認同延緩 (Moratorium) 學生輔導三大金鑰：</div>
+            <div>• <strong>情緒端（安頓心靈）</strong>→ 接納傾聽、焦慮常態化（告訴他「探索是健康的過程」）。</div>
+            <div>• <strong>認知端（自我覺察）</strong>→ 標準化測驗（Holland／性向測驗）＋ 價值觀澄清（區分「自己要的」與「父母要的」）。</div>
+            <div>• <strong>行動端（外在探索）</strong>→ 職場影隨 (Job Shadowing)／一日體驗 ＋ 職人訪談 ＋ 營隊／社團試探。</div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 應用程式狀態管理
+    // =========================================================================
+    const STORAGE_KEY = "exam_114_mastered_ids_v1";
+
+    let state = {
+      subject: "all",       // 'all' | 'curriculum' | 'learner'
+      search: "",
+      typeFilter: "all",    // 'all' | '非選擇題' | '綜合題' | 'unmastered'
+      allAnswersVisible: true,
+      openMap: {},          // 個別題目展開狀態 { [id]: boolean }
+      masteredIds: loadMasteredIds()
+    };
+
+    // 初始化所有題目為展開狀態
+    QUESTIONS_DATA.forEach(q => {
+      state.openMap[q.id] = true;
+    });
+
+    function loadMasteredIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? new Set(JSON.parse(raw)) : new Set();
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveMasteredIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.masteredIds]));
+      } catch (e) {
+        // 忽略無痕模式或儲存空間限制錯誤
+      }
+    }
+
+    // 顯示輕量提示訊息 (取代 alert)
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const content = document.getElementById("toast-content");
+      content.textContent = message;
+      toast.classList.remove("translate-y-20", "opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-20", "opacity-0");
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 篩選與畫面渲染
+    // =========================================================================
+    function getFilteredQuestions() {
+      const kw = state.search.trim().toLowerCase();
+      return QUESTIONS_DATA.filter(q => {
+        if (state.subject !== "all" && q.subjectKey !== state.subject) return false;
+        if (state.typeFilter === "非選擇題" && q.type !== "非選擇題") return false;
+        if (state.typeFilter === "綜合題" && q.type !== "綜合題") return false;
+        if (state.typeFilter === "unmastered" && state.masteredIds.has(q.id)) return false;
+
+        if (kw) {
+          const searchable = [
+            q.subjectName,
+            q.type,
+            q.number,
+            q.scenario,
+            q.question,
+            q.tags.join(" "),
+            q.answerHtml.replace(/<[^>]+>/g, " "),
+            q.cheatSheetHtml.replace(/<[^>]+>/g, " ")
+          ].join(" ").toLowerCase();
+          if (!searchable.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateProgressUI() {
+      const total = QUESTIONS_DATA.length;
+      const done = state.masteredIds.size;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progress-text").textContent = `${done} / ${total} 題 (${pct}%)`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    function updateTabsUI() {
+      document.querySelectorAll(".subject-tab").forEach(btn => {
+        const isActive = btn.dataset.subject === state.subject;
+        if (isActive) {
+          btn.className = "subject-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm";
+        } else {
+          btn.className = "subject-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      const emptyState = document.getElementById("empty-state");
+      const filtered = getFilteredQuestions();
+
+      document.getElementById("result-count").textContent = `顯示 ${filtered.length} 題`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      container.innerHTML = filtered.map(q => {
+        const isOpen = !!state.openMap[q.id];
+        const isMastered = state.masteredIds.has(q.id);
+        const isCur = q.subjectKey === "curriculum";
+        const badgeColor = isCur
+          ? "bg-indigo-100 text-indigo-800 border-indigo-200"
+          : "bg-teal-100 text-teal-800 border-teal-200";
+
+        return `
+          <article class="bg-white rounded-2xl border ${isMastered ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} shadow-sm overflow-hidden transition-all">
+            <!-- 卡片標頭 -->
+            <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeColor}">
+                  ${q.subjectName}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200/70 text-slate-700">
+                  ${q.type}・${q.number}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">
+                  (${q.points} 分)
+                </span>
+              </div>
+
+              <!-- 操作按鈕：已熟練 -->
+              <button
+                onclick="toggleMastered('${q.id}')"
+                class="no-print inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                  isMastered
+                    ? 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'
+                    : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                }"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+                ${isMastered ? '已熟練' : '標記熟練'}
+              </button>
+            </div>
+
+            <!-- 題目區 -->
+            <div class="p-5 space-y-3.5">
+              ${q.scenario ? `
+                <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 ${isCur ? 'border-indigo-400' : 'border-teal-400'} text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                  <span class="font-bold text-slate-800 block mb-1">【試題情境】</span>${q.scenario}
+                </div>
+              ` : ''}
+
+              <div class="text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line">
+                <span class="text-indigo-600 mr-1">【題目】</span>${q.question}
+              </div>
+
+              <!-- 關鍵字標籤 -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${q.tags.map(t => `
+                  <button onclick="quickSearch('${t}')" class="no-print px-2 py-0.5 rounded-md bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-500 text-xs transition-colors cursor-pointer">
+                    #${t}
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- 展開/收合答案按鈕 -->
+              <div class="pt-2 no-print">
+                <button
+                  onclick="toggleAnswer('${q.id}')"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
+                    isOpen
+                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                      : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm'
+                  }"
+                >
+                  <svg class="w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                  ${isOpen ? '隱藏答案與速記' : '顯示滿分擬答與速記'}
+                </button>
+              </div>
+            </div>
+
+            <!-- 答案與考前速記面板 -->
+            <div class="answer-panel ${isOpen ? 'block' : 'hidden'} border-t border-slate-100 bg-slate-50/40 p-5 space-y-5">
+              <!-- 滿分擬答 -->
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">
+                    ✍️ 參考擬答
+                  </span>
+                </div>
+                <div class="text-sm sm:text-[15px] leading-relaxed">
+                  ${q.answerHtml}
+                </div>
+              </div>
+
+              <!-- 考前速記 -->
+              <div class="pt-4 border-t border-slate-200/80">
+                <div class="flex items-center gap-2 mb-2.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-900">
+                    💡 考前速記與重點表
+                  </span>
+                </div>
+                ${q.cheatSheetHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 互動事件處理函式
+    // =========================================================================
+    window.toggleAnswer = function (id) {
+      state.openMap[id] = !state.openMap[id];
+      renderQuestions();
+    };
+
+    window.toggleMastered = function (id) {
+      if (state.masteredIds.has(id)) {
+        state.masteredIds.delete(id);
+        showToast("已取消熟練標記");
+      } else {
+        state.masteredIds.add(id);
+        showToast("太棒了！已標記為熟練");
+      }
+      saveMasteredIds();
+      updateProgressUI();
+      renderQuestions();
+    };
+
+    window.quickSearch = function (tag) {
+      const input = document.getElementById("search-input");
+      input.value = tag;
+      state.search = tag;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    // 綁定科別切換
+    document.querySelectorAll(".subject-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.subject = btn.dataset.subject;
+        updateTabsUI();
+        renderQuestions();
+      });
+    });
+
+    // 綁定搜尋輸入
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderQuestions();
+    });
+
+    // 綁定題型篩選
+    document.getElementById("type-filter").addEventListener("change", e => {
+      state.typeFilter = e.target.value;
+      renderQuestions();
+    });
+
+    // 綁定全部展開/隱藏按鈕（自測模式）
+    document.getElementById("toggle-all-btn").addEventListener("click", () => {
+      state.allAnswersVisible = !state.allAnswersVisible;
+      QUESTIONS_DATA.forEach(q => {
+        state.openMap[q.id] = state.allAnswersVisible;
+      });
+
+      const label = document.getElementById("toggle-all-label");
+      const btn = document.getElementById("toggle-all-btn");
+      if (state.allAnswersVisible) {
+        label.textContent = "全部隱藏答案（自測）";
+        btn.className = "inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-colors cursor-pointer";
+        showToast("已展開所有題目答案");
+      } else {
+        label.textContent = "全部顯示答案";
+        btn.className = "inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-700 transition-colors cursor-pointer";
+        showToast("已進入自測模式：隱藏所有答案");
+      }
+      renderQuestions();
+    });
+
+    // 重設篩選按鈕
+    document.getElementById("reset-filters-btn").addEventListener("click", () => {
+      state.subject = "all";
+      state.search = "";
+      state.typeFilter = "all";
+      document.getElementById("search-input").value = "";
+      document.getElementById("type-filter").value = "all";
+      updateTabsUI();
+      renderQuestions();
+    });
+
+    // 清除熟練紀錄
+    document.getElementById("clear-progress-btn").addEventListener("click", () => {
+      if (state.masteredIds.size === 0) {
+        showToast("目前沒有任何熟練紀錄");
+        return;
+      }
+      state.masteredIds.clear();
+      saveMasteredIds();
+      updateProgressUI();
+      renderQuestions();
+      showToast("已清除所有熟練紀錄");
+    });
+
+    // 初始化渲染
+    updateProgressUI();
+    updateTabsUI();
+    renderQuestions();
+  </script>
+</body>
+</html>

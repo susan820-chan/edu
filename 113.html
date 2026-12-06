@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>113 年教師檢定問答題｜分科複習筆記</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #f7f7f5;
+      color: #1f2937;
+    }
+
+    /* 重點關鍵字高亮（一般模式） */
+    .kw {
+      display: inline;
+      padding: 0.08rem 0.35rem;
+      margin: 0 0.05rem;
+      border-radius: 0.3rem;
+      font-weight: 600;
+      background-color: #fef3c7;
+      color: #92400e;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    /* 挖空模式：深色遮罩 */
+    .cloze-active .kw {
+      background-color: #1e293b;
+      color: transparent;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 0 0 1px #334155;
+    }
+
+    .cloze-active .kw:hover {
+      background-color: #334155;
+    }
+
+    /* 挖空模式：點擊翻開 */
+    .cloze-active .kw.revealed {
+      background-color: #fef3c7;
+      color: #92400e;
+      box-shadow: inset 0 0 0 1px #f59e0b;
+      user-select: auto;
+    }
+
+    /* 表格樣式 */
+    .note-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .note-table th,
+    .note-table td {
+      border: 1px solid #e2e8f0;
+      padding: 0.55rem 0.7rem;
+      vertical-align: top;
+    }
+    .note-table th {
+      background-color: #f8fafc;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* 列印專用樣式 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .question-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 1rem !important;
+        page-break-inside: avoid;
+      }
+      .answer-panel {
+        display: block !important;
+      }
+      .kw,
+      .cloze-active .kw,
+      .cloze-active .kw.revealed {
+        background-color: transparent !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        text-decoration: underline;
+        text-underline-offset: 2px;
+        padding: 0 !important;
+      }
+      .tip-box {
+        background-color: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+        color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- 頂部標題與進度列 -->
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30 no-print shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-stone-800 text-white text-sm font-bold">113</span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-stone-900">教師檢定問答題・分科複習筆記</h1>
+          </div>
+          <p class="text-xs sm:text-sm text-stone-500 mt-1">完整收錄三科 19 題核心問答、對照表格與考前應考小心法</p>
+        </div>
+
+        <!-- 整體複習進度條 -->
+        <div class="bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 min-w-[220px]">
+          <div class="flex items-center justify-between text-xs font-medium text-stone-600 mb-1.5">
+            <span>整體熟練進度</span>
+            <span id="progressText" class="font-bold text-stone-900">0 / 19 (0%)</span>
+          </div>
+          <div class="w-full bg-stone-200 rounded-full h-2 overflow-hidden">
+            <div id="progressBar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 科別切換頁籤 -->
+      <nav class="flex flex-wrap gap-2 mt-4 pt-3 border-t border-stone-100" aria-label="科別切換">
+        <button data-tab="all" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span>全部科別</span>
+          <span class="tab-count text-xs px-1.5 py-0.5 rounded-md bg-black/10">19</span>
+        </button>
+        <button data-tab="edu" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+          <span>教育理念與實務</span>
+          <span class="tab-count text-xs px-1.5 py-0.5 rounded-md bg-black/10">6</span>
+        </button>
+        <button data-tab="dev" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>學習者發展與適性輔導</span>
+          <span class="tab-count text-xs px-1.5 py-0.5 rounded-md bg-black/10">7</span>
+        </button>
+        <button data-tab="cur" class="tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span>課程教學與評量</span>
+          <span class="tab-count text-xs px-1.5 py-0.5 rounded-md bg-black/10">6</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 列印時顯示的標題 -->
+  <div class="hidden print:block max-w-5xl mx-auto px-4 pt-4 pb-2 border-b-2 border-black mb-4">
+    <h1 class="text-2xl font-bold">113 年教師檢定問答題・分科複習總整理</h1>
+    <p class="text-sm text-gray-700 mt-1">涵蓋：教育理念與實務（6題）、學習者發展與適性輔導（7題）、課程教學與評量（6題）</p>
+  </div>
+
+  <!-- 主內容區 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- 複習輔助工具列 -->
+    <section class="bg-white border border-stone-200 rounded-2xl p-4 mb-6 shadow-sm no-print">
+      <div class="flex flex-col lg:flex-row gap-3 lg:items-center lg:justify-between">
+        <!-- 搜尋框 -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="搜尋題目、理論名稱、關鍵字（如：康德、校事會議、SDT、超學科、AIGC...）"
+            class="w-full pl-10 pr-9 py-2.5 text-sm bg-stone-50 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-stone-400 focus:bg-white transition"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold px-1" title="清除搜尋">✕</button>
+        </div>
+
+        <!-- 互動控制按鈕群 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- 展開/隱藏全部 -->
+          <button id="toggleAllBtn" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 transition flex items-center gap-1.5">
+            <span id="toggleAllIcon">👁️</span>
+            <span id="toggleAllLabel">隱藏全部答案（自測）</span>
+          </button>
+
+          <!-- 挖空模式開關 -->
+          <button id="clozeBtn" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 transition flex items-center gap-1.5">
+            <span>🧩</span>
+            <span>關鍵字挖空：關</span>
+          </button>
+
+          <!-- 只看未熟練 -->
+          <button id="unmasteredBtn" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 transition flex items-center gap-1.5">
+            <span>📌</span>
+            <span>只看未熟練</span>
+          </button>
+
+          <!-- 列印 / 存成 PDF -->
+          <button id="printBtn" class="px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl bg-stone-800 hover:bg-stone-900 text-white transition flex items-center gap-1.5">
+            <span>🖨️</span>
+            <span>列印 / PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 挖空模式提示條 -->
+      <div id="clozeHint" class="hidden mt-3 px-3.5 py-2 rounded-xl bg-slate-800 text-slate-100 text-xs flex items-center justify-between gap-2">
+        <span>💡 <strong>挖空默背模式已開啟：</strong>點擊答案中的深色遮罩即可單獨翻開核對，再點一次可重新遮蔽。</span>
+        <button id="resetClozeBtn" class="shrink-0 underline text-amber-300 hover:text-amber-200 font-medium">全部重新遮蔽</button>
+      </div>
+    </section>
+
+    <!-- 篩選結果狀態 -->
+    <div id="resultMeta" class="text-xs text-stone-500 mb-3 px-1 no-print"></div>
+
+    <!-- 題目卡片容器 -->
+    <div id="cardsContainer" class="space-y-5"></div>
+
+    <!-- 無符合結果提示 -->
+    <div id="emptyState" class="hidden bg-white border border-stone-200 rounded-2xl p-10 text-center">
+      <div class="text-3xl mb-2">📚</div>
+      <p class="text-stone-700 font-semibold">找不到符合條件的題目</p>
+      <p class="text-stone-500 text-sm mt-1">請嘗試更換搜尋關鍵字，或關閉「只看未熟練」篩選。</p>
+    </div>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-stone-400 no-print">
+    113 年教師檢定問答題分科複習網頁・熟練度自動儲存於本機瀏覽器
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 完整題庫資料（100% 完整收錄三科共 19 題與所有表格、小心法）
+    // =========================================================================
+    const SUBJECT_META = {
+      edu: {
+        name: '教育理念與實務',
+        badgeBg: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        borderAccent: 'border-l-indigo-500',
+        numBg: 'bg-indigo-600 text-white',
+        activeTab: 'bg-indigo-600 text-white shadow-sm'
+      },
+      dev: {
+        name: '學習者發展與適性輔導',
+        badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        borderAccent: 'border-l-emerald-500',
+        numBg: 'bg-emerald-600 text-white',
+        activeTab: 'bg-emerald-600 text-white shadow-sm'
+      },
+      cur: {
+        name: '課程教學與評量',
+        badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
+        borderAccent: 'border-l-amber-500',
+        numBg: 'bg-amber-600 text-white',
+        activeTab: 'bg-amber-600 text-white shadow-sm'
+      }
+    };
+
+    const QUESTIONS = [
+      // ==================== 科別一：教育理念與實務（6題） ====================
+      {
+        id: 'edu-1',
+        subject: 'edu',
+        num: 1,
+        title: '請分別從「義務論」與「效益論」的觀點（含代表學者、核心概念），分析教師對學生說「善意謊言」的教育意涵。',
+        answerHtml: `
+          <ul class="space-y-3 list-disc pl-5">
+            <li>
+              <strong class="text-stone-900">義務論 (Deontology)</strong>
+              <ul class="mt-1.5 space-y-1 list-circle pl-5 text-stone-700">
+                <li><strong>代表學者：</strong>{{康德 (I. Kant)}}</li>
+                <li><strong>核心概念：</strong>強調行為動機與道德義務，重視「{{定言律令}}」與「{{人是目的，而非工具}}」。</li>
+                <li><strong>教育意涵：</strong>誠實是絕對責任；即使出於善意，說謊仍違背道德律，且將學生視為達成目的之手段。</li>
+              </ul>
+            </li>
+            <li>
+              <strong class="text-stone-900">效益論 (Utilitarianism)</strong>
+              <ul class="mt-1.5 space-y-1 list-circle pl-5 text-stone-700">
+                <li><strong>代表學者：</strong>{{邊沁 (J. Bentham)}}、{{密爾 (J. S. Mill)}}</li>
+                <li><strong>核心概念：</strong>重視行為後果與「{{最大幸福原則}}」，以總體利益大於弊端（利大於弊）為評判標準。</li>
+                <li><strong>教育意涵：</strong>著眼於實質成效；若善意謊言能建立自信、增強學習動機且利益遠大於欺瞞代價，則合乎道德。</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'edu-2',
+        subject: 'edu',
+        num: 2,
+        title: '請說明「布迪爾資本理論」中的文化資本（三種型態）與社會資本內涵，並解釋其如何造成「暑期滑落」的教育現象。',
+        answerHtml: `
+          <ul class="space-y-3 list-disc pl-5">
+            <li>
+              <strong class="text-stone-900">文化資本 (Cultural Capital)：</strong>
+              <ol class="mt-1.5 space-y-1 list-decimal pl-5 text-stone-700">
+                <li>{{身體化}}：家庭言談舉止、氣質、身教習慣。</li>
+                <li>{{客體化}}：書籍、樂器、藝文展覽或夏令營等實體文化資源。</li>
+                <li>{{制度化}}：學歷、證照、文憑認證。</li>
+              </ol>
+            </li>
+            <li><strong class="text-stone-900">社會資本 (Social Capital)：</strong>家庭所擁有的{{人脈網絡}}、人際關係與社會資源支持。</li>
+            <li><strong class="text-stone-900">教育現象（暑期滑落）：</strong>長假缺乏學校體制支撐時，高低社經家庭的文化與社會資本差距，會直接擴大兩者的學習成就差距。</li>
+          </ul>
+        `
+      },
+      {
+        id: 'edu-3',
+        subject: 'edu',
+        num: 3,
+        title: '請說明赫茲伯格（Herzberg）「雙因子理論」中保健因素與激勵因素的內涵及其對工作動機的效果。',
+        answerHtml: `
+          <ul class="space-y-3 list-disc pl-5">
+            <li>
+              <strong class="text-stone-900">保健因素（外在環境）：</strong>
+              <ul class="mt-1.5 space-y-1 list-circle pl-5 text-stone-700">
+                <li><strong>涵蓋：</strong>薪資待遇、工作環境、人際關係、行政法制支持。</li>
+                <li><strong>效果：</strong>滿足時僅能「{{消除不滿意}}」，但無法產生積極激勵作用。</li>
+              </ul>
+            </li>
+            <li>
+              <strong class="text-stone-900">激勵因素（工作本身）：</strong>
+              <ul class="mt-1.5 space-y-1 list-circle pl-5 text-stone-700">
+                <li><strong>涵蓋：</strong>工作成就感、受社會與同儕賞識、責任承擔、專業成長與晉升管道。</li>
+                <li><strong>效果：</strong>滿足時能創造「{{高度滿意}}」，主動誘發內在工作動機；缺乏時僅為「{{沒有滿意}}」，不直接引發不滿。</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'edu-4',
+        subject: 'edu',
+        num: 4,
+        title: '校園霸凌在「行為」與「結果」上應如何判定？另請說明「符號互動論」的核心觀點。',
+        answerHtml: `
+          <ul class="space-y-3 list-disc pl-5">
+            <li>
+              <strong class="text-stone-900">霸凌之行為與結果判定：</strong>
+              <ul class="mt-1.5 space-y-1 list-circle pl-5 text-stone-700">
+                <li><strong>行為：</strong>應強調「{{持續性}}」與「{{故意之貶抑、排擠或戲弄}}」。</li>
+                <li><strong>結果：</strong>應強調「{{導致生理/心理不適，並影響正常學習活動之進行}}」。</li>
+              </ul>
+            </li>
+            <li>
+              <strong class="text-stone-900">符號互動論：</strong>
+              <ul class="mt-1.5 space-y-1 list-circle pl-5 text-stone-700">
+                <li>強調「{{符號的意義係由社會互動所建構}}」。</li>
+              </ul>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'edu-5',
+        subject: 'edu',
+        num: 5,
+        title: '請分析「修復式正義（恕道性）」應用於校園霸凌處理的優點、缺點與核心精神。',
+        answerHtml: `
+          <ul class="space-y-3 list-disc pl-5">
+            <li><strong class="text-stone-900">優點：</strong>以「{{因材施罰與修復關係}}」為核心，能引導霸凌者建立同理心並承擔責任，協助受害者重獲愛與歸屬感，建立包容的班級文化。</li>
+            <li><strong class="text-stone-900">缺點：</strong>若缺乏完善的輔導機制，可能無法深刻體認法律責任，或使受害者感受到{{二次傷害（被強迫原諒）}}。</li>
+            <li>
+              <strong class="text-stone-900">核心精神：</strong>強調「{{降低衝突、促進和解及修復關係}}」：
+              <ol class="mt-1.5 space-y-1 list-decimal pl-5 text-stone-700">
+                <li>確保安全與尊重的對話環境。</li>
+                <li>聚焦於傷害與修補，而非指責與懲罰。</li>
+              </ol>
+            </li>
+          </ul>
+        `
+      },
+      {
+        id: 'edu-6',
+        subject: 'edu',
+        num: 6,
+        title: '請完整說明「校事會議」之通報與受理階段、會議召開與組成、案件調查小組規範，以及調查後續處置對應窗口。',
+        answerHtml: `
+          <div class="space-y-4">
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">一、通報與受理階段</h4>
+              <ul class="space-y-1 list-disc pl-5 text-stone-700">
+                <li><strong>通報時效：</strong>接獲檢舉霸凌、體罰、不當管教、教學不力、性平、違反聘約等事件，須於 {{24 小時內}} 完成通報。</li>
+                <li><strong>受理審查：</strong>接獲檢舉後 {{3 個工作日}} 內決定是否受理。審查成員包含：家長會代表 1 人、教師會代表 1 人、外聘調查人員 1 人。</li>
+                <li><strong>結果通知：</strong>{{20 日內}} 以書面通知檢舉人是否受理。</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">二、校事會議召開與組成</h4>
+              <ul class="space-y-1 list-disc pl-5 text-stone-700">
+                <li><strong>召開時限：</strong>受理之日起 {{7 個工作日}} 內召開校事會議。</li>
+                <li><strong>委員會組成（共 {{5 人}}）：</strong>1. 校長、2. 家長會代表 1 人、3. 行政人員 1 人、4. 教師會代表（未兼行政）1 人、5. 學者專家／法律專家 1 人。</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">三、案件調查小組</h4>
+              <ul class="space-y-1 list-disc pl-5 text-stone-700">
+                <li><strong>成員規格：</strong>採{{全外聘機制}}，由教育部「調查人才庫」遴選，至少包含 {{1 名律師}}。</li>
+                <li><strong>當事人權益：</strong>當事人可有輔佐人 {{2 名}} 陪同。</li>
+                <li><strong>調查期限：</strong>{{2 個月內}} 完成調查報告；必要時得延長，每次延長 {{1 個月}}，最多以 {{2 次}} 為限。</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">四、調查後續處置對應窗口</h4>
+              <ul class="space-y-1 list-disc pl-5 text-stone-700">
+                <li><strong>重大違規／解聘、停聘：</strong>移送 {{教師評審委員會（教評會）}}。</li>
+                <li><strong>教學不力／一般行政懲處：</strong>移送 {{考核委員會}}。</li>
+                <li><strong>可輔導案件：</strong>進行輔導或移送 {{專審會}}（專責輔導機制）。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== 科別二：學習者發展與適性輔導（7題） ====================
+      {
+        id: 'dev-1',
+        subject: 'dev',
+        num: 1,
+        title: '現代智力測驗的標準智商平均數與標準差各為何？請比較「流體智力 (Gf)」與「晶體智力 (Gc)」的差異。',
+        answerHtml: `
+          <ul class="space-y-2.5 list-disc pl-5 text-stone-700">
+            <li><strong class="text-stone-900">標準智商規格：</strong>平均數為 {{100 分}}，標準差為 {{15 分}}。</li>
+            <li><strong class="text-stone-900">流體智力 (Gf)：</strong>解決新穎問題、邏輯推理、處理速度的能力。受生物神經影響，{{成年期達顛峰後緩慢衰退}}。</li>
+            <li><strong class="text-stone-900">晶體智力 (Gc)：</strong>文化、知識與經驗的累積（如詞彙、語文）。{{隨年齡持續增長，不會衰退}}。</li>
+          </ul>
+        `
+      },
+      {
+        id: 'dev-2',
+        subject: 'dev',
+        num: 2,
+        title: '導師面對班上有同學意外死亡時，應如何對班級進行悲傷輔導與危機介入？（請結合諮商理論說明）',
+        answerHtml: `
+          <ol class="space-y-2 list-decimal pl-5 text-stone-700">
+            <li><strong class="text-stone-900">提供情緒表達與哀傷抒發的機會</strong>（{{完形治療、未竟之事}}）。</li>
+            <li><strong class="text-stone-900">營造安全與支持的班級氣氛</strong>（{{社會計量法}}）。</li>
+            <li><strong class="text-stone-900">進行生命教育與正向意義建構</strong>（{{現實治療法 WDEP}}）。</li>
+            <li><strong class="text-stone-900">辨識高風險學生並進行轉介</strong>。</li>
+          </ol>
+        `
+      },
+      {
+        id: 'dev-3',
+        subject: 'dev',
+        num: 3,
+        title: '請分析「代幣制度」的理論定位、優缺點（含過度辯證效應），並說明如何結合內在動機、自我決定論（SDT 三大心理需求）進行改進，以及設計退場與內化策略（Fading Strategy）。',
+        answerHtml: `
+          <div class="space-y-4">
+            <ul class="space-y-2 list-disc pl-5 text-stone-700">
+              <li><strong class="text-stone-900">理論定位：</strong>代幣、積點獎勵是操作型制約中的{{次級增強物}}、{{正增強}}。</li>
+              <li><strong class="text-stone-900">優點：</strong>讓學生知道努力與成果之間的關聯，有助促進短期學習。</li>
+              <li><strong class="text-stone-900">缺點：</strong>削弱學生的內在學習動機。</li>
+              <li><strong class="text-stone-900">過度辯證效應：</strong>當一個人原本就喜歡做某件事（有內在動機），卻給予額外獎勵（如金錢、獎品），反而會削弱其以後做這件事的興趣。</li>
+            </ul>
+
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">調整方向（結合內在動機及後設認知）</h4>
+              <ol class="space-y-1 list-decimal pl-5 text-stone-700">
+                <li>學生擬定自己的進步目標，給予獎勵，避免過度辯證效應。</li>
+                <li>異質小組合作學習，給鷹架，以個人進步加總給小組獎勵（{{STAD}}）。</li>
+                <li>加上{{畢馬龍效應}}，提高學生的自我效能。</li>
+                <li>獎勵「過程與努力」，而非單純的結果，引導成長型心態。</li>
+              </ol>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-stone-900 mb-2">三大心理需求（SDT）改進機制設計</h4>
+              <div class="overflow-x-auto rounded-xl border border-stone-200">
+                <table class="note-table">
+                  <thead>
+                    <tr>
+                      <th class="w-1/5">心理需求</th>
+                      <th class="w-2/5">原代幣制的缺失</th>
+                      <th class="w-2/5">改進機制設計</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="font-semibold text-stone-900">自主感<br/><span class="text-xs font-normal text-stone-500">(Autonomy)</span></td>
+                      <td>教師單向決定給分標準與兌換項目，學生被動受控。</td>
+                      <td>
+                        1. <strong>共同制定契約：</strong>師生共同討論哪些具體努力值得被肯定。<br/>
+                        2. <strong>自選目標：</strong>讓學生依自身進度設立個人挑戰門檻，達成自己訂立的目標即可獲點。
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold text-stone-900">勝任感<br/><span class="text-xs font-normal text-stone-500">(Competence)</span></td>
+                      <td>只獎勵單一產出或排名，容易邊緣化落後學生，造成習得無助。</td>
+                      <td>
+                        1. <strong>歷程導向計分：</strong>獎勵「策略嘗試」、「主動提問」與「自我修正」，而非僅看最終標準答案。<br/>
+                        2. <strong>多元評量維度：</strong>設置互助、創意、邏輯思維等多軌榮譽，讓不同特質的學生看見自我效能。
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="font-semibold text-stone-900">關係感<br/><span class="text-xs font-normal text-stone-500">(Relatedness)</span></td>
+                      <td>個別競爭點數，容易引發同儕零和競爭與斤斤計較。</td>
+                      <td>
+                        1. <strong>團隊合作與共好機制：</strong>採用小組目標，當組員互相指導、全員通過基礎門檻時獲得加分。<br/>
+                        2. <strong>讚賞同儕制度：</strong>允許學生將特定代幣（如「感謝卡」）贈送給協助自己的同學。
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">退場與內化策略（Fading Strategy）</h4>
+              <p class="text-stone-700 mb-2">代幣制本質上應是「鷹架」，必須伴隨明確淡出計畫，引導動機經歷「{{外在調節 → 認同調節 → 內在動機}}」的內化過程：</p>
+              <ol class="space-y-1.5 list-decimal pl-5 text-stone-700">
+                <li><strong>從「連續增強」轉為「{{間歇／不可預期回饋}}」：</strong>常規建立後，逐步拉長代幣發放週期，或改為隨機驚喜獎勵，降低「行為與即時酬賞」的強連結。</li>
+                <li><strong>引導{{後設認知與自我評估}}：</strong>在發放代幣時加入自評環節（「你今天給自己的專注度打幾分？為什麼？」），引導學生關注自我成長帶來的成就感。</li>
+                <li><strong>逐步轉化為「{{自我紀錄表}}」：</strong>將外部給予代幣，轉化為個人技能樹（Skill Tree）或學習成長日誌的自主勾選，讓掌控感徹底回歸學生自身。</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'dev-4',
+        subject: 'dev',
+        num: 4,
+        title: '請列出注意力不足過動症（ADHD）的四項主要特徵，並舉出兩項處理其上課干擾行為之行為學派輔導方法。',
+        answerHtml: `
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <h4 class="font-bold text-stone-900 mb-2">ADHD 的四項特徵</h4>
+              <ol class="space-y-1 list-decimal pl-5 text-stone-700">
+                <li>注意力不集中</li>
+                <li>過動或坐立難安</li>
+                <li>衝動行為、干擾他人</li>
+                <li>組織能力不佳、丟三忘四</li>
+              </ol>
+            </div>
+            <div class="bg-stone-50 rounded-xl p-3.5 border border-stone-200">
+              <h4 class="font-bold text-stone-900 mb-2">兩項行為學派輔導方法</h4>
+              <ol class="space-y-1.5 list-decimal pl-5 text-stone-700">
+                <li>{{正增強}}：代幣</li>
+                <li>{{反應代價}}：扣除代幣</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'dev-5',
+        subject: 'dev',
+        num: 5,
+        title: '請繪製並說明 Weiner 歸因理論中五項原因（努力、能力、工作難度、運氣與貴人、身心狀況）在四個向度的歸類。',
+        answerHtml: `
+          <div class="overflow-x-auto rounded-xl border border-stone-200">
+            <table class="note-table text-center">
+              <thead>
+                <tr>
+                  <th rowspan="2" class="align-middle text-left">向度／原因</th>
+                  <th colspan="2">內在／外在</th>
+                  <th colspan="2">穩定性</th>
+                  <th colspan="2">可控制性</th>
+                  <th colspan="2">廣泛性／特定性</th>
+                </tr>
+                <tr>
+                  <th>內在</th>
+                  <th>外在</th>
+                  <th>穩定</th>
+                  <th>不穩</th>
+                  <th>可控</th>
+                  <th>非可控</th>
+                  <th>廣泛</th>
+                  <th>特定</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-left text-stone-900">努力</td>
+                  <td class="text-emerald-600 font-bold">●</td><td></td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td class="text-emerald-600 font-bold">●</td><td></td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-left text-stone-900">能力</td>
+                  <td class="text-emerald-600 font-bold">●</td><td></td>
+                  <td class="text-emerald-600 font-bold">●</td><td></td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td class="text-emerald-600 font-bold">●</td><td></td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-left text-stone-900">工作難度</td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td class="text-emerald-600 font-bold">●</td><td></td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-left text-stone-900">運氣與貴人</td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-left text-stone-900">身心狀況</td>
+                  <td class="text-emerald-600 font-bold">●</td><td></td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                  <td></td><td class="text-emerald-600 font-bold">●</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: 'dev-6',
+        subject: 'dev',
+        num: 6,
+        title: '請說明「成就目標理論」四種目標向度（趨向精熟、趨向表現、迴避精熟、迴避表現）的定義。',
+        answerHtml: `
+          <ul class="space-y-2.5 list-disc pl-5 text-stone-700">
+            <li><strong class="text-stone-900">{{趨向精熟目標}}：</strong>個體透過尋求促進學習、理解以及能力與勝任感發展的行為，來趨向成就與勝任感。</li>
+            <li><strong class="text-stone-900">{{趨向表現目標}}：</strong>個體透過尋求超越他人表現，以及讓自己的能力與勝任感獲得他人正面評價的行為，來趨向成就與勝任感。</li>
+            <li><strong class="text-stone-900">{{迴避精熟目標}}：</strong>個體透過尋求保持已經學會、理解與發展的能力與勝任感的行為，來避免失敗與無能。</li>
+            <li><strong class="text-stone-900">{{迴避表現目標}}：</strong>個體透過尋求避免向他人展現自身無能的行為，來避免失敗與顯露自己的無能。</li>
+          </ul>
+        `
+      },
+      {
+        id: 'dev-7',
+        subject: 'dev',
+        num: 7,
+        title: '輔導學生提升學習表現時，可運用哪些「認知策略」與「後設認知策略」？請分項列表說明。',
+        answerHtml: `
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="overflow-x-auto rounded-xl border border-stone-200">
+              <table class="note-table">
+                <thead>
+                  <tr><th colspan="2" class="text-emerald-800 bg-emerald-50/70">認知策略</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="font-semibold w-1/3">精緻化處理</td><td>新舊經驗連結、用自己的話說明、舉例</td></tr>
+                  <tr><td class="font-semibold">組織化</td><td>利用表格、心智圖</td></tr>
+                  <tr><td class="font-semibold">視覺化</td><td>{{雙通道理論}}</td></tr>
+                  <tr><td class="font-semibold">脈絡化</td><td>學習環境與心境成為線索</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="overflow-x-auto rounded-xl border border-stone-200">
+              <table class="note-table">
+                <thead>
+                  <tr><th colspan="2" class="text-emerald-800 bg-emerald-50/70">後設認知策略</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="font-semibold w-1/3">後設認知監控</td><td>{{自我提問}}</td></tr>
+                  <tr><td class="font-semibold">情境化學習</td><td>個案研究</td></tr>
+                  <tr><td class="font-semibold">反思日誌</td><td>紀錄失敗跟成功經驗</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+
+      // ==================== 科別三：課程教學與評量（6題） ====================
+      {
+        id: 'cur-1',
+        subject: 'cur',
+        num: 1,
+        title: '請說明「素養導向教學」的三大核心原則及其內涵。',
+        answerHtml: `
+          <ol class="space-y-2 list-decimal pl-5 text-stone-700">
+            <li><strong class="text-stone-900">{{情境脈絡化}}</strong> ＝ 真實生活情境、在地經驗、學以致用。</li>
+            <li><strong class="text-stone-900">{{學習方法與策略}}</strong> ＝ 教導「如何學習」、後設認知、思考與整理策略。</li>
+            <li><strong class="text-stone-900">{{活用實踐}}</strong> ＝ 實作展現、解決真實問題、素養導向評量。</li>
+          </ol>
+        `
+      },
+      {
+        id: 'cur-2',
+        subject: 'cur',
+        num: 2,
+        title: '寫作競賽屬於實作評量，應以何種信度檢視其結果之一致性？並提出四項促進評閱公平性與可信度之具體做法。',
+        answerHtml: `
+          <div class="space-y-3 text-stone-700">
+            <p><strong class="text-stone-900">適用信度：</strong>寫作競賽為人為主觀評分之實作評量，較適合以「{{評分者信度}}」（或評分者間信度，Inter-rater Reliability）檢視其結果之一致性與可信度。</p>
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">促進評閱公平性與可信度之四項做法：</h4>
+              <ol class="space-y-2 list-decimal pl-5">
+                <li><strong class="text-stone-900">{{實施匿名與彌封評閱（盲審機制）}}：</strong>評閱前將參賽學生的班級、姓名等個人識別資訊進行彌封與編號，採取盲審方式，避免評審因師生關係、既定印象或利害關係產生評分偏見。</li>
+                <li><strong class="text-stone-900">{{建立明確客觀的評分規準（Rubrics）}}：</strong>邀集國語文專業教師共同制定具體的寫作評分規準，明確劃分「立意取材、結構組織、遣詞造句、錯別字與標點」等向度之表現等級描述，作為統一的給分依據。</li>
+                <li><strong class="text-stone-900">{{辦理評審行前研習與試評校準}}：</strong>正式評閱前召開評審協調會議，抽取數篇樣本文章進行預評與討論，統一評審間的給分標準與尺度，以減少評審個人主觀鬆緊不一所造成的測量誤差。</li>
+                <li><strong class="text-stone-900">{{採用雙評獨立評分與複審機制（及利益迴避）}}：</strong>實施評審利益迴避（不評閱自己任教或輔導之學生作品）。每篇作品由兩位評審獨立評閱取平均分；若兩位評審給分差距過大（如跨越兩個等級以上），則由第三位評審進行複審決審。</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'cur-3',
+        subject: 'cur',
+        num: 3,
+        title: '如何結合以學生為中心的課程理念，運用「設計思考（Design Thinking）五步驟」進行課程發展？',
+        answerHtml: `
+          <ul class="space-y-2.5 list-none pl-0 text-stone-700">
+            <li><strong class="text-stone-900">A. {{同理 (Empathize)}}：</strong>透過觀察、訪談、問卷或課堂對話，深入了解學生的生活脈絡、學習經驗、興趣、學習困難與真實需求，以學生為核心進行情境感知的資料蒐集。</li>
+            <li><strong class="text-stone-900">B. {{定義 (Define)}}：</strong>分析與彙整同理階段所蒐集的資料，明確界定出學生面臨的核心學習問題或學習需求，並將其轉化為明確的課程目標與核心探究主題。</li>
+            <li><strong class="text-stone-900">C. {{發想 (Ideate)}}：</strong>針對已定義的學習問題與課程目標，邀集教師團隊進行腦力激盪與發散思維，設計多元且具吸引力的教學策略、主題學習活動、教材內容與評量方式。</li>
+            <li><strong class="text-stone-900">D. {{原型 (Prototype)}}：</strong>將發想出來的課程構想具體化與結構化，編製出初步的課程架構、單元教案設計、教學資源與學習單（即課程方案草案），作為現場試教的依據。</li>
+            <li><strong class="text-stone-900">E. {{測試 (Test)}}：</strong>在教學現場測試課程方案，觀察學習者的狀況和反應，並根據回饋進行調整，以確認課程方案可以回應其需求。</li>
+          </ul>
+        `
+      },
+      {
+        id: 'cur-4',
+        subject: 'cur',
+        num: 4,
+        title: '請設計一個符合「超學科（Transdisciplinary）」精神的課程主題與學習任務（並說明與多學科的區別）。',
+        answerHtml: `
+          <div class="space-y-3 text-stone-700">
+            <p><strong class="text-stone-900">作答核心架構：</strong>移除傳統學科標籤，聚焦「{{真實情境探究 ➔ 跨界實作與衝突解決 ➔ 整合成果產出}}」的動態歷程。</p>
+            <p><strong class="text-stone-900">一、自訂主題（1 分）：</strong>「小資家庭大挑戰：20,000 元打造 4 天 3 夜家族輕旅行」</p>
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">二、符合超學科精神之學習任務（4 分）：</h4>
+              <ol class="space-y-2 list-decimal pl-5">
+                <li><strong class="text-stone-900">真實情境搜集與需求評估：</strong>學生須進行家族成員（3 人）偏好與特殊需求調查，運用數位地圖與旅遊資訊網，評估交通、住宿與景點之可行性。</li>
+                <li><strong class="text-stone-900">跨界問題解決與資源決算（探究與實作）：</strong>在 20,000 元總預算限制下，進行交通工具成本試算（如大眾運輸 vs. 租車）與住宿性價比分析；當預算與行程產生衝突時，學生須進行方案優劣評估與彈性調整，解決真實財政與行程衝突。</li>
+                <li><strong class="text-stone-900">成果整合與實踐發表：</strong>學生需將成果整合編製為「家族旅行企劃書與動態電子行程表」，進行小組提案簡報發表，並擬定實際執行之防颱與應變預案。</li>
+              </ol>
+            </div>
+            <div class="tip-box mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm">
+              <div class="font-bold mb-1">💡 考前應考小心法（區分多學科與超學科）</div>
+              <ul class="space-y-1 list-disc pl-5">
+                <li><strong>多學科 (Multidisciplinary)：</strong>各學科界限分明，將國文、地理、數學拼在一起（答案需寫出各科別）。</li>
+                <li><strong>超學科 (Transdisciplinary)：</strong>完全打破／超越學科藩籬，以「真實議題／專題」為核心（答案不要貼學科標籤，直接寫探究實作歷程）。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'cur-5',
+        subject: 'cur',
+        num: 5,
+        title: '請說明「自主學習」的三大特質，並舉例說明教師如何強化學生的自主學習。',
+        answerHtml: `
+          <div class="space-y-3 text-stone-700">
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">一、自主學習的特質（3 分）：</h4>
+              <ol class="space-y-1.5 list-decimal pl-5">
+                <li><strong class="text-stone-900">{{自我決定與內在動機}}：</strong>學習者具備高度的主動性與求知慾，能依據個人興趣與需要發起學習，非單純受外部賞罰所驅動。</li>
+                <li><strong class="text-stone-900">{{自我調整與後設認知}}：</strong>學習者具備「自我監控與評估」能力，能自行設定學習目標、選擇適切策略、調控學習進度並反思修正。</li>
+                <li><strong class="text-stone-900">{{自我效能與責任承擔}}：</strong>學習者對自身能力具備信心（勝任感），並願意為自身的學習結果與問題解決負起最終責任。</li>
+              </ol>
+            </div>
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">二、教師強化學生自主學習之具體做法（2 分）：</h4>
+              <ul class="space-y-1.5 list-disc pl-5">
+                <li><strong>做法（以班級旅遊規劃為例）：</strong>提供「{{自主學習契約}}」與「{{自我監控檢核表}}」，並給予充分的選擇權。</li>
+                <li><strong>說明：</strong>教師不直接指定行程與預算分配，而是提供範本檢核表（含階段里程碑：需求調查 → 預算試算 → 方案評估）。教師在過程中扮演諮詢者與引導者，給予學生自主決定景點與交通方式的權限（自主性），並透過定期形成性回饋協助學生進行自我修正（勝任感）。</li>
+              </ul>
+            </div>
+            <div class="tip-box mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm">
+              <div class="font-bold mb-1">💡 考前應考小心法</div>
+              <ul class="space-y-1 list-disc pl-5">
+                <li><strong>必背三大關鍵字：</strong><strong>自我決定 (SDT)</strong>（自主性、勝任感、歸屬感）、<strong>自我調整 (SRL)</strong>（目標設定、策略選擇、進度監控、反思評估）、<strong>後設認知 (Metacognition)</strong>（對自己思考與學習歷程的認知）。</li>
+                <li><strong>區分「學生動作」與「教師動作」：</strong>題目問「教師如何強化」，回答開頭請統一用「教師透過……（提供檢核表／給予選擇權／進行引導發問）」，確保主體明確不離題。</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'cur-6',
+        subject: 'cur',
+        num: 6,
+        title: '針對學生過度依賴 AIGC（生成式 AI）程式且缺乏獨立思考之問題，請提出教師在教學設計上應掌握的四個黃金關鍵字，以及可採行的具體做法。',
+        answerHtml: `
+          <div class="space-y-4 text-stone-700">
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">AIGC 融入教學設計四個黃金關鍵字：</h4>
+              <ol class="space-y-1.5 list-decimal pl-5">
+                <li>{{提示詞工程 (Prompt Engineering)}}：教學生如何精準提問。</li>
+                <li>{{批判驗證 (Verification)}}：教學生檢查 AI 答案（防範 AI 幻覺與錯誤）。</li>
+                <li>{{人機協作除錯 (Debugging & Iteration)}}：學生為主體、AI 為輔助工具，透過試錯修正問題。</li>
+                <li>{{歷程與後設認知評量 (Process Assessment)}}：評量不只看最終作品，更看「學習單上的提問與反思歷程」。</li>
+              </ol>
+            </div>
+            <div>
+              <h4 class="font-bold text-stone-900 mb-1.5">防範過度依賴之具體做法：</h4>
+              <ul class="space-y-3 list-disc pl-5">
+                <li>
+                  <strong class="text-stone-900">做法一：實施「{{先獨立/同儕思考，後 AI 協作}}」之教學流程（Think-First 策略）</strong>
+                  <ul class="mt-1 space-y-1 list-circle pl-5">
+                    <li><strong>具體動作：</strong>教師在發放學習任務時，規定學生必須先進行個人獨立思考或小組合作腦力激盪，並於學習單上記錄原始解題想法與初步方案；完成後，才允許開啟 AIGC 程式進行資訊補充、方案優化或靈感對比。</li>
+                    <li><strong>效果：</strong>強制保留學生自主思考與同儕討論的空間，避免學生直奔 AI 尋找現成答案，建立健康的「人機協作」順序。</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong class="text-stone-900">做法二：設計「{{AI 產出之批判驗證與除錯}}」學習任務（Fact-Checking & Debugging）</strong>
+                  <ul class="mt-1 space-y-1 list-circle pl-5">
+                    <li><strong>具體動作：</strong>教師設計「找出 AI 錯誤」的課堂活動，要求學生不得直接複製 AI 產出，而需對 AI 的回答進行「事實查證、邏輯除錯、偏見辨識與優缺點評估」，並寫下修正理由。</li>
+                    <li><strong>效果：</strong>將學生從「被動接收與依賴答案者」轉變為「主動審查者與批判思考者」，提升其後設認知與批判思考能力。</li>
+                  </ul>
+                </li>
+                <li>
+                  <strong class="text-stone-900">做法三（備選）：調整評量機制，加重「{{思考歷程與口頭發表}}」之比重</strong>
+                  <ul class="mt-1 space-y-1 list-circle pl-5">
+                    <li><strong>具體動作：</strong>評量不單採計最終作業結果，而是要求學生繳交「提問與修訂歷程學習單（Prompt 記錄）」，並增加課堂口頭提問、實作展示或隨堂辯論。</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    // =========================================================================
+    // 2. 狀態管理與 LocalStorage 持久化
+    // =========================================================================
+    const STORAGE_KEY = 'tqe_113_mastered_v1';
+
+    const state = {
+      currentTab: 'all',
+      searchQuery: '',
+      onlyUnmastered: false,
+      clozeMode: false,
+      allExpanded: true,
+      expandedIds: new Set(QUESTIONS.map(q => q.id)),
+      masteredIds: loadMastered()
+    };
+
+    function loadMastered() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return new Set(JSON.parse(raw));
+      } catch (e) {
+        // 忽略無痕或 iframe 限制錯誤
+      }
+      return new Set();
+    }
+
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.masteredIds]));
+      } catch (e) {
+        // 忽略儲存錯誤
+      }
+    }
+
+    // 將 {{關鍵字}} 轉換為可點擊的 span.kw
+    function parseKeywords(html) {
+      return html.replace(/\{\{(.+?)\}\}/g, '<span class="kw" role="button" tabindex="0" title="挖空模式下點擊可翻開／遮蔽">$1</span>');
+    }
+
+    // 去除 HTML 標籤供純文字搜尋
+    function stripHtml(html) {
+      return html.replace(/<[^>]*>/g, ' ').replace(/\{\{|\}\}/g, '');
+    }
+
+    // =========================================================================
+    // 3. DOM 渲染函式
+    // =========================================================================
+    const cardsContainer = document.getElementById('cardsContainer');
+    const emptyState = document.getElementById('emptyState');
+    const resultMeta = document.getElementById('resultMeta');
+    const progressText = document.getElementById('progressText');
+    const progressBar = document.getElementById('progressBar');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+    const toggleAllIcon = document.getElementById('toggleAllIcon');
+    const toggleAllLabel = document.getElementById('toggleAllLabel');
+    const clozeBtn = document.getElementById('clozeBtn');
+    const clozeHint = document.getElementById('clozeHint');
+    const resetClozeBtn = document.getElementById('resetClozeBtn');
+    const unmasteredBtn = document.getElementById('unmasteredBtn');
+    const printBtn = document.getElementById('printBtn');
+    const tabBtns = document.querySelectorAll('.tab-btn');
+
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const done = state.masteredIds.size;
+      const pct = Math.round((done / total) * 100);
+      progressText.textContent = `${done} / ${total} (${pct}%)`;
+      progressBar.style.width = `${pct}%`;
+    }
+
+    function updateTabsUI() {
+      tabBtns.forEach(btn => {
+        const tab = btn.dataset.tab;
+        const isActive = tab === state.currentTab;
+        btn.className = 'tab-btn px-3.5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-1.5 ';
+        if (isActive) {
+          if (tab === 'all') {
+            btn.className += 'bg-stone-800 text-white shadow-sm';
+          } else {
+            btn.className += SUBJECT_META[tab].activeTab;
+          }
+        } else {
+          btn.className += 'bg-stone-100 text-stone-600 hover:bg-stone-200';
+        }
+      });
+    }
+
+    function getFilteredQuestions() {
+      const qLower = state.searchQuery.trim().toLowerCase();
+      return QUESTIONS.filter(item => {
+        if (state.currentTab !== 'all' && item.subject !== state.currentTab) return false;
+        if (state.onlyUnmastered && state.masteredIds.has(item.id)) return false;
+        if (qLower) {
+          const haystack = (item.title + ' ' + SUBJECT_META[item.subject].name + ' ' + stripHtml(item.answerHtml)).toLowerCase();
+          return haystack.includes(qLower);
+        }
+        return true;
+      });
+    }
+
+    function renderCards() {
+      const list = getFilteredQuestions();
+      updateProgress();
+      updateTabsUI();
+
+      // 更新挖空模式容器 class
+      cardsContainer.classList.toggle('cloze-active', state.clozeMode);
+
+      if (list.length === 0) {
+        cardsContainer.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        resultMeta.textContent = '顯示 0 題';
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      const tabName = state.currentTab === 'all' ? '全部科別' : SUBJECT_META[state.currentTab].name;
+      resultMeta.textContent = `目前顯示：${tabName}・共 ${list.length} 題`;
+
+      cardsContainer.innerHTML = list.map(q => {
+        const meta = SUBJECT_META[q.subject];
+        const isExpanded = state.expandedIds.has(q.id);
+        const isMastered = state.masteredIds.has(q.id);
+
+        return `
+          <article class="question-card bg-white rounded-2xl border border-stone-200 border-l-4 ${meta.borderAccent} shadow-sm overflow-hidden transition-all" data-id="${q.id}">
+            <!-- 題目標頭 -->
+            <div class="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+              <div class="flex-1 cursor-pointer select-none card-toggle" data-id="${q.id}">
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${meta.badgeBg}">
+                    ${meta.name}
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-bold ${meta.numBg}">
+                    第 ${q.num} 題
+                  </span>
+                  ${isMastered ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800 no-print">✓ 已熟練</span>' : ''}
+                </div>
+                <h2 class="text-base sm:text-lg font-bold text-stone-900 leading-snug">
+                  ${q.title}
+                </h2>
+              </div>
+
+              <!-- 單題控制按鈕 -->
+              <div class="flex items-center gap-2 shrink-0 no-print pt-1 sm:pt-0">
+                <button
+                  type="button"
+                  class="master-btn px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1 ${
+                    isMastered
+                      ? 'bg-emerald-50 border-emerald-300 text-emerald-700 hover:bg-emerald-100'
+                      : 'bg-white border-stone-200 text-stone-600 hover:bg-stone-50'
+                  }"
+                  data-id="${q.id}"
+                >
+                  <span>${isMastered ? '☑' : '☐'}</span>
+                  <span>已熟練</span>
+                </button>
+                <button
+                  type="button"
+                  class="expand-btn px-3 py-1.5 rounded-xl text-xs font-semibold border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 transition"
+                  data-id="${q.id}"
+                  aria-expanded="${isExpanded}"
+                >
+                  ${isExpanded ? '收合答案 ▲' : '展開答案 ▼'}
+                </button>
+              </div>
+            </div>
+
+            <!-- 答案內容區 -->
+            <div class="answer-panel border-t border-stone-100 bg-stone-50/40 px-4 sm:px-6 py-4 sm:py-5 text-sm sm:text-[15px] leading-relaxed ${isExpanded ? '' : 'hidden'}">
+              ${parseKeywords(q.answerHtml)}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 4. 事件監聽
+    // =========================================================================
+    // 頁籤切換
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.currentTab = btn.dataset.tab;
+        renderCards();
+      });
+    });
+
+    // 即時搜尋
+    searchInput.addEventListener('input', e => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderCards();
+      searchInput.focus();
+    });
+
+    // 展開/隱藏全部答案
+    toggleAllBtn.addEventListener('click', () => {
+      state.allExpanded = !state.allExpanded;
+      if (state.allExpanded) {
+        state.expandedIds = new Set(QUESTIONS.map(q => q.id));
+        toggleAllIcon.textContent = '👁️';
+        toggleAllLabel.textContent = '隱藏全部答案（自測）';
+      } else {
+        state.expandedIds.clear();
+        toggleAllIcon.textContent = '📖';
+        toggleAllLabel.textContent = '展開全部答案';
+      }
+      renderCards();
+    });
+
+    // 挖空模式開關
+    clozeBtn.addEventListener('click', () => {
+      state.clozeMode = !state.clozeMode;
+      clozeBtn.innerHTML = state.clozeMode
+        ? '<span>🧩</span><span>關鍵字挖空：開</span>'
+        : '<span>🧩</span><span>關鍵字挖空：關</span>';
+      clozeBtn.className = state.clozeMode
+        ? 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-700 bg-slate-800 text-white transition flex items-center gap-1.5'
+        : 'px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 transition flex items-center gap-1.5';
+      clozeHint.classList.toggle('hidden', !state.clozeMode);
+      cardsContainer.classList.toggle('cloze-active', state.clozeMode);
+      // 切換時重置所有已翻開的遮罩
+      document.querySelectorAll('.kw.revealed').forEach(el => el.classList.remove('revealed'));
+    });
+
+    // 全部重新遮蔽
+    resetClozeBtn.addEventListener('click', () => {
+      document.querySelectorAll('.kw.revealed').forEach(el => el.classList.remove('revealed'));
+    });
+
+    // 只看未熟練
+    unmasteredBtn.addEventListener('click', () => {
+      state.onlyUnmastered = !state.onlyUnmastered;
+      unmasteredBtn.className = state.onlyUnmastered
+        ? 'px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-amber-400 bg-amber-50 text-amber-900 transition flex items-center gap-1.5'
+        : 'px-3.5 py-2 text-xs sm:text-sm font-medium rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 transition flex items-center gap-1.5';
+      renderCards();
+    });
+
+    // 列印 / PDF
+    printBtn.addEventListener('click', () => {
+      window.print();
+    });
+
+    // 事件委派：單題展開/收合、熟練標記、挖空點擊翻開
+    cardsContainer.addEventListener('click', e => {
+      // 1. 點擊挖空關鍵字
+      const kw = e.target.closest('.kw');
+      if (kw && state.clozeMode) {
+        kw.classList.toggle('revealed');
+        return;
+      }
+
+      // 2. 點擊已熟練按鈕
+      const masterBtn = e.target.closest('.master-btn');
+      if (masterBtn) {
+        const id = masterBtn.dataset.id;
+        if (state.masteredIds.has(id)) {
+          state.masteredIds.delete(id);
+        } else {
+          state.masteredIds.add(id);
+        }
+        saveMastered();
+        renderCards();
+        return;
+      }
+
+      // 3. 點擊展開/收合按鈕或題目標頭
+      const toggleTarget = e.target.closest('.expand-btn, .card-toggle');
+      if (toggleTarget) {
+        const id = toggleTarget.dataset.id;
+        if (state.expandedIds.has(id)) {
+          state.expandedIds.delete(id);
+        } else {
+          state.expandedIds.add(id);
+        }
+        renderCards();
+      }
+    });
+
+    // 鍵盤無障礙支援（Enter / Space 翻開挖空字詞）
+    cardsContainer.addEventListener('keydown', e => {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('kw') && state.clozeMode) {
+        e.preventDefault();
+        e.target.classList.toggle('revealed');
+      }
+    });
+
+    // 初始渲染
+    renderCards();
+  </script>
+</body>
+</html>

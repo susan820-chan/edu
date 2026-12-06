@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>115 學年度教師資格考試｜問答題分科複習系統</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Config for Dark Mode & Custom Fonts -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 自訂捲軸與平滑過渡 */
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+        .answer-blur {
+            filter: blur(7px);
+            user-select: none;
+            pointer-events: none;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+                <!-- 標題與進度 -->
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+                                115 教檢問答題複習庫
+                            </h1>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">
+                                依科別完整收錄｜滿分擬答・速記表・易錯診斷
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 手機版深色模式按鈕 -->
+                    <button id="themeToggleMobile" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="切換深色模式">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                </div>
+
+                <!-- 搜尋與控制工具列 -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <!-- 搜尋框 -->
+                    <div class="relative flex-1 min-w-[180px] sm:w-64">
+                        <input id="searchInput" type="text" placeholder="搜尋關鍵字 (如 CIPP、SWOT、SEL)..."
+                            class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <button id="clearSearch" class="hidden absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+
+                    <!-- 背誦模式（全局遮蔽答案） -->
+                    <button id="studyModeBtn" class="px-3.5 py-2 rounded-xl text-sm font-medium border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition flex items-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path></svg>
+                        <span id="studyModeLabel">背誦遮蔽：關</span>
+                    </button>
+
+                    <!-- 桌機版深色模式 -->
+                    <button id="themeToggleDesktop" class="hidden md:flex p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="切換深色模式" title="切換亮/暗模式">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 科別切換分頁 -->
+            <div class="mt-3.5 flex items-center justify-between gap-3 flex-wrap">
+                <nav id="subjectTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 w-full sm:w-auto" aria-label="科別切換">
+                    <!-- 由 JS 動態渲染 -->
+                </nav>
+
+                <!-- 篩選器：只看星號 / 未熟記 -->
+                <div class="flex items-center gap-2 text-xs">
+                    <button id="filterStarBtn" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition flex items-center gap-1">
+                        <span>⭐ 僅看標記重點</span>
+                    </button>
+                    <button id="filterUnmasteredBtn" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition flex items-center gap-1">
+                        <span>📌 僅看未熟記</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 進度條與統計資訊 -->
+    <section class="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 pb-2">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex-1">
+                <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+                    <span class="font-semibold text-slate-700 dark:text-slate-200">整體複習熟記進度</span>
+                    <span id="progressText" class="font-bold text-indigo-600 dark:text-indigo-400">0 / 16 題已熟記 (0%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="expandAllBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    展開全部擬答
+                </button>
+                <button id="collapseAllBtn" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    收合全部擬答
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 題目列表主區域 -->
+    <main id="questionsContainer" class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 flex-1 space-y-6">
+        <!-- 由 JS 動態渲染 -->
+    </main>
+
+    <!-- 底部資訊 -->
+    <footer class="mt-12 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p>115 學年度高級中等以下學校及幼兒園教師資格考試・問答題複習整理</p>
+        <p class="mt-1">熟記進度與星號標記會自動儲存在您的瀏覽器本機空間中。</p>
+    </footer>
+
+    <!-- Toast 提示訊息框 (取代 alert) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+        <span id="toastMsg">已更新狀態</span>
+    </div>
+
+    <!-- 回到頂部按鈕 -->
+    <button id="backToTop" class="fixed bottom-5 left-5 z-40 hidden p-3 rounded-full bg-indigo-600 text-white shadow-lg hover:bg-indigo-700 transition" aria-label="回到頂部">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+    </button>
+
+    <script>
+        // =========================================================================
+        // 題庫資料結構：完整收錄三科 115 學年度問答題、滿分擬答、速記表與易錯診斷
+        // =========================================================================
+        const SUBJECTS = [
+            { id: 'all', name: '全部科目', badgeClass: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+            { id: 'curriculum', name: '課程教學與評量', badgeClass: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300' },
+            { id: 'philosophy', name: '教育理念與實務', badgeClass: 'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300' },
+            { id: 'development', name: '學習者發展與適性輔導', badgeClass: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' }
+        ];
+
+        const QUESTIONS = [
+            // =====================================================================
+            // 一、課程教學與評量
+            // =====================================================================
+            {
+                id: 'cur-1',
+                subject: 'curriculum',
+                subjectName: '課程教學與評量',
+                number: '非選擇題 第一題',
+                points: '10 分',
+                title: '課程評鑑：形成性評鑑與總結性評鑑',
+                tags: ['形成性評鑑', '總結性評鑑', 'Scriven', 'CIPP'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題情境與題目】</strong></p>
+                    <p class="mb-3">百合國中擬針對該校課程進行課程評鑑，評鑑將採用「形成性評鑑」和「總結性評鑑」。</p>
+                    <ol class="list-none space-y-1.5 pl-1">
+                        <li>(1) 請分別說明「形成性評鑑」和「總結性評鑑」的評鑑目的。(4 分)</li>
+                        <li>(2) 針對「形成性評鑑」提出兩項具體做法。(6 分)</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1.5">(1)「形成性評鑑」與「總結性評鑑」之評鑑目的 (4 分)</h4>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>形成性評鑑 (Formative Evaluation) 之目的：</strong>旨在於課程發展、設計或教學實施的<strong>過程期間</strong>進行連續性的品質監控。透過蒐集課程實施過程中的優缺點與師生回饋，找出課程計畫中需要改進與調整之處，提供即時修正依據，以持續優化課程品質與學習成效。</li>
+                                        <li><strong>總結性評鑑 (Summative Evaluation) 之目的：</strong>旨在於課程實施<strong>結束後</strong>（如學期末或課程試行期滿），對課程進行整體的成效評估。透過檢核學生是否達成預期的課程目標，判定該課程的整體價值與最終效益，作為學校決定該課程是否續辦、推廣、修改或廢止之政策決策依據。</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1.5">(2) 針對「形成性評鑑」提出之兩項具體做法 (6 分)</h4>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>實施課堂教學觀察與師生即時意見回饋（過程監控與修正）：</strong>在校訂課程實施期間，由課程評鑑小組入班進行課堂觀課與紀錄，觀察學生的課堂參與度與教材適切性；並於單元結束後對授課教師與學生發放階段性檢討問卷或進行焦點團體訪談。將蒐集到的即時問題（如教材難易度不當或時間分配不佳）於觀課議課會議中討論，作為授課教師滾動式調整下一階段教學策略與教材內容的依據。</li>
+                                        <li><strong>進行單元形成性評量與學習歷程檔案分析（學習診斷與調整）：</strong>於課程各主題單元學習過程中，設計形成性隨堂測驗、實作小任務或檢視學生的學習歷程檔案 (Portfolio)。教師分析學生在該階段的迷思概念與學習瓶頸，一方面給予學生具體的回饋指導，另一方面作為修訂後續課程進度、補充教材與差異化教學之依據，發揮診斷與即時改善之功能。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-3">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 課程評鑑核心概念對照</p>
+                        <ul class="list-disc pl-5 space-y-1 text-sm">
+                            <li><strong>斯克利文 (Scriven) 兩大評鑑類型：</strong>
+                                <br>• 形成性評鑑 (Formative)：時機在<strong>過程期間</strong>，目的為提供回饋、改進課程（如：試教檢討、隨堂形成性小考、觀課）。
+                                <br>• 總結性評鑑 (Summative)：時機在<strong>課程結束</strong>，目的為判定價值、決定存廢（如：學期末課程總評鑑、會考/期末考）。
+                            </li>
+                            <li><strong>CIPP 評鑑模式四階段：</strong>背景 (Context) 評估需求目標 ➔ 輸入 (Input) 評估資源人力方案 ➔ 過程 (Process) 對應形成性評鑑 ➔ 成果 (Product) 對應總結性評鑑。</li>
+                        </ul>
+                        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 text-sm">
+                            <p class="font-bold text-rose-700 dark:text-rose-300 mb-1">⚠️ 常見易錯診斷</p>
+                            <ul class="list-disc pl-5 space-y-1 text-rose-800 dark:text-rose-200">
+                                <li><strong>混淆輸入評鑑：</strong>「觀察投入資源是否齊備」屬於 CIPP 中的<strong>輸入評鑑 (Input)</strong>，並非形成性評鑑。</li>
+                                <li><strong>缺乏滾動修正機制：</strong>寫形成性評鑑做法時，務必包含「實施時機（進行中）＋評鑑工具＋回饋修正機制」，避免寫成空泛的「評量學習成效」而被誤認為總結性評量。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'cur-2',
+                subject: 'curriculum',
+                subjectName: '課程教學與評量',
+                number: '非選擇題 第二題',
+                points: '10 分',
+                title: '結構式探究與開放式探究之比較',
+                tags: ['結構式探究', '開放式探究', '探究教學四階層', '鷹架'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題內容】</strong></p>
+                    <p class="mb-3">請完成有關<strong>結構式探究 (Structured Inquiry)</strong> 和 <strong>開放式探究 (Open Inquiry)</strong> 教學的比較（在答案卷中標註 A、B、C、D、E、F，並分別寫出答案）(10 分)：</p>
+                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                        <li><strong>A：</strong>結構式探究之問題來源與探究歷程 (2 分)</li>
+                        <li><strong>B、C：</strong>結構式探究適用學生的特質 (3 分)</li>
+                        <li><strong>D：</strong>開放式探究之問題來源與探究歷程 (2 分)</li>
+                        <li><strong>E、F：</strong>開放式探究適用學生的特質 (3 分)</li>
+                    </ul>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <ul class="space-y-2.5">
+                                <li><strong>A：</strong>由教師提供探究問題與操作步驟（程序），引導學生蒐集資料、分析並自行建構出答案與結論。</li>
+                                <li><strong>B：</strong>自我效能較低或缺乏探究經驗的學生。</li>
+                                <li><strong>C：</strong>自主學習能力較弱、需要較高結構化鷹架引導的學生。</li>
+                                <li><strong>D：</strong>由學生自行提出與界定問題，自主設計探究方案、蒐集與驗證資料，並進行結果之反思與評鑑。</li>
+                                <li><strong>E：</strong>具備高自我效能感與豐富先備知識的學生。</li>
+                                <li><strong>F：</strong>具備高度自主學習能力、主動且積極自律的學生。</li>
+                            </ul>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-3">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 探究教學法四階層 (Inquiry Levels) 速記表</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200 dark:border-slate-700">
+                                <thead class="bg-slate-100 dark:bg-slate-800">
+                                    <tr>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-2 text-left">探究階層</th>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-2 text-left">問題來源</th>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-2 text-left">探究步驟</th>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-2 text-left">解答/結論</th>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-2 text-left">適用學生特質</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2 font-medium">1. 確認型 (Confirmation)</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">教師提供</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">教師提供</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">教師提供(已知)</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">初學者、驗證既有知識</td>
+                                    </tr>
+                                    <tr class="bg-indigo-50/50 dark:bg-indigo-950/30">
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2 font-medium">2. 結構式 (Structured)</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">教師提供</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">教師提供</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">學生自行導出</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">低自我效能、缺乏經驗、需高鷹架</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2 font-medium">3. 引導式 (Guided)</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">教師提供</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">學生自行設計</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">學生自行導出</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">具備基礎能力、需引導方向</td>
+                                    </tr>
+                                    <tr class="bg-indigo-50/50 dark:bg-indigo-950/30">
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2 font-medium">4. 開放式 (Open)</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">學生自行提出</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">學生自行設計</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">學生自行導出</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">高自律、高自我效能、自主學習佳</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-400">📌 滿分關鍵：描述結構式探究 (A) 時，務必同時寫出教師提供「問題」<strong>與「探究步驟/程序」</strong>。</p>
+                    </div>
+                `
+            },
+            {
+                id: 'cur-3',
+                subject: 'curriculum',
+                subjectName: '課程教學與評量',
+                number: '非選擇題 第三題',
+                points: '10 分',
+                title: '定期評量結果回饋教師教學與學生學習',
+                tags: ['定期評量', '試題分析', '異質分組', '後設認知', '自我效能'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題內容】</strong></p>
+                    <p class="mb-2">學校定期評量（如期中考、期末考），除可檢核學生學習成果外，教師還能如何運用定期評量的結果，以回饋教師教學及學生學習？各提出兩項做法及對應的目的。(10 分)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/70 p-2.5 rounded-lg">
+                        作答格式範例：一、教師教學 做法一：___；目的：___。做法二：___；目的：___。二、學生學習 做法一：___；目的：___。做法二：___；目的：___。
+                    </p>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1.5">一、教師教學</h4>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>做法一：</strong>進行試題分析與迷思概念歸納；<br><strong>目的：</strong>診斷全班學習盲點並修訂教學策略。透過檢視題目答錯率與誘答選項，找出學生的高頻迷思概念，作為後續課程進行針對性澄清、調整教學進度或實施補救教學之依據。</li>
+                                        <li><strong>做法二：</strong>依據評量表現實施異質分組與差異化教學；<br><strong>目的：</strong>提供個別化鷹架支持與促進同儕互助。將高低成就學生進行合作學習異質分組，讓學習優異者透過同儕教導鞏固知識，學習落後者則能獲得鷹架支持與適性化補充教材。</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1.5">二、學生學習</h4>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>做法一：</strong>進行錯題診斷分析與訂正（建立錯題本）；<br><strong>目的：</strong>培養後設認知能力與自我調節學習。引導學生分析答錯原因（如粗心、概念混淆或題目理解錯誤），重新梳理思考脈絡並調整讀書計畫與複習策略。</li>
+                                        <li><strong>做法二：</strong>對比個人歷次表現以訂定個人化進步目標（自我參照）；<br><strong>目的：</strong>提升自我效能感並避免習得無助。引導學生關注個人內在進步幅度（而非與他人排名比較），從成功經驗中建立對學習的掌控感與內在動機。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2.5 text-sm">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 評量結果回饋雙向矩陣</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>對教師教學：</strong>① 診斷與補救（試題分析／迷思釐清／補救教學）；② 適性與分組（依據成績進行差異化教學／異質分組）。</li>
+                            <li><strong>對學生學習：</strong>① 認知層面（錯題分析與訂正／後設認知／調整讀書策略）；② 情意層面（自我參照目標設定／提升自我效能／避免習得無助）。</li>
+                        </ul>
+                        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
+                            <p class="font-bold text-rose-700 dark:text-rose-300 mb-1">⚠️ 常見易錯診斷</p>
+                            <p class="text-rose-800 dark:text-rose-200">切忌只寫「差異教學」或「異質分組」等籠統名詞，必須明確扣合<strong>「依據定期評量的結果（得分、答錯率、錯題）」</strong>來執行，才能展現對評量數據的運用。</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'cur-4',
+                subject: 'curriculum',
+                subjectName: '課程教學與評量',
+                number: '綜合題 第 4～7 題',
+                points: '20 分',
+                title: '跨領域探究與實作「高齡社會」：統整、協作、PBL 與探究技能評量',
+                tags: ['跨領域統整', '教師協作 PLC', '專題導向學習 PBL', '實作評量', 'Rubrics'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題情境背景】</strong></p>
+                    <p class="mb-2">星星中學開設「跨領域探究與實作：高齡社會」的校訂必修課程，並安排吳老師與林老師各自分別授課。期末學習評量結果顯示：</p>
+                    <ul class="list-disc pl-5 mb-2 text-sm">
+                        <li><strong>吳老師（側重學科扎實知識）：</strong>內容理解 4.5、學習興趣 2.8。</li>
+                        <li><strong>林老師（側重實作建構與生活問題）：</strong>內容理解 3.0、學習興趣 4.2。</li>
+                    </ul>
+                    <p class="mb-3 text-sm">教務主任總結：兩位老師課程各有特色，但該門課的<strong>「跨領域課程統整性」</strong>和促進<strong>「跨領域教師協作」</strong>均有提升空間。此外，除了評量內容理解與學習興趣外，也應針對學生的<strong>「探究技能」</strong>進行評量。</p>
+                    <ol class="list-none space-y-1.5 pl-1 font-medium text-slate-900 dark:text-slate-100">
+                        <li>• 第 4 題 (4分)：提出提升「跨領域課程統整性」之課程設計建議。</li>
+                        <li>• 第 5 題 (4分)：提出促進「跨領域教師協作」之一項方式與具體做法。</li>
+                        <li>• 第 6 題 (8分)：(1) 提出兼顧內容理解與學習興趣之教學法與理由 (4分)；(2) 設計跨領域高齡主題之學習活動 (4分)。</li>
+                        <li>• 第 7 題 (4分)：提出評量學生「探究技能」之評量方式與具體做法。</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">第 4 題：提升「跨領域課程統整性」之課程設計建議 (4 分)</h4>
+                                    <p><strong>建議做法：</strong>採用「大概念 (Big Ideas) 導向之主題式課程統整設計」。</p>
+                                    <p class="mt-1"><strong>具體說明：</strong>以「高齡社會的永續與關懷」作為跨領域核心大概念，訂立核心問題（如：「如何打造高齡友善的科技與社會環境？」）。以此大概念橫向串聯自然科學（高齡生理與健康）、社會領域（長照政策與人口結構）與科技/家政領域（高齡輔具與生活照顧），將吳老師的學科知識與林老師的生活經驗問題進行結構化橫向整合，提升課程統整性。</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">第 5 題：促進「跨領域教師協作」之方式與做法 (4 分)</h4>
+                                    <p><strong>協作方式：</strong>成立「跨領域教師專業學習社群 (PLC) 與雙師共備機制」。</p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li><strong>期初雙師共備：</strong>由吳老師（學科專家）與林老師（實作專家）定期召開社群會議，共同梳理跨領域單元目標，將學科知識脈絡融入實作任務中。</li>
+                                        <li><strong>期中協同教學與觀課：</strong>兩位教師進班進行協同教學 (Co-teaching) 或相互觀課，由吳老師負責學科概念引導，林老師指導探究實作。</li>
+                                        <li><strong>期末共評與議課：</strong>共同訂定學生學習評量規準，並根據學習結果進行滾動式課程修訂。</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">第 6 題：兼顧內容理解與學習興趣之教學法及學習活動設計 (8 分)</h4>
+                                    <p><strong>(1) 教學法與理由 (4 分)：</strong></p>
+                                    <p class="ml-3 mt-0.5">• <strong>教學法：</strong>專題導向學習 (Project-Based Learning, PBL)。</p>
+                                    <p class="ml-3 mt-0.5">• <strong>理由：</strong>PBL 以「真實世界問題」為驅動力。一方面要求學生必須主動探究並掌握扎實的跨領域學科知識（滿足吳老師對「內容理解」的要求）；另一方面透過小組合作動手完成具體專題作品（滿足林老師對「學習興趣與建構實作」的期待），能完美兼顧知識深度、動機引發與跨領域探究精神。</p>
+                                    <p class="mt-2"><strong>(2) 學習活動設計 (4 分) — 「銀髮生活解方：高齡友善社區改造專題」：</strong></p>
+                                    <ul class="list-disc pl-8 mt-0.5 space-y-1">
+                                        <li><strong>知識建構與實地觀察（內容理解）：</strong>學生學習高齡生理退化與社會福利等學科知識，並訪談家中或社區長輩，紀錄其生活痛點。</li>
+                                        <li><strong>方案設計與實作分享（學習興趣與實作）：</strong>小組跨領域合作，運用所學設計一項「高齡生活改善方案」（如改裝防滑設施或設計銀髮互動 App），製作實體模型或提案影片，於期末發表會中進行展示與同儕互評。</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">第 7 題：針對「探究技能」之評量方式與具體做法 (4 分)</h4>
+                                    <p><strong>評量方式：</strong>實作評量 (Performance Assessment) 搭配「探究技能評分規準 (Rubrics)」。</p>
+                                    <p class="mt-1"><strong>具體做法：</strong>針對跨領域探究歷程（包含：界定問題、資料蒐集與分析、邏輯推論、團隊合作與表達分享等維度），制定具備多量級（如：精熟、基礎、待加強）與具體行為描述的「評分規準表 (Rubrics)」。教師於學生進行專題探究的過程中進行現場觀察紀錄，並結合學生呈繳之探究報告與口頭發表進行多元評量，精準診斷其探究技能之表現水準。</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2.5 text-sm">
+                        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
+                            <p class="font-bold text-rose-700 dark:text-rose-300 mb-1">⚠️ 重大觀念劃清：學生評量 vs. 課程評鑑</p>
+                            <ul class="list-disc pl-5 space-y-1 text-rose-800 dark:text-rose-200">
+                                <li><strong>學生學習評量 (Assessment) ➔ 對象是「學生個體／小組」：</strong>工具為紙筆測驗、實作評量、檔案評量、評分規準 (Rubrics)、動態評量。</li>
+                                <li><strong>課程／方案評鑑 (Evaluation) ➔ 對象是「學校課程方案」：</strong>工具為 CIPP 模式、目標導向評鑑。</li>
+                                <li>第 7 題問的是評量<strong>學生的「探究技能」</strong>，絕對不能寫 CIPP！直接使用「實作評量 ＋ 評分規準 (Rubrics)」即可穩拿滿分。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+
+            // =====================================================================
+            // 二、教育理念與實務
+            // =====================================================================
+            {
+                id: 'phi-1',
+                subject: 'philosophy',
+                subjectName: '教育理念與實務',
+                number: '非選擇題 第一題',
+                points: '10 分',
+                title: '存在主義與實用主義之職涯抉擇分析',
+                tags: ['存在主義', '實用主義', '存在先於本質', '工具主義', '做中學'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題情境】</strong></p>
+                    <p class="mb-2">小寧是一位已取得教師證的準教師，他在繼續升學、找一份穩定的學校教職，或是從事符合其個人教育理念的工作之間，猶豫不決而感到焦慮。</p>
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【題目要求】</strong>分別從「存在主義」與「實用主義」的核心觀點 (4 分)，說明小寧職涯發展方向的考量重點 (6 分)。</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/70 p-2.5 rounded-lg">
+                        作答格式範例：(1) 存在主義的核心觀點：___，考量重點：___。(2) 實用主義的核心觀點：___，考量重點：___。
+                    </p>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(1) 存在主義的核心觀點與考量重點</h4>
+                                    <p><strong>核心觀點：</strong>主張「存在先於本質」與「自由意志」。人沒有預設的本質，個體的價值是由自身的自由選擇與行動所形塑；個體必須勇敢面對抉擇時的焦慮，追求不自欺的「本真性 (Authenticity)」，並為抉擇的結果負起絕對責任。</p>
+                                    <p class="mt-1"><strong>考量重點：</strong>小寧應擺脫外在社會框架或世俗對「工作穩定」的盲從誘惑，真誠面對內心渴望，優先選擇「符合其個人教育理念的工作」；並體認到焦慮是自由抉擇的必然歷程，一旦做出選擇，便勇於承擔該職涯道路的所有挑戰，創造屬於自己的生命意義。</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(2) 實用主義的核心觀點與考量重點</h4>
+                                    <p><strong>核心觀點：</strong>主張「工具主義 (Instrumentalism)」與「從做中學」。強調知識與思想是解決現實情境問題的「工具」，真理的效用取決於行動與實踐的結果，著重經驗的連續性互動、重組與改造。</p>
+                                    <p class="mt-1"><strong>考量重點：</strong>小寧應評估「哪條職涯路徑最能作為實踐教育理念與解決真實問題的有效工具」。若選擇「穩定的學校教職」，能立即投入教育現場實踐，在「做中學」中檢驗並修正自己的教學理念，促成經驗的連續成長；若升學或從事其他工作，則需評估該方案是否具備解決未來生涯問題的實質效用與行動價值。</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2.5">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 哲學流派關鍵字秒殺庫</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200 dark:border-slate-700">
+                                <thead class="bg-slate-100 dark:bg-slate-800">
+                                    <tr>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-2 text-left">哲學流派</th>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-2 text-left">必背學理關鍵字</th>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-2 text-left">職涯／教育抉擇核心</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2 font-medium">存在主義</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">存在先於本質、自由選擇、自負其責、本真性、焦慮與意義創造</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">不迎合社會規範與盲目穩定，依內在理念自由選擇並承擔代價</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2 font-medium">實用主義</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">工具主義、做中學、經驗重組與改造、真理即有用</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">考量哪條路徑最能有效解決現實問題、產生行動效益與經驗累積</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2 font-medium">理性主義</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">先驗理性、演繹邏輯、本質主義</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">考量本質原則與邏輯一致性</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2 font-medium">經驗主義</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">感官經驗、後天實證、歸納法</td>
+                                        <td class="border border-slate-200 dark:border-slate-700 p-2">考量客觀數據、感官事實與實證結果</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'phi-2',
+                subject: 'philosophy',
+                subjectName: '教育理念與實務',
+                number: '非選擇題 第二題',
+                points: '10 分',
+                title: '教師與校長性別比率統計：性別社會化與性別階層化',
+                tags: ['性別社會化', '性別階層化', '水平性別隔離', '垂直性別隔離', '玻璃天花板', '玻璃手扶梯'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題表格】</strong>教育部統計處 113 學年度教師及主管性別比率統計：</p>
+                    <div class="overflow-x-auto mb-3">
+                        <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200 dark:border-slate-700 text-center">
+                            <thead class="bg-slate-100 dark:bg-slate-800">
+                                <tr>
+                                    <th class="border border-slate-200 dark:border-slate-700 p-1.5">教育階段</th>
+                                    <th class="border border-slate-200 dark:border-slate-700 p-1.5">身分別 / 職稱</th>
+                                    <th class="border border-slate-200 dark:border-slate-700 p-1.5">男</th>
+                                    <th class="border border-slate-200 dark:border-slate-700 p-1.5">女</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5" rowspan="2">幼兒園</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">教保服務人員</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">2.03%</td><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-semibold">97.97%</td></tr>
+                                <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5">園長*</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">5.20%</td><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-semibold">94.80%</td></tr>
+                                <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5" rowspan="2">國小</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">教師</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">27.05%</td><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-semibold">72.95%</td></tr>
+                                <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5">校長</td><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-semibold">67.62%</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">32.38%</td></tr>
+                                <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5" rowspan="2">國中</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">教師</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">31.09%</td><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-semibold">68.91%</td></tr>
+                                <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5">校長</td><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-semibold">62.99%</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">37.01%</td></tr>
+                                <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5" rowspan="2">高中</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">教師</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">40.55%</td><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-semibold">59.45%</td></tr>
+                                <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5">校長</td><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-semibold">72.33%</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">27.67%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ol class="list-none space-y-1.5 pl-1">
+                        <li>(1) 比較從幼兒園到高中階段，從事教師／教保服務人員工作者之性別分布情形 (2 分)，並根據「性別社會化」的觀點，說明其意涵 (3 分)。</li>
+                        <li>(2) 比較從幼兒園至高中階段，擔任校長／園長者之性別分布情形 (2 分)，並根據「性別階層化」的觀點，說明其意涵 (3 分)。</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(1) 教師／教保人員之性別分布及「性別社會化」意涵</h4>
+                                    <p><strong>性別分布情形：</strong>從幼兒園至高中各教育階段，基層教師與教保人員均呈現<strong>「女多男少」</strong>之特徵。其中以幼兒園女性比率最高（高達 97.97%）；且隨著教育階段上升（國小 ➔ 國中 ➔ 高中），男性教師比率逐級遞增（由 27.05% 增至 40.55%），但高中階段女性依然佔近六成。</p>
+                                    <p class="mt-1.5"><strong>性別社會化意涵：</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li><strong>傳統性別角色期待之內化與職業選擇：</strong>社會文化透過家庭與教育體制，賦予女性「溫柔、細心、富同理心與照顧者」的性別角色期待；使教保與基礎教育工作常被視為<strong>「母職的延伸」</strong>，女性在社會化歷程中內化此期待，形成職業選擇上的<strong>「水平性別隔離 (Horizontal Gender Segregation)」</strong>。</li>
+                                        <li><strong>學科專精與理性權威的性別化刻板印象：</strong>隨著教育階段提高，教學內容轉向高深學科知識與升學競爭，傳統性別觀念傾向將男性連結於「理性、邏輯與權威」，致使男性教師在國、高中比率逐步上升。</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(2) 校長／園長之性別分布及「性別階層化」意涵</h4>
+                                    <p><strong>性別分布情形：</strong>除幼兒園園長由女性佔絕大多數 (94.80%) 外，自國小、國中至高中階段，校長職務均呈現顯著的<strong>「男多女少」</strong>（男性佔 62.99% 至 72.33%）。形成「基層教師以女性為絕對主力，但高階行政主管卻由男性絕對主導」的性別反差現象。</p>
+                                    <p class="mt-1.5"><strong>性別階層化意涵：</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li><strong>垂直性別隔離 (Vertical Gender Segregation) 與權力結構失衡：</strong>性別階層化指社會依性別對權力、地位與資源進行不平等分配。教育體制內存在嚴重的垂直隔離，女性被圈限於基層教學，決策性職位（校長）則由男性壟斷。</li>
+                                        <li><strong>玻璃天花板效應 (Glass Ceiling Effect)：</strong>女性教師在追求行政晉升時，面臨傳統家庭育兒分工的雙重負擔，以及社會對校長職位偏好「果斷、威權」等男性特質的無形制度與文化障礙。</li>
+                                        <li><strong>玻璃手扶梯效應 (Glass Escalator Effect)：</strong>少數進入以女性為主的基礎教育職場中的男性，往往更容易被賦予行政領導期待，在晉升考核機制中享受隱性優勢，更快速升任校長職位。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 性別教育社會學「兩大隔離」秒記公式</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>水平性別隔離 ➔ 對應【性別社會化】：</strong>不同職業類別被男女分工（幼教女多、科技男多），源於母職延伸 vs. 理性工具的社會期待內化。</li>
+                            <li><strong>垂直性別隔離 ➔ 對應【性別階層化】：</strong>同產業內底層女多、高層男多，源於<strong>玻璃天花板</strong>、<strong>玻璃手扶梯</strong>與父權權力結構。</li>
+                        </ul>
+                        <p class="text-rose-700 dark:text-rose-300 font-medium">⚠️ 作答禁忌：絕對不要寫「男生比較喜歡權力、女生不喜歡權力」，務必從體制障礙、家庭雙重負擔與文化權力結構切入！</p>
+                    </div>
+                `
+            },
+            {
+                id: 'phi-3',
+                subject: 'philosophy',
+                subjectName: '教育理念與實務',
+                number: '非選擇題 第三題',
+                points: '10 分',
+                title: '偏鄉學校 SWOT 分析與行動策略（水青岡國中小）',
+                tags: ['SWOT分析', '偏鄉教育', 'WO策略', 'ST策略'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題情境】</strong></p>
+                    <p class="mb-2">「水青岡國民中小學」全校僅 38 名學生，小班規模使教師常需要跨領域及混齡教學，自然資源與在地文化特色豐富但師資流動率高，且因人力有限，教師常需兼任多重行政角色。此外，單親、隔代教養比例高，家長參與不積極，部分學生常需支援農忙採收而缺課。近年來，數位科技的發展為偏鄉教師專業成長與家庭學習協助提供新管道；政府亦提供偏遠地區學校教師久任獎金及相關計畫補助。</p>
+                    <ol class="list-none space-y-1.5 pl-1 mb-2">
+                        <li>(1) 運用 SWOT 分析，說明現有的優勢 (S) 與劣勢 (W) 各一項；未來的機會 (O) 與威脅 (T) 各一項。(6 分)</li>
+                        <li>(2) 針對提升教育品質，提出「善用優勢或機會，以減少劣勢或威脅」的兩項行動策略。(4 分)</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1.5">(1) 水青岡國民中小學之 SWOT 分析</h4>
+                                    <ul class="list-disc pl-5 space-y-1.5">
+                                        <li><strong>優勢 (S)：</strong>學校具備豐富的自然生態資源與在地文化特色，且屬小班規模（全校 38 人），有利於實施個別化關注與發展校本特色課程。</li>
+                                        <li><strong>劣勢 (W)：</strong>教師編制有限且師資流動率高，教師需承擔跨領域及混齡教學，並需兼任多重行政工作，教學與行政負擔沉重。</li>
+                                        <li><strong>機會 (O)：</strong>數位科技發展提供教師遠距跨校專業成長管道，且政府提供偏遠地區學校計畫補助與久任獎金等政策資源。</li>
+                                        <li><strong>威脅 (T)：</strong>社區單親與隔代教養比例高致使家庭親職功能薄弱、家長參與消極，且學生常因支援農忙採收而缺課，影響學習連續性。</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1.5">(2) 提升教育品質之兩項行動策略</h4>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>行動策略一（WO 扭轉策略：善用數位科技機會，緩解師資短缺與教學負擔劣勢）：</strong>積極申請教育部偏鄉數位教學計畫與科技補助，建置遠距共備與雙師教學系統。透過跨校數位教學聯盟引入市區專業師資進行協同混齡教學，並引導教師參與線上專業學習社群 (PLC)，有效減輕校內教師跨領域備課之孤立感與教學負擔。</li>
+                                        <li><strong>行動策略二（ST 緩衝策略：善用在地自然與文化優勢，化解學生農忙缺課之威脅）：</strong>將在地農產特色與自然生態轉化為校本彈性學習課程，推動「走讀生態與食農探究」專題實作。透過彈性調整課表，將學生支援家裡採收轉化為正式的田野學習學分，既化解學生因農忙缺課之困境，亦能提升學生的在地認同與學習動機。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 SWOT 矩陣策略組合公式</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>WO 扭轉策略：</strong>善用【外在機會 O】彌補【內部劣勢 W】（例：數位補助 O 改善師資不足與跨領域負擔 W）。</li>
+                            <li><strong>ST 緩衝策略：</strong>善用【內部優勢 S】抵抗【外部威脅 T】（例：在地文化特色 S 轉化農忙缺課 T）。</li>
+                        </ul>
+                        <p class="text-slate-600 dark:text-slate-400">📌 同時寫出一個 WO 與一個 ST，可完美涵蓋題目「善用優勢或機會，以減少劣勢或威脅」的要求。</p>
+                    </div>
+                `
+            },
+            {
+                id: 'phi-4',
+                subject: 'philosophy',
+                subjectName: '教育理念與實務',
+                number: '綜合題 第四題',
+                points: '6 分',
+                title: '合唱選曲分歧：青少年次文化 vs. 品味區判',
+                tags: ['青少年次文化', '品味區判', 'Bourdieu', '文化資本'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【情境背景】</strong></p>
+                    <p class="mb-2">班級合唱比賽討論自選曲時，平時接觸古典音樂的學生希望選具藝術性的經典合唱曲，認為流行歌太通俗；其他學生則認為經典曲目無趣做作，想選流行音樂或動漫主題曲以引起多數共鳴，兩方爭執不下。</p>
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【題目要求】</strong>運用社會學中的「青少年次文化」或「品味區判」的概念回答：</p>
+                    <ol class="list-none space-y-1 pl-1">
+                        <li>(1) 擇一概念加以簡述其意涵。(3 分)</li>
+                        <li>(2) 根據所選概念，分析情境中學生出現意見分歧，甚至爭執不下的可能原因。(3 分)</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '版本 B：品味區判（最推薦）',
+                        html: `
+                            <div class="space-y-3">
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(1) 品味區判 (Distinction through taste) 的意涵 (3 分)</h4>
+                                    <p>「品味區判」（秀異理論）源自社會學家布迪爾 (P. Bourdieu) 的觀點。指不同社會階級或群體，會透過對特定文化產品（如音樂、藝術、服飾）的偏好與鑑賞能力（即「品味」），作為劃定團體界線、展現文化資本優勢並區隔他人的象徵性工具。高階品味往往藉由貶抑大眾通俗品味，來維持自身的優越感。</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(2) 學生意見分歧之可能原因分析 (3 分)</h4>
+                                    <ul class="list-disc pl-5 space-y-1.5">
+                                        <li><strong>以高雅文化資本進行品味優越區隔：</strong>接觸古典音樂的學生擁有較豐富的高雅文化資本，試圖透過選擇「具藝術性的經典曲目」彰顯專業鑑賞力，並將流行音樂貶抑為「太通俗」，藉此樹立自身的品味優越與界線。</li>
+                                        <li><strong>大眾品味的反動與反標籤化防衛：</strong>喜愛流行音樂與動漫歌曲的學生，感受到其大眾品味被貶抑，因而產生心理防衛，反過來將古典曲目貼上「無趣、做作」的標籤。雙方均透過「品味」作為相互貶抑與維護自尊的象徵性武器，使選曲爭執演變為階層對立而僵持不下。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        label: '版本 A：青少年次文化',
+                        html: `
+                            <div class="space-y-3">
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(1) 青少年次文化 (Adolescent Subculture) 的意涵 (3 分)</h4>
+                                    <p>「青少年次文化」指青少年在脫離兒童期並邁向成人的過渡階段中，為追求同儕群體的歸屬感與心理認同，在同儕互動中發展出有別於成人主流社會（或學校官方文化）之獨特語言、行為規範、生活風格與流行偏好（如流行音樂、動漫、網路用語），並常帶有抗拒成人權威與尋求自主性的特質。</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(2) 學生意見分歧之可能原因分析 (3 分)</h4>
+                                    <ul class="list-disc pl-5 space-y-1.5">
+                                        <li><strong>大眾流行文化所凝聚的同儕共鳴與身分認同：</strong>多數學生深受青少年次文化薰陶，將流行音樂與動漫歌曲視為同儕溝通與情感共鳴的重要媒介；對他們而言，經典合唱曲代表學校官方推崇的傳統成人價值，因而被標籤化為「無趣又做作」，學生藉由爭取流行歌曲來彰顯同儕自主性。</li>
+                                        <li><strong>次文化凝聚力引發的群體界線對立：</strong>少數接觸古典音樂的學生，其音樂偏好偏向成人精英與學校正式課程認可的範疇；兩方各自基於對「同儕共鳴」與「正式比賽規格」的價值執著，缺乏相互理解共識，導致群體對立。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="text-sm space-y-1.5">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 考前小心法</p>
+                        <p>「問社會學，別答腦科學」：本科為《教育理念與實務》，切忌寫前額葉、荷爾蒙等心理／生理名詞，必須緊扣<strong>文化資本、階級、權力、同儕規範</strong>等社會學概念，並確保所選概念前後一致。</p>
+                    </div>
+                `
+            },
+            {
+                id: 'phi-5',
+                subject: 'philosophy',
+                subjectName: '教育理念與實務',
+                number: '綜合題 第五題',
+                points: '8 分',
+                title: '合唱選曲美感教育：美的主觀性與客觀性',
+                tags: ['美的主觀性', '美的客觀性', '美感教育', '形式法則'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題】（延續班級合唱比賽選曲情境）</strong></p>
+                    <p class="mb-2">分別從「美」的主觀性及客觀性，根據情境說明教師在美感教育中應採取的作為及其理由。(8 分)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/70 p-2.5 rounded-lg">
+                        作答格式範例：(1)「美」的主觀性 教師的作為：___，理由：___。(2)「美」的客觀性 教師的作為：___，理由：___。
+                    </p>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(1)「美」的主觀性</h4>
+                                    <p><strong>教師的作為：</strong>舉辦「選曲分享會」，引導支持古典樂與支持流行/動漫樂的學生，分別播放推薦曲目的片段，並輪流分享該首歌曲觸動自己的個人生命經驗、畫面聯想與情感共鳴；教師並引導全班以開放、不批判的態度傾聽彼此的感受。</p>
+                                    <p class="mt-1"><strong>理由：</strong>依據美的主觀性觀點，審美價值源於主體內在的情感共鳴與心理快感，因個體的先備經驗而有所差異。美感教育應肯定學生真實且獨特的審美主體性，引導學生理解「美無絕對好壞，但有感受不同」，從而學會尊重與包容多元的審美趣味。</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-purple-700 dark:text-purple-300 mb-1">(2)「美」的客觀性</h4>
+                                    <p><strong>教師的作為：</strong>引導全班共同訂定「客觀的音樂形式美學評審指標」（例如：和聲編排的層次感、旋律線條的豐富度、節奏動態對比、班級當前歌唱技巧的可駕馭性等），並帶領學生依照這些形式法則，逐一客觀分析候選古典曲與流行曲在音樂藝術結構上的優缺點。</p>
+                                    <p class="mt-1"><strong>理由：</strong>依據美的客觀性觀點，美奠基於客觀的形式原則（如比例、和諧、均衡與秩序）及藝術表現技巧。美感教育不僅是主觀的情感抒發，更應培養學生的理性鑑賞能力，使學生跳脫單純的個人好惡，學會運用客觀美學規準評估作品的藝術價值與合唱適切性。</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="text-sm space-y-1.5">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 美學必殺關鍵字</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>美的主觀性：</strong>生命經驗、情感共鳴、審美判斷力、感性體悟、包容多元感受。</li>
+                            <li><strong>美的客觀性：</strong>形式法則（和聲、均衡、比例、秩序）、結構技巧、理性鑑賞規準（切勿寫成上網看名人推薦）。</li>
+                            <li><strong>緊扣情境：</strong>題目要求「根據情境」，所有舉例都必須圍繞合唱歌曲、旋律與和聲！</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 'phi-6',
+                subject: 'philosophy',
+                subjectName: '教育理念與實務',
+                number: '綜合題 第六題',
+                points: '6 分',
+                title: '合唱選曲衝突解決：四則法（加法與乘法）',
+                tags: ['四則法', '加法', '乘法', '衝突解決', '跨界融合'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題】（延續班級合唱比賽選曲情境）</strong></p>
+                    <p class="mb-2">教師想運用「四則法」引導學生解決選曲分歧：<strong>「加法」</strong>為將兩個以上做法結合，但仍各自保有實體；<strong>「乘法」</strong>為將兩個以上做法融合，喪失各自的實體。請分別說明如何運用上述兩種方法帶領學生決定曲目，並簡述你較支持加法或乘法的理由。(6 分)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/70 p-2.5 rounded-lg">
+                        作答格式範例：(1) 加法的做法：___。(2) 乘法的做法：___。(3) 較支持加法或乘法：___法，理由：___。
+                    </p>
+                `,
+                answers: [
+                    {
+                        label: '版本 A：支持加法',
+                        html: `
+                            <div class="space-y-3">
+                                <p><strong>(1) 加法的做法：採「雙曲串聯組曲 (Medley)」形式呈現。</strong>引導古典派與流行派各選出一首代表曲，將兩首歌曲剪輯串接為合唱組曲。前半段演唱藝術性經典合唱曲，後半段轉折演唱流行/動漫主題曲，使兩首歌曲在同一場演出中並存，但各自完整保留原曲的旋律、風格與獨立實體。</p>
+                                <p><strong>(2) 乘法的做法：採「跨界融合與重混改編 (Crossover)」形式創作。</strong>引導全班將兩類曲風進行創新融合，例如將流行/動漫歌曲的旋律，改編套用古典音樂的四部合唱與嚴謹和聲架構進行演唱；使作品徹底打破古典與流行的單一界線，喪失兩者原本各自獨立的實體，化為一首嶄新的融合曲目。</p>
+                                <div>
+                                    <p><strong>(3) 較支持加法或乘法：加法。理由：</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li><strong>尊重多元審美，降低妥協摩擦：</strong>加法能完整保留兩方學生的文化偏好與音樂主體性，無需強迫任何一方放棄原曲特色，有助於促進班級內部尊重與包容。</li>
+                                        <li><strong>降低改編技術門檻，提升全班參與度：</strong>中學生音樂編曲能力有限，相較於乘法需高難度跨界改編，加法組曲執行難度低，能聚焦合唱練習與團隊合作。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        label: '版本 B：支持乘法',
+                        html: `
+                            <div class="space-y-3">
+                                <p><strong>(1) 加法的做法：</strong>同版本 A，採「雙曲串聯組曲 (Medley)」，兩曲並存且各自保有原曲實體。</p>
+                                <p><strong>(2) 乘法的做法：</strong>同版本 A，採「跨界融合改編 (Crossover)」，將流行旋律套用古典四部合唱和聲，喪失原本獨立實體而創造新曲目。</p>
+                                <div>
+                                    <p><strong>(3) 較支持加法或乘法：乘法。理由：</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li><strong>破除文化階級對立，促進深層理解：</strong>引導學生跳脫非黑即白的零和對立，透過共同改編讓古典派體會流行節奏魅力，流行派領略古典和聲深度，落實文化包容。</li>
+                                        <li><strong>實踐 108 課綱素養導向與跨域創新：</strong>促成雙方在協商中激盪創意，將衝突轉化為共同創造新藝術作品的養分，培養批判思考、問題解決與審美統整能力。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="text-sm space-y-1">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 四則運算法速查</p>
+                        <p>• <strong>加法：</strong>結合併存、保留實體（A + B，如組曲串聯）。</p>
+                        <p>• <strong>減法：</strong>刪除簡化、聚焦核心。</p>
+                        <p>• <strong>乘法：</strong>交融質變、喪失實體（A × B = C，如跨界改編）。</p>
+                        <p>• <strong>除法：</strong>拆解分工、各展所長（如唱歌、伴奏、走位分工）。</p>
+                    </div>
+                `
+            },
+
+            // =====================================================================
+            // 三、學習者發展與適性輔導
+            // =====================================================================
+            {
+                id: 'dev-1',
+                subject: 'development',
+                subjectName: '學習者發展與適性輔導',
+                number: '非選擇題 第一題',
+                points: '10 分',
+                title: 'CASEL 社會情緒學習 (SEL)：人際關係技巧與負責任的決定',
+                tags: ['SEL', 'CASEL', '人際關係技巧', '我訊息', '負責任的決定'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題情境】</strong></p>
+                    <p class="mb-2">奇奇與小庭在班級小組合作專案中，因工作分工與進度認知不一致而發生激烈爭執，雙方情緒激動並出現過激語言，導致小組合作陷入停滯。導師欲運用社會情緒學習 (SEL) 的核心架構進行輔導介入。</p>
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【題目要求】</strong>依據 CASEL 的 SEL 核心能力，針對以下兩項能力分別提出具體輔導做法及理由：</p>
+                    <ol class="list-none space-y-1 pl-1">
+                        <li>(1) 人際關係技巧 (relationship skills) (5 分)</li>
+                        <li>(2) 做出負責任的決定 (responsible decision-making) (5 分)</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">(1) 人際關係技巧 (Relationship Skills)</h4>
+                                    <p><strong>具體做法：實施「我訊息 (I-message)」溝通演練與建設性協商對話。</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li>教師搭起安全對話平台，引導兩人面對面溝通，嚴禁人身攻擊，規定使用「我訊息」表達需求（例如：「當進度落後時，我感到很焦慮，因為我很在乎成果；我希望我們能重新確認彼此的負責範圍」）。</li>
+                                        <li>引導雙方練習「主動傾聽與核對確認」（重述對方剛剛表達的重點），確認彼此理解無誤後，針對分工不均之處展開平等的折衷協商。</li>
+                                    </ul>
+                                    <p class="mt-1.5"><strong>理由：</strong>人際關係技巧的核心在於「有效溝通、主動傾聽與建設性化解衝突」。透過「我訊息」能降低防衛心理，促進真實感受的表達與理解，讓兩人從情緒對立轉向合作溝通，修復夥伴關係。</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">(2) 做出負責任的決定 (Responsible Decision-Making)</h4>
+                                    <p><strong>具體做法：引導兩人運用「決策樹矩陣」，進行多元方案發想、後果評估與行動契約簽訂。</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li>列出解決專案停滯的多種可能方案（如：A 維持現狀；B 依專長重新劃分工作；C 申請展延）。</li>
+                                        <li>客觀評估各方案的優缺點，以及對「個人時間、組員關係、專案品質」的長短期後果。</li>
+                                        <li>共同選出最具可行性且雙贏的方案（如方案 B），擬定「小組合作承諾書」並簽名執行。</li>
+                                    </ul>
+                                    <p class="mt-1.5"><strong>理由：</strong>做出負責任決定的核心在於「能全面考量道德規範、自身與他人福祉，並審慎評估不同行動的可能後果」。透過系統化的後果評估與契約簽訂，能促使學生跳脫衝動情緒，以理性思維做出建設性選擇並切實承擔責任。</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 CASEL SEL 五大核心能力秒殺區分</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>自我覺察：</strong>辨識自己的情緒與價值觀（「我現在很生氣，因為…」）。</li>
+                            <li><strong>自我管理：</strong>情緒調控、衝動控制、壓力管理、設定目標。</li>
+                            <li><strong>社會覺察：</strong>同理他人、換位思考、看懂他人觀點。</li>
+                            <li><strong>人際關係技巧：</strong>雙向互動、清晰溝通（我訊息）、主動傾聽、協商化解衝突。</li>
+                            <li><strong>做出負責任的決定：</strong>界定問題 ➔ 發想多元方案 ➔ 評估利弊後果 ➔ 做出道德選擇並負責。</li>
+                        </ul>
+                        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
+                            <p class="font-bold text-rose-700 dark:text-rose-300 mb-1">⚠️ 常見易錯診斷</p>
+                            <p class="text-rose-800 dark:text-rose-200">各自私下寫情緒日記反省屬於「自我／社會覺察」，人際關係技巧必須強調<strong>雙向溝通演練</strong>；而負責任的決定必須寫出<strong>「發想方案與評估後果」</strong>的理性歷程，不能只寫「許下承諾」。</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'dev-2',
+                subject: 'development',
+                subjectName: '學習者發展與適性輔導',
+                number: '非選擇題 第二題',
+                points: '10 分',
+                title: '記憶理論：精緻化策略與組織化策略',
+                tags: ['精緻化策略', '組織化策略', '長期記憶', '概念圖', '深層編碼'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題情境】</strong></p>
+                    <p class="mb-2">小明在考前兩天會反覆背誦課文細節，儘管能讀完考試範圍，考試分數也尚可，但考完不出兩週，大部分內容就記不得了。請以記憶理論中的<strong>精緻化 (elaboration)</strong> 與<strong>組織化 (organization)</strong> 策略，分別提出一項改善小明「考後即忘」的具體做法，並說明理由。(10 分)</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800/70 p-2.5 rounded-lg">
+                        作答格式範例：精緻化策略的具體做法：___；理由：___。組織化策略的具體做法：___；理由：___。
+                    </p>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">精緻化策略 (Elaboration)</h4>
+                                    <p><strong>具體做法：實施「自我詮釋與生活實例連結（換句話說與舉例法）」。</strong>引導小明在讀完課文段落後，闔上書本，嘗試用自己的話將概念解釋給自己或同學聽，並強制為每個抽象概念舉出一個個人生活經驗或熟悉事物的實例（如將科學原理與生活現象連結）。</p>
+                                    <p class="mt-1"><strong>理由：</strong>精緻化策略的核心在於「將新學習的訊息與長期記憶中的既有先備知識或經驗建立有意義的連結」。透過自我解釋與舉例，能促成深層語意編碼 (Deep Semantic Processing)，建立多元的記憶提取線索 (Retrieval Cues)，徹底改善僅靠反覆背誦（維持性複誦）所導致的考後迅速遺忘問題。</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">組織化策略 (Organization)</h4>
+                                    <p><strong>具體做法：繪製「階層概念圖 (Concept Map) 或心智架構圖」。</strong>引導小明在複習章節時，跳脫逐字逐句的零碎背誦，先抓出單元的「核心主題」，再往下展開為「主要概念」與「次要細節」，運用樹狀圖或心智圖將零散知識點依照因果、主從、分類關係繪製成整體的階層架構圖。</p>
+                                    <p class="mt-1"><strong>理由：</strong>組織化策略的核心在於「將大量且零散的新知識依邏輯結構進行重新組合、分類與分層」。透過概念圖的空間表徵與階層歸類，能幫助大腦建構清晰的認知結構 (Cognitive Schema)，不僅大幅降低短期工作記憶的負荷，更能使知識在長期記憶中形成有系統的網絡，考後亦能依循架構輕鬆檢索回想。</p>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 記憶口訣秒殺：精緻化 vs. 組織化</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>精緻化 ＝「新舊串聯、添枝加葉」：</strong>用自己的話說、舉生活實例、類比隱喻、口訣／記憶術。</li>
+                            <li><strong>組織化 ＝「分門別類、畫骨架」：</strong>概念圖、心智圖、樹狀圖、比較表格、大綱法。</li>
+                        </ul>
+                        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
+                            <p class="font-bold text-rose-700 dark:text-rose-300 mb-1">⚠️ 常見易錯診斷</p>
+                            <p class="text-rose-800 dark:text-rose-200">切記「做法」與「理由」各佔一半配分，務必照抄格式填答避免漏寫理由；且心智圖／表格屬組織化，口訣屬精緻化，切勿混放。</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'dev-3',
+                subject: 'development',
+                subjectName: '學習者發展與適性輔導',
+                number: '非選擇題 第三題',
+                points: '10 分',
+                title: '行為學派雙歷程：古典制約、操作制約與輔導策略',
+                tags: ['古典制約', '操作制約', '負增強', '系統減敏感法', '消退法', 'DRA'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題情境】</strong></p>
+                    <p class="mb-2">小羽原本不害怕上數學課，但好幾次被老師抽點上臺解不出題目時，同學的竊笑讓他感到羞赧與挫敗，他因此開始害怕上數學課，甚至一到數學課前就會緊張到肚子痛，必須去健康中心休息。漸漸的，即使小羽沒有肚子痛，還是會藉此理由去健康中心逃避數學課。</p>
+                    <ol class="list-none space-y-1.5 pl-1 mb-2">
+                        <li>(1) 說明小羽害怕與逃避數學課分別屬於哪一種制約及其習得歷程。(6 分)</li>
+                        <li>(2) 從行為學派的觀點提出兩項老師可使用的輔導策略。(4 分)</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1.5">(1) 小羽害怕與逃避數學課之制約類型與習得歷程 (6 分)</h4>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>害怕數學課：古典制約 (Classical Conditioning)</strong><br>
+                                            <strong>習得歷程：</strong>解不出題目與同學竊笑是非制約刺激 (UCS)，引發羞赧、挫敗與生理緊張腹痛等非制約反應 (UCR)。原本中性的「上數學課」(NS)，因多次與解不出題的挫敗經驗同時配對出現，數學課遂轉化為制約刺激 (CS)，即使尚未被抽點，單純面對數學課情境便會自動誘發焦慮、恐懼與腹痛等制約反應 (CR)。
+                                        </li>
+                                        <li><strong>逃避數學課：操作制約 (Operant Conditioning，具體為逃避／迴避制約)</strong><br>
+                                            <strong>習得歷程：</strong>小羽發展出「以肚子痛為由去健康中心」的自主操作行為。此行為成功讓他暫時離開教室，移除了「上數學課被嘲笑」這一令人痛苦的嫌惡刺激 (Aversive Stimulus)，獲得心理釋放感。該行為受到<strong>負增強 (Negative Reinforcement)</strong> 作用，促使小羽即使未腹痛，依然持續做出藉故前往健康中心的逃避行為。
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1.5">(2) 從行為學派觀點提出之兩項輔導策略 (4 分)</h4>
+                                    <ul class="list-disc pl-5 space-y-2">
+                                        <li><strong>系統減敏感法 (Systematic Desensitization，處理古典制約的恐懼)：</strong>教導小羽漸進式肌肉放鬆或深呼吸技巧，並建立「數學課焦慮階層表」（看數學課本 ➔ 走進教室 ➔ 寫筆記 ➔ 舉手發言 ➔ 上臺解題）。由最低焦慮情境開始，在放鬆狀態下逐步面對，透過交互抑制與去制約作用消除生理焦慮與恐懼。</li>
+                                        <li><strong>消退法與區別性正增強合併使用 (Extinction & DRA，處理操作制約的逃避)：</strong>與健康中心合作，若無器質性病變，稍作休息後即陪同引導回班，使逃避行為不再獲得負增強而逐漸消退；同時在課堂給予難度適中、必定能答對的基礎任務，當其願意留在教室學習時立即給予稱讚或積點獎勵（正增強），建立正向課堂行為。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 得分公式與防雷提醒</p>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>古典制約必寫名詞：</strong>UCS、UCR、NS、CS、CR、刺激配對（切勿自創「非操作制約」）。</li>
+                            <li><strong>操作制約必寫名詞：</strong>特定行為 ➔ 移除嫌惡刺激 ➔ <strong>負增強</strong> ➔ 行為頻率增加。</li>
+                            <li><strong>審題標號陷阱：</strong>本題有 (1) 和 (2) 兩大子題，切勿把第 (1) 小題的害怕與逃避誤標成 (1) 與 (2) 而漏答輔導策略！</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                id: 'dev-4',
+                subject: 'development',
+                subjectName: '學習者發展與適性輔導',
+                number: '綜合題 第四題',
+                points: '4 分',
+                title: '賽爾門 (Selman) 社會觀點取替理論：勻勻的發展階段',
+                tags: ['Selman', '社會觀點取替', '自我反省階段', '第三人觀點'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【情境背景】</strong></p>
+                    <p class="mb-2">勻勻待人熱情，在班上很有影響力；同班的小欣個性慢熟，常不知如何與同學互動。勻勻覺得小欣很冷淡，心想：「只要讓小欣更認識我，小欣也會同樣熱情的回應我。」但結果不如預期，便認為小欣不喜歡自己，私下向其他同學抱怨，同學們為了維持與勻勻的關係，開始與小欣保持距離。</p>
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題】</strong>依據賽爾門 (R. Selman) 社會觀點取替理論（自我中心、主觀、自我反省、第三人、社會系統），分析勻勻在此呈現的發展階段，並說明理由。(4 分)</p>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-2.5">
+                                <p><strong>發展階段：</strong>自我反省階段 (self-reflective or reciprocal perspective)</p>
+                                <div>
+                                    <p><strong>理由：</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1.5">
+                                        <li><strong>具備自我反省與互惠期待（正向特徵）：</strong>勻勻能意識到自己的行為會影響對方的想法，並認為「只要讓小欣更認識我，小欣也會同樣熱情回應我」，展現出能從對方觀點反思自身作為，並期望人際互動呈現「對等互惠」的自我反省觀點取替特徵。</li>
+                                        <li><strong>尚未發展出客觀第三人視角（發展限制）：</strong>勻勻的觀點取替仍局限於「我對你、你對我」的二元關係，無法跳脫自身立場、以客觀第三者的中立視角 (Third-person perspective) 同時檢視雙方的互動脈絡，亦無法理解小欣個性慢熟之個別差異，因此在互惠期望落空後，直接簡化歸因為「小欣不喜歡自己」。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 賽爾門 (Selman) 五階段速記表</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200 dark:border-slate-700">
+                                <thead class="bg-slate-100 dark:bg-slate-800">
+                                    <tr>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-1.5 text-left">階段</th>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-1.5 text-left">年齡</th>
+                                        <th class="border border-slate-200 dark:border-slate-700 p-1.5 text-left">核心特徵與判斷句型</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-medium">0. 自我中心</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">3~6歲</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">無法區分自己與他人感受（「我覺得好玩他也一定覺得好玩」）</td></tr>
+                                    <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-medium">1. 主觀觀點</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">5~9歲</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">知道想法不同，但以為只是資訊不同（「告訴他就會跟我一樣」）</td></tr>
+                                    <tr class="bg-emerald-50/50 dark:bg-emerald-950/30"><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-medium">2. 自我反省</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">7~12歲</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">能反思對方怎麼看自己，強調「二元互惠」；無法跳出兩人之外</td></tr>
+                                    <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-medium">3. 第三人</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">10~15歲</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">能以客觀中立旁觀者角度，同時審視雙方互動與性格差異</td></tr>
+                                    <tr><td class="border border-slate-200 dark:border-slate-700 p-1.5 font-medium">4. 社會系統</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">12歲~</td><td class="border border-slate-200 dark:border-slate-700 p-1.5">結合法律、文化、社會價值與團體制度理解人際互動</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'dev-5',
+                subject: 'development',
+                subjectName: '學習者發展與適性輔導',
+                number: '綜合題 第五題',
+                points: '6 分',
+                title: '勻勻個別輔導（觀點取替）與小欣班級經營（融入班級）',
+                tags: ['角色扮演', '認知重構', '結構化異質分組', '優勢賦能'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【試題】（延續勻勻與小欣情境）</strong>若您是導師：</p>
+                    <ol class="list-none space-y-1.5 pl-1">
+                        <li>(1) 為提升勻勻社會觀點取替的能力，提出一項個別輔導做法。(3 分)</li>
+                        <li>(2) 為協助小欣融入班級，提出一項班級經營做法。(3 分)</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '滿分擬答範本',
+                        html: `
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">(1) 提升勻勻社會觀點取替能力之個別輔導做法 (3 分)</h4>
+                                    <p><strong>輔導做法：運用「角色扮演 (Role-Playing) 與第三人視角認知重構」晤談技術。</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li><strong>換位體驗：</strong>導師在晤談中邀請勻勻進行角色互換，模擬小欣身為「慢熟者」在面對熱情互動時可能感到的不知所措與焦慮，同理其內向特質並非出自惡意。</li>
+                                        <li><strong>第三人客觀審視：</strong>引導勻勻跳脫當事人立場，以「公正中立的旁觀者（如新同學或老師）」角度檢視兩人的相處過程，協助勻勻領悟「冷淡不等於討厭，慢熟只是需要時間」，提升至客觀接納個別差異的第三人觀點取替能力。</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">(2) 協助小欣融入班級之班級經營做法 (3 分)</h4>
+                                    <p><strong>班級經營做法：實施「結構化異質分組合作學習」並搭配「優勢賦能職務」。</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li><strong>低壓力結構化合作：</strong>導師在課堂分組活動中主動採用異質分組（避免自由挑選），將小欣與個性溫和、包容性高的同儕編為一組。設計每位成員皆有明確任務的結構化活動（如拼圖法 Jigsaw），使小欣在低社交壓力下透過任務自然互動。</li>
+                                        <li><strong>發掘長處與賦能：</strong>觀察並發掘小欣擅長的領域（如藝能、整潔或特定學科），賦予其班級職責或發表機會，讓全班看見其優勢亮點，破除冷淡的刻板印象。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="space-y-2 text-sm">
+                        <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
+                            <p class="font-bold text-rose-700 dark:text-rose-300 mb-1">⚠️ 常見易錯診斷</p>
+                            <ul class="list-disc pl-5 space-y-1 text-rose-800 dark:text-rose-200">
+                                <li><strong>社會計量法是評量工具，非班級經營做法：</strong>且小欣已被孤立，若做「想跟誰坐」調查會暴露其孤立狀態，造成二度創傷！</li>
+                                <li><strong>邊緣學生融入三寶：</strong>① 教師主導之結構化異質分組；② 溫暖小天使陪伴；③ 優勢賦能職務。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'dev-6',
+                subject: 'development',
+                subjectName: '學習者發展與適性輔導',
+                number: '綜合題 第 6～8 題',
+                points: '10 分',
+                title: '小寧課堂模仿干擾：行為目的、理論分析與輔導做法',
+                tags: ['獲得注意', '間歇性增強', '消退法', 'DRA', '德瑞克斯'],
+                questionHtml: `
+                    <p class="mb-2"><strong class="text-slate-900 dark:text-white">【情境背景】</strong></p>
+                    <p class="mb-2">小寧常在課堂上模仿老師的口頭禪與動作。起初老師偶爾會回應以活絡氣氛，但此現象愈加頻繁並影響進度。有些同學抱怨，有些視為娛樂。晤談時小寧坦言：「我雖然功課不好，但我講的話讓同學開心時，我會感到被重視。」</p>
+                    <ol class="list-none space-y-1.5 pl-1">
+                        <li>• 第 6 題 (2分)：說明小寧干擾課堂行為的目的。</li>
+                        <li>• 第 7 題 (4分)：提出<strong>一項</strong>輔導或班級經營理論分析小寧的行為何以會持續。（格式：依據理論：___；分析：___）</li>
+                        <li>• 第 8 題 (4分)：依據上述理論分析提出<strong>一項</strong>輔導小寧的具體做法。</li>
+                    </ol>
+                `,
+                answers: [
+                    {
+                        label: '版本 A：行為主義操作制約理論',
+                        html: `
+                            <div class="space-y-3">
+                                <p><strong>第 6 題：</strong>小寧干擾課堂行為之主要目的為<strong>「獲得注意 (Attention-getting)」</strong>。小寧因學業成就低落，轉而企圖透過模仿幽默來引發同儕娛樂與師長關注，藉此滿足自身在團體中的被重視感與歸屬感。</p>
+                                <p><strong>第 7 題：</strong><br>
+                                    <strong>依據理論：</strong>行為主義之操作制約理論（正增強與間歇性增強）。<br>
+                                    <strong>分析：</strong>小寧在課堂上的模仿行為，獲得了同學視為娛樂的笑聲以及老師偶爾的互動回應。同學與老師的關注成為強大的「正增強物」；且老師並非每次回應而是「偶爾回應」，形成了抗消退力極強的<strong>「間歇性增強（變動比率增強）」</strong>，導致小寧的模仿行為頻率不降反升，持續干擾課堂。
+                                </p>
+                                <div>
+                                    <p><strong>第 8 題：實施「消退法 (Extinction)」搭配「區別性替代增強 (DRA)」策略。</strong></p>
+                                    <ul class="list-disc pl-5 mt-1 space-y-1">
+                                        <li><strong>消退不當行為：</strong>教師事先私下與全班達成共識，當小寧於課堂再次模仿時，師生一致採取刻意忽視（不回應、不笑鬧），移除其正增強物，使干擾行為逐漸消退。</li>
+                                        <li><strong>區別性增強正向替代行為：</strong>為滿足小寧渴望被重視的需求，賦予其適當的班級正向角色（如康樂股長或班會暖場主持人），當其在合理場合發揮幽默與服務同學時給予公開肯定與正增強。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `
+                    },
+                    {
+                        label: '版本 B：德瑞克斯目標導向理論',
+                        html: `
+                            <div class="space-y-3">
+                                <p><strong>第 6 題：</strong>小寧干擾課堂行為之主要目的為<strong>「獲取注意 (Attention)」</strong>。其背後動機在於透過引發他人注意，確認自己在班級團體中的地位，以尋求被重視感與班級歸屬感。</p>
+                                <p><strong>第 7 題：</strong><br>
+                                    <strong>依據理論：</strong>德瑞克斯 (R. Dreikurs) 的不當行為四目的理論（目標導向行為理論）。<br>
+                                    <strong>分析：</strong>德瑞克斯認為學生追求的核心是「歸屬感與價值感」。小寧自認功課不佳，無法循正軌獲得肯定，因而退求於第一階段之不當目標「獲取注意」。當小寧模仿時，老師的偶爾回應與同學的起鬨娛樂，使其誤以為「唯有引發關注與打斷課堂，自己才具有存在價值」，因而持續該偏差行為。
+                                </p>
+                                <p><strong>第 8 題：採用「重新導向 (Redirecting) 與賦予班級貢獻責任」策略。</strong><br>
+                                    德瑞克斯強調「以鼓勵取代處罰，將不當注意導向有用貢獻」。教師於課後個別晤談，同理其希望被重視的心情並約定課堂規範；同時主動賦予具建設性的班級任務（如課間活動主持人、才藝代表），引導其將幽默天賦運用於正向服務中，藉由實質貢獻獲得真正的自尊與歸屬感。
+                                </p>
+                            </div>
+                        `
+                    }
+                ],
+                tipsHtml: `
+                    <div class="text-sm space-y-1.5">
+                        <p class="font-semibold text-amber-800 dark:text-amber-300">💡 作答規範提醒</p>
+                        <p>題目限定「提出<strong>一項</strong>理論」與「提出<strong>一項</strong>做法」，切忌同時寫兩個理論（如行為學派＋德瑞克斯一起寫）以免失焦；並務必 100% 照抄題幹規定的「依據理論：___；分析：___」格式！</p>
+                    </div>
+                `
+            }
+        ];
+
+        // =========================================================================
+        // 狀態管理 (含 localStorage 持久化)
+        // =========================================================================
+        const STORAGE_KEY = 'exam_115_review_state_v1';
+        let state = {
+            activeSubject: 'all',
+            searchQuery: '',
+            studyMode: false,        // 全局背誦遮蔽模式
+            filterStarred: false,    // 僅看標記重點
+            filterUnmastered: false, // 僅看未熟記
+            masteredIds: [],         // 已熟記題目 ID
+            starredIds: [],          // 標記重點 ID
+            openAnswers: {},         // 各題擬答展開狀態
+            openTips: {},            // 各題小撇步展開狀態
+            activeAnswerTab: {},     // 多版本擬答目前分頁索引
+            revealedInStudy: {}      // 背誦模式下單題暫時解除模糊
+        };
+
+        // 載入本機儲存的熟記與星號紀錄
+        function loadSavedState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    state.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+                    state.starredIds = Array.isArray(parsed.starredIds) ? parsed.starredIds : [];
+                }
+            } catch (e) {
+                console.warn('無法讀取本機儲存紀錄', e);
+            }
+            // 預設展開所有擬答（若背誦模式開啟則透過模糊遮蔽）
+            QUESTIONS.forEach(q => {
+                state.openAnswers[q.id] = true;
+                state.openTips[q.id] = false;
+                state.activeAnswerTab[q.id] = 0;
+            });
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    masteredIds: state.masteredIds,
+                    starredIds: state.starredIds
+                }));
+            } catch (e) {
+                console.warn('無法寫入本機儲存紀錄', e);
+            }
+        }
+
+        // Toast 提示訊息
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
+
+        // =========================================================================
+        // 渲染科別分頁
+        // =========================================================================
+        function renderSubjectTabs() {
+            const container = document.getElementById('subjectTabs');
+            container.innerHTML = SUBJECTS.map(sub => {
+                const count = sub.id === 'all'
+                    ? QUESTIONS.length
+                    : QUESTIONS.filter(q => q.subject === sub.id).length;
+                const isActive = state.activeSubject === sub.id;
+                const activeClasses = isActive
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700';
+                return `
+                    <button onclick="setSubject('${sub.id}')"
+                        class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 ${activeClasses}">
+                        <span>${sub.name}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[11px] ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 更新進度條
+        // =========================================================================
+        function updateProgress() {
+            const total = QUESTIONS.length;
+            const mastered = state.masteredIds.length;
+            const pct = total === 0 ? 0 : Math.round((mastered / total) * 100);
+            document.getElementById('progressText').textContent = `${mastered} / ${total} 題已熟記 (${pct}%)`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+        }
+
+        // =========================================================================
+        // 過濾題目邏輯
+        // =========================================================================
+        function getFilteredQuestions() {
+            const qStr = state.searchQuery.trim().toLowerCase();
+            return QUESTIONS.filter(item => {
+                if (state.activeSubject !== 'all' && item.subject !== state.activeSubject) return false;
+                if (state.filterStarred && !state.starredIds.includes(item.id)) return false;
+                if (state.filterUnmastered && state.masteredIds.includes(item.id)) return false;
+                if (qStr) {
+                    const textPool = [
+                        item.subjectName,
+                        item.number,
+                        item.title,
+                        item.tags.join(' '),
+                        item.questionHtml,
+                        item.answers.map(a => a.html).join(' '),
+                        item.tipsHtml
+                    ].join(' ').toLowerCase();
+                    if (!textPool.includes(qStr)) return false;
+                }
+                return true;
+            });
+        }
+
+        // =========================================================================
+        // 渲染題目卡片
+        // =========================================================================
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const filtered = getFilteredQuestions();
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-10 text-center">
+                        <div class="text-4xl mb-3">🔍</div>
+                        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">找不到符合條件的題目</h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">請嘗試清除搜尋關鍵字或切換其他科別／篩選條件。</p>
+                        <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700 transition">
+                            重設所有篩選
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(q => {
+                const subMeta = SUBJECTS.find(s => s.id === q.subject) || SUBJECTS[0];
+                const isMastered = state.masteredIds.includes(q.id);
+                const isStarred = state.starredIds.includes(q.id);
+                const isAnsOpen = !!state.openAnswers[q.id];
+                const isTipOpen = !!state.openTips[q.id];
+                const activeTabIdx = state.activeAnswerTab[q.id] || 0;
+                const isBlurred = state.studyMode && !state.revealedInStudy[q.id];
+
+                // 多版本擬答切換按鈕
+                const versionTabsHtml = q.answers.length > 1 ? `
+                    <div class="flex flex-wrap gap-1.5 mb-3">
+                        ${q.answers.map((ans, idx) => `
+                            <button onclick="switchAnswerTab('${q.id}', ${idx})"
+                                class="px-3 py-1 rounded-lg text-xs font-semibold transition ${activeTabIdx === idx
+                                    ? 'bg-indigo-600 text-white shadow-sm'
+                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'}">
+                                ${ans.label}
+                            </button>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                return `
+                <article class="bg-white dark:bg-slate-900 rounded-2xl border ${isMastered ? 'border-emerald-300 dark:border-emerald-800/80' : 'border-slate-200 dark:border-slate-800'} shadow-sm overflow-hidden transition-all">
+                    <!-- 卡片頂部標頭 -->
+                    <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70 dark:bg-slate-800/40">
+                        <div class="space-y-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${subMeta.badgeClass}">${q.subjectName}</span>
+                                <span class="px-2 py-0.5 rounded-lg text-xs font-semibold bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200">${q.number}</span>
+                                <span class="text-xs font-semibold text-amber-600 dark:text-amber-400">配分：${q.points}</span>
+                            </div>
+                            <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                                ${q.title}
+                            </h2>
+                        </div>
+
+                        <!-- 熟記與星號按鈕 -->
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="toggleStar('${q.id}')"
+                                class="px-3 py-1.5 rounded-xl text-xs font-medium border transition flex items-center gap-1 ${isStarred
+                                    ? 'bg-amber-50 dark:bg-amber-950/50 border-amber-300 dark:border-amber-700 text-amber-700 dark:text-amber-300'
+                                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'}">
+                                <span>${isStarred ? '⭐ 已標記' : '☆ 標記重點'}</span>
+                            </button>
+                            <button onclick="toggleMastered('${q.id}')"
+                                class="px-3 py-1.5 rounded-xl text-xs font-medium border transition flex items-center gap-1 ${isMastered
+                                    ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
+                                    : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700'}">
+                                <span>${isMastered ? '✅ 已熟記' : '⬜ 標為熟記'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 題目情境與關鍵字標籤 -->
+                    <div class="px-5 py-4">
+                        <div class="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200">
+                            ${q.questionHtml}
+                        </div>
+                        <div class="mt-3 flex flex-wrap gap-1.5">
+                            ${q.tags.map(tag => `
+                                <button onclick="quickSearch('${tag}')" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 transition">
+                                    #${tag}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- 擬答與小撇步控制列 -->
+                    <div class="px-5 py-2.5 bg-slate-50/80 dark:bg-slate-800/30 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleAnswer('${q.id}')"
+                                class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition flex items-center gap-1.5">
+                                <span>${isAnsOpen ? '🔽 收合滿分擬答' : '▶️ 展開滿分擬答'}</span>
+                            </button>
+                            <button onclick="toggleTips('${q.id}')"
+                                class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 hover:bg-amber-100 dark:hover:bg-amber-900/50 transition flex items-center gap-1.5">
+                                <span>${isTipOpen ? '💡 收合速記與診斷' : '💡 考前小撇步 & 易錯診斷'}</span>
+                            </button>
+                        </div>
+
+                        ${state.studyMode && isAnsOpen ? `
+                            <button onclick="toggleRevealStudy('${q.id}')"
+                                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 hover:opacity-90 transition">
+                                ${isBlurred ? '👁️ 顯示本題答案' : '🙈 重新遮蔽本題'}
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <!-- 滿分擬答區塊 -->
+                    ${isAnsOpen ? `
+                        <div class="px-5 py-4 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 relative">
+                            ${versionTabsHtml}
+                            <div class="relative">
+                                <div class="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-200 transition-all duration-300 ${isBlurred ? 'answer-blur' : ''}">
+                                    ${q.answers[activeTabIdx].html}
+                                </div>
+                                ${isBlurred ? `
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <button onclick="toggleRevealStudy('${q.id}')"
+                                            class="px-5 py-2.5 rounded-xl bg-indigo-600/95 hover:bg-indigo-700 text-white text-sm font-bold shadow-lg backdrop-blur-sm transition transform hover:scale-105">
+                                            👁️ 點擊檢視滿分擬答
+                                        </button>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <!-- 考前小撇步與易錯診斷區塊 -->
+                    ${isTipOpen ? `
+                        <div class="px-5 py-4 border-t border-amber-100 dark:border-amber-900/40 bg-amber-50/40 dark:bg-amber-950/20">
+                            ${q.tipsHtml}
+                        </div>
+                    ` : ''}
+                </article>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 互動事件處理函式
+        // =========================================================================
+        function setSubject(subId) {
+            state.activeSubject = subId;
+            renderSubjectTabs();
+            renderQuestions();
+        }
+
+        function toggleAnswer(id) {
+            state.openAnswers[id] = !state.openAnswers[id];
+            renderQuestions();
+        }
+
+        function toggleTips(id) {
+            state.openTips[id] = !state.openTips[id];
+            renderQuestions();
+        }
+
+        function switchAnswerTab(id, idx) {
+            state.activeAnswerTab[id] = idx;
+            renderQuestions();
+        }
+
+        function toggleRevealStudy(id) {
+            state.revealedInStudy[id] = !state.revealedInStudy[id];
+            renderQuestions();
+        }
+
+        function toggleMastered(id) {
+            if (state.masteredIds.includes(id)) {
+                state.masteredIds = state.masteredIds.filter(x => x !== id);
+                showToast('已取消熟記標記');
+            } else {
+                state.masteredIds.push(id);
+                showToast('太棒了！已標記為熟記 ✅');
+            }
+            saveState();
+            updateProgress();
+            renderQuestions();
+        }
+
+        function toggleStar(id) {
+            if (state.starredIds.includes(id)) {
+                state.starredIds = state.starredIds.filter(x => x !== id);
+                showToast('已移除重點標記');
+            } else {
+                state.starredIds.push(id);
+                showToast('已加入重點標記 ⭐');
+            }
+            saveState();
+            renderQuestions();
+        }
+
+        function quickSearch(keyword) {
+            state.searchQuery = keyword;
+            const input = document.getElementById('searchInput');
+            input.value = keyword;
+            document.getElementById('clearSearch').classList.remove('hidden');
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            state.activeSubject = 'all';
+            state.searchQuery = '';
+            state.filterStarred = false;
+            state.filterUnmastered = false;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('clearSearch').classList.add('hidden');
+            updateFilterButtons();
+            renderSubjectTabs();
+            renderQuestions();
+        }
+
+        function updateFilterButtons() {
+            const starBtn = document.getElementById('filterStarBtn');
+            const unmasteredBtn = document.getElementById('filterUnmasteredBtn');
+
+            if (state.filterStarred) {
+                starBtn.className = 'px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-100 dark:bg-amber-900/60 text-amber-800 dark:text-amber-200 font-semibold transition flex items-center gap-1';
+            } else {
+                starBtn.className = 'px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-950/40 transition flex items-center gap-1';
+            }
+
+            if (state.filterUnmastered) {
+                unmasteredBtn.className = 'px-3 py-1.5 rounded-lg border border-emerald-400 bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 font-semibold transition flex items-center gap-1';
+            } else {
+                unmasteredBtn.className = 'px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition flex items-center gap-1';
+            }
+        }
+
+        // 深色模式切換
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            try {
+                localStorage.setItem('exam_115_theme', html.classList.contains('dark') ? 'dark' : 'light');
+            } catch (e) {}
+        }
+
+        // =========================================================================
+        // 初始化與事件監聽
+        // =========================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            // 初始化主題
+            try {
+                const savedTheme = localStorage.getItem('exam_115_theme');
+                if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+
+            loadSavedState();
+            renderSubjectTabs();
+            updateProgress();
+            renderQuestions();
+
+            // 搜尋框事件
+            const searchInput = document.getElementById('searchInput');
+            const clearSearch = document.getElementById('clearSearch');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearch.classList.toggle('hidden', !state.searchQuery);
+                renderQuestions();
+            });
+            clearSearch.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                clearSearch.classList.add('hidden');
+                renderQuestions();
+            });
+
+            // 背誦遮蔽模式
+            const studyModeBtn = document.getElementById('studyModeBtn');
+            const studyModeLabel = document.getElementById('studyModeLabel');
+            studyModeBtn.addEventListener('click', () => {
+                state.studyMode = !state.studyMode;
+                state.revealedInStudy = {};
+                if (state.studyMode) {
+                    // 開啟背誦模式時確保答案區都是展開但模糊的狀態
+                    QUESTIONS.forEach(q => state.openAnswers[q.id] = true);
+                    studyModeLabel.textContent = '背誦遮蔽：開';
+                    studyModeBtn.classList.add('ring-2', 'ring-indigo-500');
+                    showToast('已開啟背誦模式：答案已模糊遮蔽，點擊即可檢視');
+                } else {
+                    studyModeLabel.textContent = '背誦遮蔽：關';
+                    studyModeBtn.classList.remove('ring-2', 'ring-indigo-500');
+                    showToast('已關閉背誦遮蔽模式');
+                }
+                renderQuestions();
+            });
+
+            // 篩選器按鈕
+            document.getElementById('filterStarBtn').addEventListener('click', () => {
+                state.filterStarred = !state.filterStarred;
+                updateFilterButtons();
+                renderQuestions();
+            });
+            document.getElementById('filterUnmasteredBtn').addEventListener('click', () => {
+                state.filterUnmastered = !state.filterUnmastered;
+                updateFilterButtons();
+                renderQuestions();
+            });
+
+            // 全部展開 / 收合
+            document.getElementById('expandAllBtn').addEventListener('click', () => {
+                QUESTIONS.forEach(q => state.openAnswers[q.id] = true);
+                renderQuestions();
+            });
+            document.getElementById('collapseAllBtn').addEventListener('click', () => {
+                QUESTIONS.forEach(q => {
+                    state.openAnswers[q.id] = false;
+                    state.openTips[q.id] = false;
+                });
+                renderQuestions();
+            });
+
+            // 深色模式按鈕
+            document.getElementById('themeToggleMobile').addEventListener('click', toggleTheme);
+            document.getElementById('themeToggleDesktop').addEventListener('click', toggleTheme);
+
+            // 回到頂部按鈕
+            const backToTop = document.getElementById('backToTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    backToTop.classList.remove('hidden');
+                } else {
+                    backToTop.classList.add('hidden');
+                }
+            });
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>

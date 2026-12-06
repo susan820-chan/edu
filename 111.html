@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教檢非選擇題分科複習題庫（111–112年度）</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts (Inter & Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        // 設定 Tailwind 深色模式與字體
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 font-sans antialiased">
+
+    <!-- 頂部導覽列 -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">教檢非選擇題分科複習題庫</h1>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">111–112年度 問答題・綜合題・高分秘訣整合</p>
+                </div>
+            </div>
+
+            <!-- 右側功能按鈕 -->
+            <div class="flex items-center gap-2">
+                <button id="toggleAllAnswersBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 transition cursor-pointer">
+                    <svg id="eyeIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                    </svg>
+                    <span id="toggleAllText">隱藏全部答案</span>
+                </button>
+                <button id="themeToggleBtn" type="button" aria-label="切換深色模式" class="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition cursor-pointer">
+                    <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                    <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- 複習進度與統計面板 -->
+        <section class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                <div>
+                    <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-2">
+                        <span>複習熟練度追蹤</span>
+                        <span id="progressBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">0 / 33 題已精熟</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊每題右上角的「標記已精熟」可自動儲存進度於瀏覽器中。</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="filterUnmasteredBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+                        只看待複習題目
+                    </button>
+                    <button id="resetProgressBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer">
+                        重設進度
+                    </button>
+                </div>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </section>
+
+        <!-- 科別分頁與篩選列 -->
+        <section class="space-y-4">
+            <!-- 科別分頁按鈕 -->
+            <div id="subjectTabs" class="flex flex-wrap gap-2" role="tablist" aria-label="科別選擇">
+                <!-- 由 JS 動態產生 -->
+            </div>
+
+            <!-- 搜尋與次要篩選 -->
+            <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1">
+                    <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input id="searchInput" type="text" placeholder="搜尋題目、答案或關鍵字（如：蒙特梭利、齊默曼、檔案評量、保密例外...）" class="w-full pl-11 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-sm">
+                    <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer" aria-label="清除搜尋">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <div class="flex gap-2">
+                    <select id="yearFilter" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm cursor-pointer">
+                        <option value="all">全部年度</option>
+                        <option value="111">111 年度</option>
+                        <option value="112">112 年度</option>
+                    </select>
+                    <select id="typeFilter" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 shadow-sm cursor-pointer">
+                        <option value="all">全部題型</option>
+                        <option value="問答題">問答題</option>
+                        <option value="綜合題">綜合題</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- 考場共通提醒（在學習者發展與適性輔導或全部科目時顯示） -->
+        <section id="examHabitsBanner" class="bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 rounded-2xl p-4 sm:p-5">
+            <button type="button" id="toggleHabitsBtn" class="w-full flex items-center justify-between text-left cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-lg">💡</span>
+                    <span class="font-bold text-sm sm:text-base text-amber-900 dark:text-amber-200">考場高分三大習慣（111年學習者發展批改總結）</span>
+                </div>
+                <svg id="habitsChevron" class="w-5 h-5 text-amber-700 dark:text-amber-300 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+            <div id="habitsContent" class="hidden mt-3 pt-3 border-t border-amber-200/70 dark:border-amber-800/50 grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-amber-900/90 dark:text-amber-100/90">
+                <div class="bg-white/70 dark:bg-slate-900/60 rounded-xl p-3">
+                    <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">1. 審題圈關鍵字</div>
+                    <p>動筆前先圈出「舉例」、「引用情境描述」、「風險評估」等指令，寫完立刻核對是否逐項滿足。</p>
+                </div>
+                <div class="bg-white/70 dark:bg-slate-900/60 rounded-xl p-3">
+                    <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">2. 名詞精準化</div>
+                    <p>如訊息處理論的「選擇性注意、工作記憶、精緻化編碼」、齊默曼三階段界線（考前＝前備、讀書中＝表現、考後檢討＝省思），用對專有名詞最易拿滿分。</p>
+                </div>
+                <div class="bg-white/70 dark:bg-slate-900/60 rounded-xl p-3">
+                    <div class="font-bold text-amber-800 dark:text-amber-300 mb-1">3. 時間配置</div>
+                    <p>綜合題的單選題直接填答正確選項即可，無須多寫解釋，把寶貴時間留給需要舉例與條列說明的申論題。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 題目清單容器 -->
+        <section id="questionsContainer" class="space-y-6">
+            <!-- 由 JS 動態渲染 -->
+        </section>
+
+        <!-- 查無資料提示 -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800">
+            <div class="text-4xl mb-3">📭</div>
+            <h3 class="text-base font-bold text-slate-700 dark:text-slate-200">找不到符合條件的題目</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">請嘗試清除搜尋關鍵字，或切換其他科別與篩選條件。</p>
+        </div>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400 dark:text-slate-500">
+        教檢非選擇題分科複習題庫 ・ 支援離線瀏覽與自動紀錄複習進度
+    </footer>
+
+    <!-- 自訂提示訊息 Toast（取代 alert） -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
+        <span id="toastMessage">已更新</span>
+    </div>
+
+    <!-- 重設進度確認彈窗（取代 confirm） -->
+    <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 border border-slate-200 dark:border-slate-800 shadow-xl">
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">確定要重設複習進度嗎？</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">這將會清除您目前所有已標記為「已精熟」的題目紀錄。</p>
+            <div class="mt-5 flex justify-end gap-2">
+                <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition cursor-pointer">取消</button>
+                <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium bg-rose-600 text-white hover:bg-rose-700 transition cursor-pointer">確定重設</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 回到頂部按鈕 -->
+    <button id="scrollTopBtn" type="button" aria-label="回到頂部" class="fixed bottom-5 left-5 z-40 hidden p-3 rounded-full bg-indigo-600 text-white shadow-lg hover:bg-indigo-700 transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </button>
+
+    <script>
+        /**
+         * 科別設定資料
+         */
+        const SUBJECTS = [
+            { id: 'all', name: '全部科目', badgeBg: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' },
+            { id: 'edu-theory', name: '教育理念與實務', badgeBg: 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300' },
+            { id: 'curriculum', name: '課程教學與評量', badgeBg: 'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300' },
+            { id: 'learner', name: '學習者發展與適性輔導', badgeBg: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' }
+        ];
+
+        /**
+         * 綜合題共用情境資料
+         */
+        const SCENARIOS = {
+            '111-edu-comp': {
+                title: '111年《教育理念與實務》綜合題情境（謝老師偏遠國小附幼）',
+                summary: '謝老師公費分發至偏遠國小附幼，該園採混齡編班、順乎自然秩序感、老師旁觀引導、幼兒爭教具；謝老師在師培所學為師生共同決定目標、擬定計畫、執行與評量記錄；團隊成員理念不同、各行其是且避免衝突掩飾壓抑；校長邀請對話兩全，並引進幼教專業輔導計畫，使團隊專業成長、分享參與決策。',
+                fullText: `107年謝老師取得師資培育公費生資格，畢業後經公費生分發到臺灣本島一偏遠地區國小附幼任教，她發現教學現場和師資培育所學差異極大，內心很想趕快調回城市。\n\n目前該校採混齡編班，強調讓幼兒本著順乎自然的秩序感，與不同年齡的幼兒相互學習，老師旁觀引導；但現場的真實狀況是，不同年齡的幼兒爭教具，教師忙著排解。\n\n謝老師在師資培育大學所學到的教學觀念是：師生共同決定課程目標後，擬訂計畫、執行、評量，透過不斷觀察、記錄、評量，獲得引導幼兒學習經驗的依據，謝老師認為這才是幼教主流。\n\n同儕也很讓謝老師困擾。教學團隊裡有正式教師、代理教師、教保員、代理教保員。因教學理念不同，大家各行其是，教學效果難以彰顯，遇到問題或衝突，很少對話，同儕間避免周旋，盡量採取掩飾或壓抑的方式。校長為解決教學團隊之衝突，邀請成員進行對話，坦然面對教學理念不同之問題，促進教學團隊的合作，以求兩全之道。\n\n再者，校長向教育局（處）申請幼教專業發展輔導計畫，藉由學者專家協助，教師有專業成長，幼兒的行為表現和學習效果亦逐一顯現。謝老師變得願意提出看法、分享教學心得及共同參與決策，現在反而越來越喜歡現在的職場環境而不想離開。`
+            },
+            '112-learner-comp1': {
+                title: '112年《學習者發展與適性輔導》綜合題 4–6 情境（安安與廷廷小考作弊）',
+                summary: '八年級的林老師發現安安偷偷把小考題目遞給廷廷，林老師立刻更換考卷。考後私下找安安問話：安安表示知道不對，但廷廷幫媽媽顧店沒時間複習，且廷廷是好朋友，「不幫就太沒義氣了」，也知道後果是作弊被處罰。林老師引導安安思考不違規的幫忙方式，安安回答「可以陪廷廷一起複習，教他不會的題目」。林老師認同此想法，但仍告知需暫停其小老師職務一段時間。'
+            },
+            '112-learner-comp2': {
+                title: '112年《學習者發展與適性輔導》綜合題 7–8 情境（巧巧轉學與拒學）',
+                summary: '巧巧轉學後覺得新同學有熟悉朋友、課聽不懂不敢問，擔心考不好被責罵嘲笑。上週病癒後，連續兩天出門前就拉肚子腹痛，請假後症狀不藥而癒，並承認不想上學。'
+            }
+        };
+
+        /**
+         * 111年教育理念與實務 Q6 學校科層化與專業化四象限 SVG 圖表
+         */
+        const ORG_MATRIX_SVG = `
+            <div class="my-3 p-3 bg-slate-50 dark:bg-slate-800/70 rounded-xl border border-slate-200 dark:border-slate-700 overflow-x-auto">
+                <div class="text-xs font-semibold text-center text-slate-500 dark:text-slate-400 mb-1">學校組織四象限圖（專業化 vs 科層化）</div>
+                <svg viewBox="0 0 500 280" class="w-full max-w-md mx-auto h-auto text-slate-800 dark:text-slate-200" aria-label="學校科層化與專業化四象限圖">
+                    <!-- 座標軸 -->
+                    <line x1="250" y1="30" x2="250" y2="250" stroke="currentColor" stroke-width="2" />
+                    <line x1="55" y1="140" x2="430" y2="140" stroke="currentColor" stroke-width="2" />
+                    <!-- 箭頭 -->
+                    <polygon points="250,22 245,32 255,32" fill="currentColor" />
+                    <polygon points="438,140 428,135 428,145" fill="currentColor" />
+                    <!-- 軸標籤 -->
+                    <text x="250" y="16" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">高（專業化）</text>
+                    <text x="250" y="270" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">低</text>
+                    <text x="38" y="145" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">低</text>
+                    <text x="466" y="145" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">高 科層化</text>
+
+                    <!-- 四象限內容 -->
+                    <!-- B. 專業型 -->
+                    <rect x="75" y="55" width="155" height="65" rx="10" class="fill-indigo-100/80 dark:fill-indigo-900/40 stroke-indigo-400" stroke-width="1.5" />
+                    <text x="152" y="83" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">B. 專業型</text>
+                    <text x="152" y="103" text-anchor="middle" font-size="11" fill="currentColor">(Professional type)</text>
+
+                    <!-- A. 韋伯型 -->
+                    <rect x="270" y="55" width="150" height="65" rx="10" class="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-600" stroke-width="1" />
+                    <text x="345" y="83" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">A. 韋伯型</text>
+                    <text x="345" y="103" text-anchor="middle" font-size="11" fill="currentColor">(Weberian type)</text>
+
+                    <!-- D. 混亂型 -->
+                    <rect x="75" y="160" width="155" height="65" rx="10" class="fill-amber-100/80 dark:fill-amber-900/40 stroke-amber-400" stroke-width="1.5" />
+                    <text x="152" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">D. 混亂型</text>
+                    <text x="152" y="208" text-anchor="middle" font-size="11" fill="currentColor">(Chaotic type)</text>
+
+                    <!-- C. 威權型 -->
+                    <rect x="270" y="160" width="150" height="65" rx="10" class="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-600" stroke-width="1" />
+                    <text x="345" y="188" text-anchor="middle" font-size="14" font-weight="bold" fill="currentColor">C. 威權型</text>
+                    <text x="345" y="208" text-anchor="middle" font-size="11" fill="currentColor">(Authoritarian type)</text>
+                </svg>
+            </div>
+        `;
+
+        /**
+         * 111年課程教學與評量 Q3 學科中心 vs 學生中心課程比較表
+         */
+        const CURRICULUM_TABLE_HTML = `
+            <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead class="bg-purple-50 dark:bg-purple-950/50 text-purple-900 dark:text-purple-200">
+                        <tr>
+                            <th class="p-3 font-bold border-b border-slate-200 dark:border-slate-700 w-1/5">比較面向</th>
+                            <th class="p-3 font-bold border-b border-slate-200 dark:border-slate-700 w-2/5">學科中心課程（Subject-centered）</th>
+                            <th class="p-3 font-bold border-b border-slate-200 dark:border-slate-700 w-2/5">學生／學習者中心課程（Learner-centered）</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 dark:divide-slate-700 bg-white dark:bg-slate-900/50">
+                        <tr>
+                            <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">一、課程目標設定</td>
+                            <td class="p-3 space-y-1">
+                                <p>• 以精熟學門知識與概念為導向。</p>
+                                <p>• 強調文化遺產的傳承、智能與學術思維訓練，為未來的升學或學術研究作準備。</p>
+                            </td>
+                            <td class="p-3 space-y-1">
+                                <p>• 以學習者的全人適性發展為導向。</p>
+                                <p>• 重視個體潛能開展、生活問題解決、生活適應與自我實現（Self-actualization）。</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">二、課程內容選擇</td>
+                            <td class="p-3 space-y-1">
+                                <p>• 以專家認定的學門知識系統與文化精華為核心。</p>
+                                <p>• 內容客觀、結構嚴謹且標準化，強調經典名著、學科核心概念與通則。</p>
+                            </td>
+                            <td class="p-3 space-y-1">
+                                <p>• 以學生的生活經驗、興趣、起點行為與切身需求為核心。</p>
+                                <p>• 內容具實用性、情境性與個別彈性，常涵蓋真實生活議題與探究實作。</p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-semibold text-slate-900 dark:text-slate-100">三、課程組織方式</td>
+                            <td class="p-3 space-y-1">
+                                <p>• 採「論理組織法（學科邏輯）」。</p>
+                                <p>• 依學科知識結構體系，由淺入深、由簡入繁循序排列，學科邊界分明、體系嚴密。</p>
+                            </td>
+                            <td class="p-3 space-y-1">
+                                <p>• 採「心理組織法（經驗邏輯）」。</p>
+                                <p>• 依學生的身心發展順序與心理需求編排，常以主題式、活動式或跨領域專案統整呈現。</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+
+        /**
+         * 完整題庫資料（涵蓋五份檔案所有題目、參考答案、圖表與補充解析）
+         */
+        const QUESTIONS = [
+            // ================= 111年 教育理念與實務 =================
+            {
+                id: '111-edu-1',
+                subject: 'edu-theory',
+                year: '111',
+                type: '問答題',
+                number: '第 1 題',
+                points: '10 分',
+                question: '試說明後現代主義 (Postmodernism) 所主張的兩項教育目的，及三項對於課程內容或教學方法的啟示。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">一、兩項教育目的：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>去中心化與尊重多元差異：</strong>打破單一普遍理性標準，肯定多元文化、弱勢族群與邊緣聲音的價值。</li>
+                                <li><strong>培養批判反思與自我賦權：</strong>質疑既有權威與宏大敘事，鼓勵學生批判現狀、建構主體意識。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">二、三項課程或教學啟示：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>課程內容多元開放：</strong>納入性別、本土及弱勢文化議題，消除主流文化霸權。</li>
+                                <li><strong>採平權對話教學：</strong>建立平等的師生對話機制，以探究討論取代單向知識灌輸。</li>
+                                <li><strong>多元歷程性評量：</strong>屏除單一標準化紙筆測驗，重視學生的個別化表現與反思歷程。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: '111-edu-2',
+                subject: 'edu-theory',
+                year: '111',
+                type: '問答題',
+                number: '第 2 題',
+                points: '10 分',
+                question: '試分別以功能論和衝突論的角度，各提出兩項觀點，分析「學校教育是否為錦上添花的社會制度」。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">一、功能論視角（主張學校教育「非」錦上添花，具公平促進流動之功能）：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>才智主義與階級流動：</strong>依個人的才能與努力（成就地位）選拔人才，使弱勢學生能藉由教育取得向上流動的機會。</li>
+                                <li><strong>共同社會化與社會整合：</strong>傳遞社會共同的核心價值與規範，促進社會凝聚，服務於整體社會福祉。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">二、衝突論視角（主張學校教育「是」錦上添花，鞏固優勢階層）：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>文化資本再製：</strong>學校體制偏好並獎勵優勢階級的文化資本（Bourdieu），對背景優勢者如錦上添花，弱勢者則陷於劣勢。</li>
+                                <li><strong>符應原理與階級複製：</strong>學校潛在課程符應資本主義之勞動分工（Bowles & Gintis），實質上再製社會不平等。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: '111-edu-3',
+                subject: 'edu-theory',
+                year: '111',
+                type: '問答題',
+                number: '第 3 題',
+                points: '10 分',
+                question: '請分別簡述現行《教師法》中，教師的權利與義務各二項。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">一、教師之權利（任列二項，《教師法》第 31 條）：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>對學校教學及行政事項提供興革意見。</li>
+                                <li>享有專業自主權（依教學專業自主實施教學與學生評量）。</li>
+                                <li>依法參加在職進修、研究及學術交流。</li>
+                                <li>權益受侵害時得依法提起申訴。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">二、教師之義務（任列二項，《教師法》第 32 條）：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li>遵守聘約規定，維護校譽。</li>
+                                <li>積極維護學生受教權益及校園學習安全。</li>
+                                <li>依相關法令及學校安排擔任導師。</li>
+                                <li>恪遵教師專業倫理，充實專業知能。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: '111-edu-4',
+                subject: 'edu-theory',
+                year: '111',
+                type: '綜合題',
+                number: '第 4 題',
+                points: '2 分',
+                scenarioId: '111-edu-comp',
+                question: '情境中，謝老師服務的國小附幼，其教學方式最可能採取下列哪一種教育理念？<br><span class="text-slate-600 dark:text-slate-400 text-sm">(A)高瞻 (B)華德福 (C)福祿貝爾 (D)蒙特梭利</span>',
+                answerHtml: `
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 text-base mb-1">(D) 蒙特梭利 (Montessori)</p>
+                    <p><strong>解析：</strong>混齡編班、重視幼兒內在秩序感、特定教具操作、教師為旁觀引導者。</p>
+                `
+            },
+            {
+                id: '111-edu-5',
+                subject: 'edu-theory',
+                year: '111',
+                type: '綜合題',
+                number: '第 5 題',
+                points: '2 分',
+                scenarioId: '111-edu-comp',
+                question: '依據謝老師陳述在師培所學到的教學觀念（決定目標、計畫、執行、評量），最可能是依據下列哪一種教育哲學觀點？<br><span class="text-slate-600 dark:text-slate-400 text-sm">(A)弗雷勒 (B)盧梭 (C)裴斯塔洛齊 (D)克伯屈</span>',
+                answerHtml: `
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 text-base mb-1">(D) 克伯屈 (W. H. Kilpatrick)：問題中心</p>
+                    <p><strong>解析：</strong>克伯屈提倡之「設計教學法 (Project Method)」，核心即為「定目的、擬計畫、執行、評鑑」四歷程。</p>
+                `
+            },
+            {
+                id: '111-edu-6',
+                subject: 'edu-theory',
+                year: '111',
+                type: '綜合題',
+                number: '第 6 題',
+                points: '4 分',
+                scenarioId: '111-edu-comp',
+                question: '根據學校科層化 (bureaucratization) 與專業化 (professionalization) 的程度圖示（A.韋伯型、B.專業型、C.威權型、D.混亂型）：<br>（1）申請專業發展輔導前，情境中的組織類型較接近哪一種？<br>（2）接受專業發展輔導後，情境中的組織類型較接近哪一種？' + ORG_MATRIX_SVG,
+                answerHtml: `
+                    <ul class="space-y-2">
+                        <li><strong>（1）D. 混亂型 (Chaotic type)：</strong>低科層、低專業（各行其是、衝突時掩飾壓抑）。</li>
+                        <li><strong>（2）B. 專業型 (Professional type)：</strong>低科層、高專業（專家引導、同儕主動分享、共融決策）。<span class="text-xs text-slate-500 dark:text-slate-400">（註：謝如山參考書給 A）</span></li>
+                    </ul>
+                `,
+                tipTitle: '疑慮解析：為何（2）應選「B. 專業型」而非「A. 韋伯型」？',
+                tipHtml: `
+                    <ul class="list-disc pl-5 space-y-1">
+                        <li><strong>制度化的科層程序：</strong>需有「明文規章、公文表格、層級核章、上級審批」，這才算科層化提升。</li>
+                        <li><strong>教師同儕間的協作對話與共同決策：</strong>屬於「專業學習社群」與「分散式領導」，追求的是去科層化的專業民主，因此歸類在「低科層、高專業」的<strong>【B. 專業型】</strong>。</li>
+                    </ul>
+                `
+            },
+            {
+                id: '111-edu-7',
+                subject: 'edu-theory',
+                year: '111',
+                type: '綜合題',
+                number: '第 7 題',
+                points: '4 分',
+                scenarioId: '111-edu-comp',
+                question: '依據合作性與堅持性圖示（A.競爭、B.退避、C.妥協、D.整合、E.適應）：<br>（1）謝老師同儕面對衝突時，採用哪一種衝突處理方式？<br>（2）校長採取哪一種衝突處理方式，解決教學團隊的衝突？',
+                answerHtml: `
+                    <ul class="space-y-2">
+                        <li><strong>（1）(B) 退避 (Avoiding)：</strong>不堅持、不合作（避免周旋、掩飾壓抑）。</li>
+                        <li><strong>（2）(D) 整合 (Collaborating / Integrating)：</strong>高堅持、高合作（邀請對話、坦然面對、追求兩全）。</li>
+                    </ul>
+                `
+            },
+            {
+                id: '111-edu-8',
+                subject: 'edu-theory',
+                year: '111',
+                type: '綜合題',
+                number: '第 8 題',
+                points: '2 分',
+                scenarioId: '111-edu-comp',
+                question: '依現行《偏遠地區學校教育發展條例》，謝老師若想回城市工作，需符合下列哪一項條件才能申請介聘？<br><span class="text-slate-600 dark:text-slate-400 text-sm">(A)再次參加聯合甄選 (B)應實際服務六年以上 (C)得過優良教師 (D)主管機關派任</span>',
+                answerHtml: `
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 text-base">(B) 應實際服務六年以上</p>
+                `
+            },
+            {
+                id: '111-edu-9',
+                subject: 'edu-theory',
+                year: '111',
+                type: '綜合題',
+                number: '第 9 題',
+                points: '6 分',
+                scenarioId: '111-edu-comp',
+                question: '謝老師認為自己所學才是「主流」，請就艾波 (M. Apple) 與傅科 (M. Foucault) 理論擇一說明知識成為主流的過程。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">選擇 A（艾波：意識形態與課程）</div>
+                            <p><strong>（1）</strong>A</p>
+                            <p><strong>（2）</strong>知識並非客觀中立，而是優勢階層透過國家教育體制與師資培育體系，將符合其利益與意識形態的觀念合法化為「正統課程（合法知識）」，使該觀念被廣泛認同為主流。</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <div class="font-bold text-indigo-700 dark:text-indigo-300 mb-1">選擇 B（傅科：權力與知識）</div>
+                            <p><strong>（1）</strong>B</p>
+                            <p><strong>（2）</strong>權力與知識相互共生（真理體制），握有論述權力者（如學術機構、師培專家）界定何謂專業標準，透過制度化論述規訓教育現場，將特定觀點形塑為理所當然的主流。</p>
+                        </div>
+                    </div>
+                `
+            },
+
+            // ================= 111年 課程教學與評量 =================
+            {
+                id: '111-cur-1',
+                subject: 'curriculum',
+                year: '111',
+                type: '問答題',
+                number: '第 1 題',
+                points: '10 分',
+                question: '教師於課堂上運用提問 (questioning) 進行教學，能達到哪些教學目的？請寫出五項。',
+                answerHtml: `
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li><strong>引發學習動機：</strong>集中學生注意力，激發好奇心與學習興趣。</li>
+                        <li><strong>診斷先備知識：</strong>了解學生起點行為與迷思概念，作為調整教學的依據。</li>
+                        <li><strong>檢核理解程度：</strong>透過即時回饋進行形成性評量，確認學生是否吸收重點。</li>
+                        <li><strong>促進高層次思考：</strong>透過開放性提問，培養學生分析、評鑑與批判思考能力。</li>
+                        <li><strong>增進課堂互動：</strong>鼓勵學生表達想法，促進師生對話與同儕間的意見交流。</li>
+                    </ol>
+                `
+            },
+            {
+                id: '111-cur-2',
+                subject: 'curriculum',
+                year: '111',
+                type: '問答題',
+                number: '第 2 題',
+                points: '10 分',
+                question: '請指出「檔案評量」的四項特色，並簡要說明。',
+                answerHtml: `
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li><strong>歷程性：</strong>長期且系統地蒐集學生作品，呈現學習的成長軌跡與進步幅度，而非僅看單一結果。</li>
+                        <li><strong>反思性：</strong>引導學生參與選件並撰寫省思，培養自我監控與後設認知能力。</li>
+                        <li><strong>多元性：</strong>可納入學習單、實作作品、影音紀錄等多元資料，全面展現學生能力。</li>
+                        <li><strong>真實性與個別化：</strong>貼近真實學習情境，尊重個別差異，能呈現學生的獨特優勢與風格。</li>
+                    </ol>
+                `
+            },
+            {
+                id: '111-cur-3',
+                subject: 'curriculum',
+                year: '111',
+                type: '問答題',
+                number: '第 3 題',
+                points: '10 分',
+                question: '就課程目標設定、課程內容選擇、課程組織方式，比較「學科中心課程」與「學生中心課程」的差異。',
+                answerHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>課程目標設定：</strong>學科中心旨在傳遞文化遺產、精熟學科知識結構；學生中心旨在滿足學生需求興趣、促進全人發展與自我實現。</li>
+                        <li><strong>課程內容選擇：</strong>學科中心以各學科的核心概念、理論與經典知識為主；學生中心以學生的生活經驗、興趣與真實問題為主。</li>
+                        <li><strong>課程組織方式：</strong>學科中心採邏輯組織，依學科系統分科編排、由簡入繁；學生中心採心理組織，打破學科界線，依學生認知發展與經驗進行統整。</li>
+                    </ul>
+                    ${CURRICULUM_TABLE_HTML}
+                `
+            },
+            {
+                id: '111-cur-4',
+                subject: 'curriculum',
+                year: '111',
+                type: '綜合題',
+                number: '第 4 題',
+                points: '2 分',
+                question: '根據日誌一，小筠老師原本的教學方式較可能是哪一種教學法？',
+                answerHtml: `
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 text-base">(B) 直接教學法</p>
+                `
+            },
+            {
+                id: '111-cur-5',
+                subject: 'curriculum',
+                year: '111',
+                type: '綜合題',
+                number: '第 5 題',
+                points: '8 分',
+                question: '分析討論教學出現「現象二（瞭解問題但不知如何討論）」與「現象三（很快討論完開始聊天）」的可能原因與改善作法。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-purple-700 dark:text-purple-300 mb-1">現象二（瞭解問題但不知如何討論）：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>(1) 原因：</strong>學生缺乏討論技巧與規範，且小組內未明確分工，導致不知從何切入。</li>
+                                <li><strong>(2) 作法：</strong>事前明確分配組員角色（如組長、記錄、發表），並提供結構化討論學習單或鷹架提問。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="font-bold text-purple-700 dark:text-purple-300 mb-1">現象三（很快討論完開始聊天）：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>(3) 原因：</strong>討論題目過於簡單、偏封閉式，或未要求具體產出，導致學生缺乏深入探究的動力。</li>
+                                <li><strong>(4) 作法：</strong>設計具開放性與深度的分層問題，並規定小組須產出具體結論（如心智圖、海報）以進行發表。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: '111-cur-6',
+                subject: 'curriculum',
+                year: '111',
+                type: '綜合題',
+                number: '第 6 題',
+                points: '2 分',
+                question: '依 A 老師的探究式教學建議，哪種教學設計最適合發展成該校跨領域課程？',
+                answerHtml: `
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 text-base">(A) 帶學生至文化園區踏查，引導學生蒐集資料，探討園區沒落原因進而提出解決之道</p>
+                `
+            },
+            {
+                id: '111-cur-7',
+                subject: 'curriculum',
+                year: '111',
+                type: '綜合題',
+                number: '第 7 題',
+                points: '2 分',
+                question: '說明 B 老師所建議的跨領域探究與實作課程作法（各科分別討論後合併）不合適之處。',
+                answerHtml: `
+                    <p>B 老師的作法僅是將各科知識拼湊相加（<strong>拼盤式課程</strong>），流於形式且知識零碎；真正的跨領域探究應以「活化文化園區」的真實問題為核心，打破學科界線，引導學生整合不同領域知能來解決問題。</p>
+                `
+            },
+            {
+                id: '111-cur-8',
+                subject: 'curriculum',
+                year: '111',
+                type: '綜合題',
+                number: '第 8 題',
+                points: '6 分',
+                question: '協助 C 老師寫出一項具體的課程目標，並提出一個實作任務，說明其與課程目標的連結。',
+                answerHtml: `
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><strong>課程目標：</strong>學生能探究文化園區的歷史脈絡與沒落原因，並整合跨領域知能提出具體的園區活化方案，展現對社區的關懷與參與。</li>
+                        <li><strong>實作任務：</strong>分組進行文化園區實地踏查與地方耆老訪談，盤點在地特色後，設計一份「文化園區活化企劃書（或導覽手冊）」並向社區居民發表。</li>
+                        <li><strong>連結說明：</strong>透過踏查與訪談，學生能深入理解園區歷史並培養社區關懷；將探究結果轉化為活化企劃並公開發表，則具體落實了問題解決與積極參與社區的課程目標。</li>
+                    </ul>
+                `
+            },
+
+            // ================= 111年 學習者發展與適性輔導 =================
+            {
+                id: '111-lrn-1',
+                subject: 'learner',
+                year: '111',
+                type: '問答題',
+                number: '第 1 題',
+                points: '10 分',
+                question: '說明青少年自我中心主義的「想像觀眾」與「個人神話」特性，並分別舉例說明其對青少年行為表現的影響。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">一、想像觀眾</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>特性：</strong>認為自己處於舞台中央，周遭他人隨時在注視並評價自己。</li>
+                                <li><strong>舉例與影響：</strong>過度在意容貌，如臉上長一顆痘痘就覺得全班都在嘲笑自己，因而戴口罩不敢見人或拒絕上學。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">二、個人神話</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>特性：</strong>認為自己獨一無二、無人能懂，且具不朽感，深信災難不會降臨在自己身上。</li>
+                                <li><strong>舉例與影響：</strong>低估風險而從事危險行為，如認為自己技術好不會出事，而無照飆車或嘗試不安全性行為。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                tipTitle: '避坑提醒（審題與概念精準度）',
+                tipHtml: '<p>務必補上<strong>生活化實例</strong>，不可只寫抽象影響；「個人神話」偏重<strong>獨特性與不朽感（認為災難不會降臨自己）</strong>。</p>'
+            },
+            {
+                id: '111-lrn-2',
+                subject: 'learner',
+                year: '111',
+                type: '問答題',
+                number: '第 2 題',
+                points: '10 分',
+                question: '針對德瑞克斯 (Dreikurs) 錯誤目標理論的四種不當行為：「獲得注意」、「爭取權力」、「尋求報復」、「顯現不足避免失敗」，各提出一項教師因應措施。',
+                answerHtml: `
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li><strong>獲得注意：</strong>採「計畫性忽略」不當行為，並在學生展現正向行為時立即給予關注與稱讚。</li>
+                        <li><strong>爭取權力：</strong>避免正面權力衝突，提供有限度的「正向選擇權」讓學生自主決定，滿足控制感。</li>
+                        <li><strong>尋求報復：</strong>教師保持冷靜、不以牙還牙，先同理其受傷情緒並表達善意，逐步修復信任關係。</li>
+                        <li><strong>顯現不足避免失敗：</strong>將任務拆解為小步驟，依起點行為安排具成功機會的活動，累積成功經驗與自我效能。</li>
+                    </ol>
+                `,
+                tipTitle: '避坑提醒',
+                tipHtml: '<p>「尋求報復」不可僅寫轉介輔導室，須先寫出<strong>教師自身的直接因應</strong>（保持冷靜不反擊、同理與修復信任關係），再尋求輔導協助。</p>'
+            },
+            {
+                id: '111-lrn-3',
+                subject: 'learner',
+                year: '111',
+                type: '問答題',
+                number: '第 3 題',
+                points: '10 分',
+                question: '小軒悶悶不樂且有自我傷害行為，說明導師輔導時可表現的「因應態度」（兩項）與「風險評估作法」（三項）。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">一、因應態度（任選兩項）：</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>冷靜鎮定：</strong>不驚慌失措或過度反應，給予學生穩定與安全感。</li>
+                                <li><strong>接納不批判：</strong>避免責備或說教，以同理心傾聽其內在痛苦。（亦可寫：真誠關懷）</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">二、風險評估作法（三項）：</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>評估自傷嚴重度：</strong>了解自傷方式、頻率、傷口位置與工具取得難易。</li>
+                                <li><strong>評估自殺意念與計畫：</strong>直接且溫和地詢問是否有自殺念頭、具體計畫或曾嘗試過。</li>
+                                <li><strong>盤點危險與保護因子：</strong>評估近期壓力事件（危險因子）及家庭、同儕支持系統（保護因子）。</li>
+                            </ol>
+                        </div>
+                    </div>
+                `,
+                tipTitle: '重大防偏題提醒',
+                tipHtml: '<p>題目問的是<strong>「風險評估作法」</strong>，切勿寫成通報、轉介、陪伴（那屬於「處遇作法」）；另外「我訊息」偏向輔導技巧，不等於「因應態度」。</p>'
+            },
+            {
+                id: '111-lrn-4',
+                subject: 'learner',
+                year: '111',
+                type: '綜合題',
+                number: '第 4 題',
+                points: '2 分',
+                question: '黃老師以已知的水壓/水流引導電壓/電流概念，希望達成何種學習效果？<br><span class="text-slate-600 dark:text-slate-400 text-sm">(A)遷移 (B)組織 (C)定程式法 (D)雙重編碼</span>',
+                answerHtml: `
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 text-base">(A) 遷移 (transfer)</p>
+                `
+            },
+            {
+                id: '111-lrn-5',
+                subject: 'learner',
+                year: '111',
+                type: '綜合題',
+                number: '第 5 題',
+                points: '2 分',
+                question: '實作組裝串並聯電路與紙筆測驗電路定義，分別測量學生何種知識？<br><span class="text-slate-600 dark:text-slate-400 text-sm">(A)程序、策略 (B)條件、策略 (C)程序、陳述 (D)條件、陳述</span>',
+                answerHtml: `
+                    <p class="font-bold text-emerald-700 dark:text-emerald-400 text-base">(C) 程序性 (procedural)、陳述性 (declarative)</p>
+                `
+            },
+            {
+                id: '111-lrn-6',
+                subject: 'learner',
+                year: '111',
+                type: '綜合題',
+                number: '第 6 題',
+                points: '6 分',
+                question: '小亮作筆記時「來不及聽、來不及抄、來不及整理重點，隔壁的小華還一直找我講話」。從訊息處理論的不同機制，分析三個可能原因。',
+                answerHtml: `
+                    <ol class="list-decimal pl-5 space-y-1.5">
+                        <li><strong>選擇性注意受干擾：</strong>小華持續講話分散注意力，導致小亮無法有效篩選並接收教師講述的重點。</li>
+                        <li><strong>工作記憶容量有限（認知負荷過重）：</strong>教師一次講述過多訊息，小亮同時要聽又要抄，超出工作記憶負荷。</li>
+                        <li><strong>缺乏精緻化編碼與組織策略：</strong>小亮僅機械式逐字抄寫，未將新知統整、組織，導致無法有效存入長期記憶。</li>
+                    </ol>
+                `,
+                tipTitle: '名詞精準度提醒',
+                tipHtml: '<p>聽覺感官記憶僅停留約 <strong>2～4 秒</strong>（非 10 秒）。作答時務必點出專有名詞：<strong>選擇性注意、工作記憶／認知負荷、精緻化編碼／組織策略</strong>。</p>'
+            },
+            {
+                id: '111-lrn-7',
+                subject: 'learner',
+                year: '111',
+                type: '綜合題',
+                number: '第 7 題',
+                points: '4 分',
+                question: '指出一個不利小孟學習的動機概念，並引用情境中的描述來支持觀點。',
+                answerHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>動機概念：</strong>習得無助感（或答：能力歸因〔內部、穩定、不可控〕、固定型心態、表現逃避目標皆可）。</li>
+                        <li><strong>情境佐證：</strong>小孟說「檢討也沒有用啊，我就天生笨嘛！再怎麼讀也不會變聰明！」，顯示其將失敗歸因於無法改變的能力不足，認為努力無用而放棄檢討（若寫表現逃避目標，則引用「反正只要不考最後一名就好了」）。</li>
+                    </ul>
+                `,
+                tipTitle: '避坑提醒',
+                tipHtml: '<p>題目明確要求「引用情境中的描述」，務必<strong>加上引號引用原句佐證</strong>，否則會直接扣掉一半配分。</p>'
+            },
+            {
+                id: '111-lrn-8',
+                subject: 'learner',
+                year: '111',
+                type: '綜合題',
+                number: '第 8 題',
+                points: '6 分',
+                question: '從齊默曼 (Zimmerman) 三階段自我調節學習模式：(1)於「前備」與「表現」階段各舉一小孟的問題；(2)各提一項教師協助策略。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">(1) 小孟的問題：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>前備階段：</strong>未設定學習目標與時間規劃（考前一天才臨時抱佛腳、沒有讀書計畫表）。</li>
+                                <li><strong>表現階段：</strong>缺乏有效學習策略與自我監控（整本課本畫滿螢光筆、不管記得或懂多少只求讀完）。</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">(2) 教師對應策略：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>前備階段：</strong>引導小孟訂定具體可行的讀書計畫表，將考試範圍拆分至每日進度。</li>
+                                <li><strong>表現階段：</strong>教導摘要、心智圖等重點整理策略，並引導其邊讀邊自我提問，監控是否真正理解。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `,
+                tipTitle: '概念界線提醒',
+                tipHtml: '<p>「沒檢討錯題」屬於第三階段<strong>自我省思階段</strong>。表現階段應鎖定<strong>「讀書當下」</strong>的學習策略與自我監控。</p>'
+            },
+
+            // ================= 112年 學習者發展與適性輔導 =================
+            {
+                id: '112-lrn-1',
+                subject: 'learner',
+                year: '112',
+                type: '問答題',
+                number: '第 1 題',
+                points: '10 分',
+                question: '簡述皮亞傑 (J. Piaget) 認知發展理論形式運思期的三項特徵，並針對其特徵提出中學老師可運用的二個教學策略。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">一、皮亞傑形式運思期（Formal Operational Stage）之三項特徵 (6 分)：</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>假設演繹推理 (Hypothetico-deductive reasoning)：</strong>個體能針對未發生的問題形成假設，並透過邏輯推導進行系統化的測試與驗證（若 A 則 B）。</li>
+                                <li><strong>抽象與命題思考 (Abstract & Propositional thinking)：</strong>擺脫對具體實物的依賴，能理解抽象符號（如代數、哲學概念），並針對命題間的邏輯關係進行推論。</li>
+                                <li><strong>組合思維 (Combinatorial reasoning)：</strong>面對複雜問題時，能考量所有可能變因進行系統化的組合與排比分析。</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">二、中學教師可運用之教學策略 (4 分)：</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>實施「探究式教學與假設驗證實驗」（對應假設演繹能力）：</strong>設計科學探究課程，引導學生自行設定實驗變因、提出假設並規劃對照組進行驗證，培養系統化解決問題的能力。</li>
+                                <li><strong>運用「跨學科議題辯論與哲學思考」（對應抽象與命題思考）：</strong>針對抽象社會議題（如 AI 倫理、環境永續）舉辦辯論或議題分析，引導學生運用邏輯命題進行推論與立場論證。</li>
+                            </ol>
+                        </div>
+                    </div>
+                `,
+                tipTitle: '精簡診斷與優化建議',
+                tipHtml: '<p>特徵用語應標準化；教學策略須對齊「抽象邏輯、假設驗證與高階思維」，避免使用強調被動模仿的「示範教學法」。</p>'
+            },
+            {
+                id: '112-lrn-2',
+                subject: 'learner',
+                year: '112',
+                type: '問答題',
+                number: '第 2 題',
+                points: '10 分',
+                question: '王老師宣布段考數學 90 分以上免除環境清潔、低於 60 分留校補救。請從「自我決定論」(Self-Determination Theory) 之三種基本心理需求（自主性、勝任感、關係性），分析此做法對學習動機的負面影響 (6 分)，並提出滿足此三種需求的二項改善策略 (4 分)。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">一、依據「自我決定論」分析王老師作法之負面影響 (6 分)：</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>損害「自主性」(Autonomy)：</strong>採外在獎懲控制（免除打掃／留校補救），使學習動機變為「外控型」，學生失去學習自主權，當外在增強物消失後學習行為即中斷。</li>
+                                <li><strong>打擊「勝任感」(Competence)：</strong>單一分數標準無視個別差異。低分學生易產生「習得無助感」而放棄學習；對原具興趣者則會引發「過度辯證效應」，削弱內在成就感。</li>
+                                <li><strong>破壞「關係性」(Relatedness)：</strong>以成績作為獎懲依據損害師生信任感；且留校補救與免除打掃的對立處置，易對低分學生造成標籤化，破壞同儕間的和諧與班級歸屬感。</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">二、滿足三大需求之二項改善策略 (4 分)：</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>實施「自我參照與個別化進步目標」（滿足自主性與勝任感）：</strong>引導學生依據自身前次成績訂定自我進步目標（自主性），當達到個人目標時給予肯定（如選擇班會播放歌曲），讓每位學生皆能體驗成功經驗（勝任感）。</li>
+                                <li><strong>推行「合作學習與學伴互助制度」（滿足關係性）：</strong>採異質分組進行小組合作學習與學伴制度，營造同儕互助協作氛圍，提升同儕互動與班級集體歸屬感（關係性）。</li>
+                            </ol>
+                        </div>
+                    </div>
+                `,
+                tipTitle: '高分亮點與微調建議',
+                tipHtml: '<p>善用「過度辯證效應」與「習得無助」等教心高階名詞可大幅加分；分析「關係性」時，除師生關係外，記得補上「區隔高低分處置易造成同儕標籤化與排他對立」。</p>'
+            },
+            {
+                id: '112-lrn-3',
+                subject: 'learner',
+                year: '112',
+                type: '問答題',
+                number: '第 3 題',
+                points: '10 分',
+                question: '最近小晴有疑似自我傷害的行為，老師發現後主動關懷他，並提到須知會家長和輔導室，但小晴堅定表示不願意讓其他人知道。<br>(1) 導師在輔導學生時，對於當事人的個人隱私應予以保密，但仍應在合理範圍內保護學生的最佳權益，除了自傷/自殺之外，試列舉二個保密例外的特殊情況。(4 分)<br>(2) 為了讓小晴知道告知家長的必要性，請身為導師的你針對「保密例外」、「同理」、「探問」，分別寫下一句適當的溝通例句。(6 分)',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">一、除了自傷/自殺外之二項保密例外情況 (4 分)：</div>
+                            <ol class="list-decimal pl-5 space-y-1">
+                                <li><strong>傷害他人或危及公共安全：</strong>當事人行為涉及傷害他人或危及公共安全（如攻擊他人、意圖暴力犯罪）。</li>
+                                <li><strong>法定傳染病：</strong>當事人罹患法定傳染病（依傳染病防治法須強制通報以維護校園健康安全）。</li>
+                                <li class="text-slate-500 dark:text-slate-400"><em>（備選合格項目：涉及法律規定強制通報事項，如兒少法、性平法虐待或性侵害案）</em></li>
+                            </ol>
+                        </div>
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">二、針對小晴之三種溝通例句 (6 分)：</div>
+                            <ul class="list-disc pl-5 space-y-1.5">
+                                <li><strong>同理：</strong>「小晴，老師知道你現在心裡很痛苦、也很擔心如果被其他人知道這件事會帶來麻煩，對不對？」</li>
+                                <li><strong>保密例外：</strong>「但是因為涉及你的生命安全，依照老師的職責與規定無法替你保密，我必須知會家長與輔導室，才能結合大家的資源好好保護你。」</li>
+                                <li><strong>探問：</strong>「你可以告訴老師，最近是發生了什麼樣的事情，讓你感到壓力這麼大、甚至想要傷害自己嗎？」</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: '112-lrn-4',
+                subject: 'learner',
+                year: '112',
+                type: '綜合題',
+                number: '第 4 題',
+                points: '4 分',
+                scenarioId: '112-learner-comp1',
+                question: '請說明林老師展現之兩項正向管教行為及情境中的依據。',
+                answerHtml: `
+                    <ol class="list-decimal pl-5 space-y-2">
+                        <li>
+                            <strong>維護學生尊嚴與保護個人隱私：</strong><br>
+                            依據：林老師發現作弊後未當場公開責罵或羞辱，而是選擇在考後「私下找安安問話」，維護學生的自尊與隱私。
+                        </li>
+                        <li>
+                            <strong>同理傾聽與啟發式引導（引導自省與替代方案）：</strong><br>
+                            依據：林老師以「聽起來你也蠻為難的」表達同理；並透過詢問「有沒有不會違反校規的作法？」引導安安自主思考合宜的替代策略。
+                        </li>
+                    </ol>
+                `
+            },
+            {
+                id: '112-lrn-5',
+                subject: 'learner',
+                year: '112',
+                type: '綜合題',
+                number: '第 5 題',
+                points: '4 分',
+                scenarioId: '112-learner-comp1',
+                question: '請說明安安所屬之柯爾伯格 (Kohlberg) 道德發展階段及理由。',
+                answerHtml: `
+                    <ul class="list-disc pl-5 space-y-1.5">
+                        <li><strong>道德發展階段：</strong>「成規期（慣例期）第三階段：尋求認同取向（或稱好孩子取向、人際和諧取向）」。</li>
+                        <li><strong>理由：</strong>安安提到「廷廷是我的好朋友，如果我不幫他，就太沒義氣了」，顯示其行為動機建立在維護同儕友誼、獲得朋友認同與追求人際和諧上。</li>
+                    </ul>
+                `
+            },
+            {
+                id: '112-lrn-6',
+                subject: 'learner',
+                year: '112',
+                type: '綜合題',
+                number: '第 6 題',
+                points: '2 分',
+                scenarioId: '112-learner-comp1',
+                question: '請提出提升安安與同學道德發展層次之具體做法。',
+                answerHtml: `
+                    <p><strong>實施「道德兩難討論法 (Moral Dilemma Discussion)」：</strong>設計包含友情與規則衝突的道德兩難情境，引導學生進行團體討論，製造「認知衝突」，並適時融入高一階（第四階段：遵守法律與維護社會秩序）的觀點，促成學生道德認知結構的轉化與提升。</p>
+                `
+            },
+            {
+                id: '112-lrn-7',
+                subject: 'learner',
+                year: '112',
+                type: '綜合題',
+                number: '第 7 題',
+                points: '4 分',
+                scenarioId: '112-learner-comp2',
+                question: '依據行為學派的原理，分析巧巧不想上學的二個主要原因。',
+                answerHtml: `
+                    <ol class="list-decimal pl-5 space-y-2">
+                        <li><strong>古典制約（情緒性焦慮連結）：</strong>學校情境（聽不懂、擔心被嘲笑）作為制約刺激 (CS)，與恐懼／壓力產生連結，導致巧巧一想到上學即引發拉肚子、腹痛等生理焦慮反應 (CR)。</li>
+                        <li><strong>操作制約之「負增強」（逃避／迴避制約）：</strong>巧巧透過「請假在家」成功移除了上學的焦慮與痛苦（移除厭惡刺激），使「喊痛不離家／拒學」的逃避行為獲得負增強而持續維持。</li>
+                    </ol>
+                `
+            },
+            {
+                id: '112-lrn-8',
+                subject: 'learner',
+                year: '112',
+                type: '綜合題',
+                number: '第 8 題',
+                points: '6 分',
+                scenarioId: '112-learner-comp2',
+                question: '根據本文情境，針對巧巧不想上學的情況，提出兩項有理論基礎的輔導策略，並提出一項班級經營策略。',
+                answerHtml: `
+                    <div class="space-y-3">
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">一、輔導策略（兩項具理論基礎）：</div>
+                            <ol class="list-decimal pl-5 space-y-1.5">
+                                <li><strong>運用「系統減敏法／漸進暴露法」（行為學派）：</strong>建立焦慮階層表（如：爸媽陪同到校門口 → 陪同進教室 → 逐步減少陪同時間），協助巧巧去制約化並逐步適應學校環境。</li>
+                                <li><strong>運用「塑造法與自我效能理論」（Social Cognitive Theory / Bandura）：</strong>將學習任務切小（如：先要求每天發問一次或完成基礎作業），提供成功經驗以提升其自我效能感，並適時給予正增強獎勵。</li>
+                            </ol>
+                        </div>
+                        <div>
+                            <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1">二、班級經營策略（一項）：</div>
+                            <ul class="list-disc pl-5 space-y-1">
+                                <li><strong>推行「班級同儕小天使／學伴制度」：</strong>安排熱心且人際關係良好的同儕擔任小天使，下課主動邀請巧巧聊天與參與分組活動，營造友善包容的班級氛圍，協助其建立歸屬感。</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // ================= 應用程式狀態管理 =================
+        const STORAGE_KEY_MASTERED = 'exam_review_mastered_v1';
+        const STORAGE_KEY_THEME = 'exam_review_theme_v1';
+
+        const state = {
+            activeSubject: 'all',
+            yearFilter: 'all',
+            typeFilter: 'all',
+            searchQuery: '',
+            onlyUnmastered: false,
+            hideAllAnswers: false,
+            revealedIds: new Set(), // 當全局隱藏答案時，單獨展開的題目 ID
+            masteredIds: new Set(loadMastered())
+        };
+
+        /**
+         * 從 localStorage 安全讀取已精熟題目清單
+         */
+        function loadMastered() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_MASTERED);
+                return raw ? JSON.parse(raw) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        /**
+         * 儲存已精熟題目清單至 localStorage
+         */
+        function saveMastered() {
+            try {
+                localStorage.setItem(STORAGE_KEY_MASTERED, JSON.stringify([...state.masteredIds]));
+            } catch (e) {
+                // 忽略隱私模式或儲存空間限制錯誤
+            }
+        }
+
+        /**
+         * 顯示自訂 Toast 通知（不使用 alert）
+         */
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
+
+        /**
+         * 取得科別中文字串與樣式
+         */
+        function getSubjectMeta(subjectId) {
+            return SUBJECTS.find(s => s.id === subjectId) || SUBJECTS[0];
+        }
+
+        /**
+         * 渲染科別分頁按鈕
+         */
+        function renderSubjectTabs() {
+            const container = document.getElementById('subjectTabs');
+            container.innerHTML = SUBJECTS.map(sub => {
+                const count = sub.id === 'all'
+                    ? QUESTIONS.length
+                    : QUESTIONS.filter(q => q.subject === sub.id).length;
+                const isActive = state.activeSubject === sub.id;
+                const activeClass = isActive
+                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/25 border-indigo-600'
+                    : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800';
+                const badgeClass = isActive
+                    ? 'bg-white/20 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400';
+
+                return `
+                    <button type="button" role="tab" aria-selected="${isActive}" data-subject="${sub.id}"
+                        class="subject-tab inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition cursor-pointer ${activeClass}">
+                        <span>${sub.name}</span>
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeClass}">${count}</span>
+                    </button>
+                `;
+            }).join('');
+
+            // 綁定分頁點擊事件
+            container.querySelectorAll('.subject-tab').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    state.activeSubject = btn.dataset.subject;
+                    renderSubjectTabs();
+                    renderQuestions();
+                });
+            });
+        }
+
+        /**
+         * 更新進度條與統計徽章
+         */
+        function updateProgressUI() {
+            const total = QUESTIONS.length;
+            const done = state.masteredIds.size;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('progressBadge').textContent = `${done} / ${total} 題已精熟 (${pct}%)`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            const filterBtn = document.getElementById('filterUnmasteredBtn');
+            if (state.onlyUnmastered) {
+                filterBtn.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-300', 'dark:bg-amber-900/50', 'dark:text-amber-200', 'dark:border-amber-700');
+                filterBtn.textContent = '顯示全部題目';
+            } else {
+                filterBtn.classList.remove('bg-amber-100', 'text-amber-800', 'border-amber-300', 'dark:bg-amber-900/50', 'dark:text-amber-200', 'dark:border-amber-700');
+                filterBtn.textContent = '只看待複習題目';
+            }
+        }
+
+        /**
+         * 根據篩選條件取得符合的題目清單
+         */
+        function getFilteredQuestions() {
+            const keyword = state.searchQuery.trim().toLowerCase();
+            return QUESTIONS.filter(q => {
+                if (state.activeSubject !== 'all' && q.subject !== state.activeSubject) return false;
+                if (state.yearFilter !== 'all' && q.year !== state.yearFilter) return false;
+                if (state.typeFilter !== 'all' && q.type !== state.typeFilter) return false;
+                if (state.onlyUnmastered && state.masteredIds.has(q.id)) return false;
+
+                if (keyword) {
+                    const scenarioText = q.scenarioId && SCENARIOS[q.scenarioId]
+                        ? (SCENARIOS[q.scenarioId].summary + ' ' + (SCENARIOS[q.scenarioId].fullText || ''))
+                        : '';
+                    const haystack = `${q.year} ${q.type} ${q.number} ${q.question} ${q.answerHtml} ${q.tipHtml || ''} ${scenarioText}`.toLowerCase();
+                    return haystack.includes(keyword);
+                }
+                return true;
+            });
+        }
+
+        /**
+         * 渲染所有符合條件的題目（依科別與年度自動分組）
+         */
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            const emptyState = document.getElementById('emptyState');
+            const habitsBanner = document.getElementById('examHabitsBanner');
+
+            // 考場習慣提醒只在「全部」或「學習者發展與適性輔導」顯示
+            if (state.activeSubject === 'all' || state.activeSubject === 'learner') {
+                habitsBanner.classList.remove('hidden');
+            } else {
+                habitsBanner.classList.add('hidden');
+            }
+
+            const filtered = getFilteredQuestions();
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            // 依「科別 + 年度」分組顯示
+            const groups = [];
+            const groupMap = new Map();
+            filtered.forEach(q => {
+                const key = `${q.subject}-${q.year}`;
+                if (!groupMap.has(key)) {
+                    const groupObj = {
+                        key,
+                        subject: q.subject,
+                        year: q.year,
+                        items: []
+                    };
+                    groupMap.set(key, groupObj);
+                    groups.push(groupObj);
+                }
+                groupMap.get(key).items.push(q);
+            });
+
+            let html = '';
+
+            groups.forEach(group => {
+                const subMeta = getSubjectMeta(group.subject);
+                const renderedScenarios = new Set();
+
+                html += `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${subMeta.badgeBg}">${group.year} 年度</span>
+                                <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">${subMeta.name}</h2>
+                            </div>
+                            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">共 ${group.items.length} 題</span>
+                        </div>
+                `;
+
+                group.items.forEach(q => {
+                    // 若為綜合題且該情境尚未在這個分組顯示，插入情境卡片
+                    if (q.scenarioId && !renderedScenarios.has(q.scenarioId) && SCENARIOS[q.scenarioId]) {
+                        renderedScenarios.add(q.scenarioId);
+                        const sc = SCENARIOS[q.scenarioId];
+                        html += `
+                            <div class="bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800/60 rounded-2xl p-4 sm:p-5">
+                                <div class="flex items-center gap-2 font-bold text-sm text-sky-900 dark:text-sky-200 mb-2">
+                                    <span>📖</span>
+                                    <span>${sc.title}</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-sky-900/90 dark:text-sky-100/90 leading-relaxed">${sc.summary}</p>
+                                ${sc.fullText ? `
+                                    <details class="mt-3">
+                                        <summary class="text-xs font-semibold text-sky-700 dark:text-sky-300 cursor-pointer hover:underline select-none">展開完整試題原文</summary>
+                                        <div class="mt-2 p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 text-xs sm:text-sm text-slate-700 dark:text-slate-300 whitespace-pre-line leading-relaxed border border-sky-100 dark:border-sky-900/50">${sc.fullText}</div>
+                                    </details>
+                                ` : ''}
+                            </div>
+                        `;
+                    }
+
+                    const isMastered = state.masteredIds.has(q.id);
+                    const isAnswerVisible = !state.hideAllAnswers || state.revealedIds.has(q.id);
+
+                    html += `
+                        <article class="bg-white dark:bg-slate-900 rounded-2xl border ${isMastered ? 'border-emerald-300 dark:border-emerald-800/80' : 'border-slate-200 dark:border-slate-800'} shadow-sm overflow-hidden transition-all">
+                            <!-- 題目卡片標頭 -->
+                            <div class="px-4 sm:px-6 pt-4 pb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold ${q.type === '問答題' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300' : 'bg-teal-100 text-teal-700 dark:bg-teal-900/50 dark:text-teal-300'}">${q.type}</span>
+                                    <span class="font-bold text-sm text-slate-900 dark:text-white">${q.number}</span>
+                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">(${q.points})</span>
+                                </div>
+                                <button type="button" data-master-id="${q.id}" class="master-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer ${isMastered ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300' : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'}">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>${isMastered ? '已精熟' : '標記已精熟'}</span>
+                                </button>
+                            </div>
+
+                            <!-- 題目敘述 -->
+                            <div class="px-4 sm:px-6 py-4">
+                                <div class="text-sm sm:text-base font-medium text-slate-900 dark:text-slate-100 leading-relaxed">
+                                    ${q.question}
+                                </div>
+
+                                <!-- 答案區塊控制按鈕（在隱藏模式下或手動收合時方便切換） -->
+                                <div class="mt-4">
+                                    <button type="button" data-toggle-answer="${q.id}" class="toggle-answer-btn inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 transition cursor-pointer">
+                                        <span>${isAnswerVisible ? '隱藏參考答案' : '顯示參考答案（自我測驗）'}</span>
+                                        <svg class="w-3.5 h-3.5 transition-transform ${isAnswerVisible ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                        </svg>
+                                    </button>
+                                </div>
+
+                                <!-- 參考答案內容 -->
+                                <div class="${isAnswerVisible ? 'block' : 'hidden'} mt-3 pt-4 border-t border-dashed border-slate-200 dark:border-slate-700/80 text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-3">
+                                    <div class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 mb-1">建議作答／參考答案</div>
+                                    <div>${q.answerHtml}</div>
+
+                                    ${q.tipHtml ? `
+                                        <div class="mt-3 p-3.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50 text-xs sm:text-sm text-amber-900 dark:text-amber-200">
+                                            <div class="font-bold mb-1 flex items-center gap-1.5">
+                                                <span>🔍</span>
+                                                <span>${q.tipTitle || '高分修正與避坑建議'}</span>
+                                            </div>
+                                            ${q.tipHtml}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                });
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+
+            // 綁定「標記已精熟」事件
+            container.querySelectorAll('.master-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.masterId;
+                    if (state.masteredIds.has(id)) {
+                        state.masteredIds.delete(id);
+                        showToast('已取消精熟標記');
+                    } else {
+                        state.masteredIds.add(id);
+                        showToast('太棒了！已標記為精熟');
+                    }
+                    saveMastered();
+                    updateProgressUI();
+                    renderQuestions();
+                });
+            });
+
+            // 綁定單題展開／隱藏答案事件
+            container.querySelectorAll('.toggle-answer-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.toggleAnswer;
+                    if (state.hideAllAnswers) {
+                        if (state.revealedIds.has(id)) {
+                            state.revealedIds.delete(id);
+                        } else {
+                            state.revealedIds.add(id);
+                        }
+                    } else {
+                        // 在預設全開模式，點擊單題隱藏時，透過獨立切換 DOM 避免影響其他題
+                        const answerBox = btn.parentElement.nextElementSibling;
+                        const isHidden = answerBox.classList.toggle('hidden');
+                        btn.querySelector('span').textContent = isHidden ? '顯示參考答案（自我測驗）' : '隱藏參考答案';
+                        btn.querySelector('svg').classList.toggle('rotate-180', !isHidden);
+                        return;
+                    }
+                    renderQuestions();
+                });
+            });
+        }
+
+        /**
+         * 初始化深色模式設定
+         */
+        function initTheme() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY_THEME);
+                const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (!saved && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+
+            document.getElementById('themeToggleBtn').addEventListener('click', () => {
+                const isDark = document.documentElement.classList.toggle('dark');
+                try {
+                    localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+                } catch (e) {}
+            });
+        }
+
+        /**
+         * 綁定全局控制項與互動事件
+         */
+        function bindEvents() {
+            // 搜尋框
+            const searchInput = document.getElementById('searchInput');
+            const clearSearchBtn = document.getElementById('clearSearchBtn');
+            searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+                renderQuestions();
+            });
+            clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                renderQuestions();
+                searchInput.focus();
+            });
+
+            // 年度與題型篩選
+            document.getElementById('yearFilter').addEventListener('change', (e) => {
+                state.yearFilter = e.target.value;
+                renderQuestions();
+            });
+            document.getElementById('typeFilter').addEventListener('change', (e) => {
+                state.typeFilter = e.target.value;
+                renderQuestions();
+            });
+
+            // 只看待複習題目
+            document.getElementById('filterUnmasteredBtn').addEventListener('click', () => {
+                state.onlyUnmastered = !state.onlyUnmastered;
+                updateProgressUI();
+                renderQuestions();
+            });
+
+            // 全局隱藏／顯示答案（記憶卡模式）
+            const toggleAllBtn = document.getElementById('toggleAllAnswersBtn');
+            const toggleAllText = document.getElementById('toggleAllText');
+            toggleAllBtn.addEventListener('click', () => {
+                state.hideAllAnswers = !state.hideAllAnswers;
+                state.revealedIds.clear();
+                toggleAllText.textContent = state.hideAllAnswers ? '顯示全部答案' : '隱藏全部答案';
+                showToast(state.hideAllAnswers ? '已切換為自我測驗模式（隱藏答案）' : '已展開全部參考答案');
+                renderQuestions();
+            });
+
+            // 考場習慣折疊面板
+            document.getElementById('toggleHabitsBtn').addEventListener('click', () => {
+                const content = document.getElementById('habitsContent');
+                const chevron = document.getElementById('habitsChevron');
+                const isHidden = content.classList.toggle('hidden');
+                chevron.classList.toggle('rotate-180', !isHidden);
+            });
+
+            // 重設進度 Modal
+            const resetModal = document.getElementById('resetModal');
+            document.getElementById('resetProgressBtn').addEventListener('click', () => {
+                if (state.masteredIds.size === 0) {
+                    showToast('目前尚無已精熟紀錄');
+                    return;
+                }
+                resetModal.classList.remove('hidden');
+                resetModal.classList.add('flex');
+            });
+            document.getElementById('cancelResetBtn').addEventListener('click', () => {
+                resetModal.classList.add('hidden');
+                resetModal.classList.remove('flex');
+            });
+            document.getElementById('confirmResetBtn').addEventListener('click', () => {
+                state.masteredIds.clear();
+                saveMastered();
+                resetModal.classList.add('hidden');
+                resetModal.classList.remove('flex');
+                updateProgressUI();
+                renderQuestions();
+                showToast('已重設所有複習進度');
+            });
+
+            // 回到頂部按鈕
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            window.addEventListener('scroll', () => {
+                scrollTopBtn.classList.toggle('hidden', window.scrollY < 400);
+            });
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        // 頁面載入完成後初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderSubjectTabs();
+            updateProgressUI();
+            renderQuestions();
+            bindEvents();
+        });
+    </script>
+</body>
+</html>
