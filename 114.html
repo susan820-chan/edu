@@ -50,7 +50,7 @@
             </h1>
           </div>
           <p class="text-xs sm:text-sm text-slate-500 mt-1">
-            收錄《課程教學與評量》與《學習者發展與適性輔導》共 14 題完整擬答與考前速記
+            收錄《教育理念與實務》、《課程教學與評量》與《學習者發展與適性輔導》共 20 題完整擬答與考前速記
           </p>
         </div>
 
@@ -58,7 +58,7 @@
         <div class="flex items-center gap-3 bg-slate-100/80 px-3.5 py-2 rounded-xl border border-slate-200/80">
           <div class="text-right">
             <div class="text-xs text-slate-500 font-medium">已熟練進度</div>
-            <div id="progress-text" class="text-sm font-bold text-indigo-700">0 / 14 題 (0%)</div>
+            <div id="progress-text" class="text-sm font-bold text-indigo-700">0 / 20 題 (0%)</div>
           </div>
           <div class="w-20 sm:w-24 h-2.5 bg-slate-200 rounded-full overflow-hidden">
             <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
@@ -69,7 +69,10 @@
       <!-- 科別分頁籤 (Subject Tabs) -->
       <nav class="flex flex-wrap items-center gap-2 mt-4 no-print" aria-label="科別篩選">
         <button data-subject="all" class="subject-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm">
-          全部科目 <span class="ml-1 text-xs opacity-85" id="count-all">14</span>
+          全部科目 <span class="ml-1 text-xs opacity-85" id="count-all">20</span>
+        </button>
+        <button data-subject="philosophy" class="subject-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+          教育理念與實務 <span class="ml-1 text-xs opacity-75" id="count-philosophy">6</span>
         </button>
         <button data-subject="curriculum" class="subject-tab px-4 py-2 rounded-xl text-sm font-semibold transition-all cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
           課程教學與評量 <span class="ml-1 text-xs opacity-75" id="count-curriculum">7</span>
@@ -95,7 +98,7 @@
           <input
             id="search-input"
             type="text"
-            placeholder="搜尋關鍵字（例如：泰勒、檔案評量、溫納、馬西亞、探究、我訊息...）"
+            placeholder="搜尋關鍵字（例如：傅柯、文化雜食、異化、泰勒、檔案評量、溫納、馬西亞...）"
             class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition-all"
           />
         </div>
@@ -130,8 +133,8 @@
 
       <!-- 檔案整合小提示 -->
       <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-        <span>💡 提示：已自動整合完整滿分擬答與 PDF 考前速記表；點擊各題「已熟練」會自動儲存在瀏覽器中。</span>
-        <span id="result-count" class="font-semibold text-slate-600 shrink-0 ml-2">顯示 14 題</span>
+        <span>💡 提示：已自動整合完整滿分擬答與考前速記表；點擊各題「已熟練」會自動儲存在瀏覽器中。</span>
+        <span id="result-count" class="font-semibold text-slate-600 shrink-0 ml-2">顯示 20 題</span>
       </div>
     </section>
 
@@ -170,6 +173,337 @@
     // 題庫資料定義：依科別完整收錄所有題目、情境、滿分擬答與考前速記
     // =========================================================================
     const QUESTIONS_DATA = [
+      // ==================== 科目零：教育理念與實務 ====================
+      {
+        id: "phi-1",
+        subjectKey: "philosophy",
+        subjectName: "教育理念與實務",
+        type: "非選擇題",
+        number: "第一題",
+        points: 10,
+        tags: ["傅柯", "Foucault", "監視", "規訓", "教室座位", "秧田式", "分組蜂巢式"],
+        scenario: "監視 (surveillance) 意指使人意識到自身處於被觀看的狀態，是哲學家傅柯 (M. Foucault) 所提規訓中的方式之一，其與空間的安排有密切關係。請根據前述理論並依下圖兩種教室中的座位安排方式回答問題：",
+        visualHtml: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-2">
+            <!-- 圖一：傳統秧田式 -->
+            <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+              <svg viewBox="0 0 260 170" class="w-full max-w-[260px] h-auto" aria-label="圖一：傳統秧田式座位">
+                <rect x="6" y="6" width="248" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <!-- 講桌 -->
+                <rect x="95" y="16" width="70" height="22" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                <text x="130" y="31" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">講桌</text>
+                <!-- 秧田式學生座位 (4列 x 6行) -->
+                <g fill="#ffffff" stroke="#64748b" stroke-width="1.2">
+                  <rect x="24" y="50" width="22" height="14" rx="3"/><rect x="62" y="50" width="22" height="14" rx="3"/><rect x="100" y="50" width="22" height="14" rx="3"/><rect x="138" y="50" width="22" height="14" rx="3"/><rect x="176" y="50" width="22" height="14" rx="3"/><rect x="214" y="50" width="22" height="14" rx="3"/>
+                  <rect x="24" y="74" width="22" height="14" rx="3"/><rect x="62" y="74" width="22" height="14" rx="3"/><rect x="100" y="74" width="22" height="14" rx="3"/><rect x="138" y="74" width="22" height="14" rx="3"/><rect x="176" y="74" width="22" height="14" rx="3"/><rect x="214" y="74" width="22" height="14" rx="3"/>
+                  <rect x="24" y="98" width="22" height="14" rx="3"/><rect x="62" y="98" width="22" height="14" rx="3"/><rect x="100" y="98" width="22" height="14" rx="3"/><rect x="138" y="98" width="22" height="14" rx="3"/><rect x="176" y="98" width="22" height="14" rx="3"/><rect x="214" y="98" width="22" height="14" rx="3"/>
+                </g>
+                <!-- 導師席 -->
+                <rect x="20" y="130" width="54" height="22" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+                <text x="47" y="145" text-anchor="middle" font-size="11" font-weight="bold" fill="#991b1b">導師</text>
+              </svg>
+              <span class="text-xs font-semibold text-slate-600 mt-1.5">圖一：傳統秧田式（前講桌、後導師）</span>
+            </div>
+            <!-- 圖二：分組蜂巢式 -->
+            <div class="bg-white border border-slate-200 rounded-xl p-3 flex flex-col items-center">
+              <svg viewBox="0 0 260 170" class="w-full max-w-[260px] h-auto" aria-label="圖二：分組蜂巢式座位">
+                <rect x="6" y="6" width="248" height="158" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <!-- 四組六角形小組桌 -->
+                <g transform="translate(75,52)">
+                  <polygon points="0,-20 18,-10 18,10 0,20 -18,10 -18,-10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                  <circle cx="0" cy="-26" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="23" cy="-13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="23" cy="13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="0" cy="26" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="-23" cy="13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="-23" cy="-13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(185,52)">
+                  <polygon points="0,-20 18,-10 18,10 0,20 -18,10 -18,-10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                  <circle cx="0" cy="-26" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="23" cy="-13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="23" cy="13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="0" cy="26" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="-23" cy="13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="-23" cy="-13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(75,122)">
+                  <polygon points="0,-20 18,-10 18,10 0,20 -18,10 -18,-10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                  <circle cx="0" cy="-26" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="23" cy="-13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="23" cy="13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="0" cy="26" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="-23" cy="13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="-23" cy="-13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(185,122)">
+                  <polygon points="0,-20 18,-10 18,10 0,20 -18,10 -18,-10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+                  <circle cx="0" cy="-26" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="23" cy="-13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="23" cy="13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="0" cy="26" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="-23" cy="13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                  <circle cx="-23" cy="-13" r="5" fill="#fff" stroke="#64748b" stroke-width="1.2"/>
+                </g>
+              </svg>
+              <span class="text-xs font-semibold text-slate-600 mt-1.5">圖二：分組蜂巢式（去中心化圍坐）</span>
+            </div>
+          </div>
+        `,
+        question: "(1) 分別說明兩者的監視方式及其效果。(6 分)\n(2) 擇一說明其適用的教學情境及理由。(4 分)",
+        answerHtml: `
+          <div class="space-y-4 text-slate-700">
+            <div>
+              <h4 class="font-bold text-violet-800 mb-2">(1) 圖一與圖二之監視方式及其效果 (6 分)</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                  <div class="font-bold text-slate-900">圖一（傳統秧田式）：雙重全景監視與身體規訓</div>
+                  <p class="text-sm"><strong>監視方式：</strong>採用威權集中式的雙重凝視（Front &amp; Rear Surveillance）。前方有授課教師全景俯瞰，後方設有導師席進行背後監控，使學生處於「隨時被觀看」的權力結構中。</p>
+                  <p class="text-sm"><strong>效果：</strong>產生高強度的自我審查與內化規訓，能迅速維持課堂秩序與專注力；然學生易處於被動受控狀態，抑制自主思考與個體主體性。</p>
+                </div>
+                <div class="p-3.5 rounded-xl bg-violet-50/50 border border-violet-200 space-y-1.5">
+                  <div class="font-bold text-violet-950">圖二（分組蜂巢式）：同儕相互凝視與權力去中心化</div>
+                  <p class="text-sm"><strong>監視方式：</strong>打破單向垂直的師生凝視，轉為<strong>同儕間的相互凝視 (Peer Gaze)</strong> 與教師流動式巡視，權力網絡去中心化。</p>
+                  <p class="text-sm"><strong>效果：</strong>降低權力壓迫感與威權焦慮，促進同儕平權對話與合作學習；然傳統紀律控管力道降低，學生若缺乏自律易分散注意力。</p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1.5">(2) 圖二適用之教學情境及理由 (4 分)</h4>
+              <p class="mb-1.5"><strong>適用教學情境：</strong>英語口語表達與主題式小組合作學習（如議題討論、專案探究）。</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li><strong>營造低焦慮的對話空間：</strong>去除教師單向監視的威權感，讓學生在同儕圍坐的低壓環境中，勇於進行英語口語練習與想法激盪。</li>
+                <li><strong>促進同儕學習與鷹架支持：</strong>異質分組結構方便高成就學生提供鷹架協助，低成就學生可透過同儕模仿與互動獲得學習支持，補足高師生比下教師無法兼顧個體差異的限制。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700 space-y-1">
+            <div>⚡ <strong>傅柯空間規訓對照</strong>：</div>
+            <div>• <strong>圖一（秧田式）</strong>＝ 雙重全景監視（前講桌＋後導師）→ 高秩序、自我審查內化，但抑制主體性。</div>
+            <div>• <strong>圖二（分組蜂巢式）</strong>＝ 同儕相互凝視 (Peer Gaze)＋教師巡視 → 權力去中心化、低焦慮、利於合作學習與鷹架支持。</div>
+          </div>
+        `
+      },
+      {
+        id: "phi-2",
+        subjectKey: "philosophy",
+        subjectName: "教育理念與實務",
+        type: "非選擇題",
+        number: "第二題",
+        points: 10,
+        tags: ["文化資本", "階級再製", "文化雜食", "布爾迪厄", "秀異", "語言碼"],
+        scenario: "傳統教育社會學認為，上層階級的學生透過學習「高雅文化」(如古典音樂等)，獲得學校的認可，延續其階級優勢。然而，近代研究發現上層階級的學生不僅學習高雅文化，還欣賞「大眾文化」(如流行音樂等)，展現出多元文化的參與能力。這種階級界線模糊化的現象稱為「文化雜食」(cultural omnivorousness)，此概念強調多元與跨界，看似模糊階級界線，但這樣的跨域能力更會是優勢文化資本，並形成新的階級再製。",
+        question: "(1) 舉出在教育過程中，文化資本造成階級再製的兩項原因。(6 分)\n(2) 說明為何文化雜食本身可能是一種優勢的文化資本？(4 分)",
+        answerHtml: `
+          <div class="space-y-4 text-slate-700">
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1.5">(1) 教育過程中文化資本造成階級再製之兩項原因 (6 分)</h4>
+              <ol class="list-decimal pl-5 space-y-2">
+                <li><strong>學校評量標準偏向主流階級之文化與語言習慣（語言碼與身體化資本）：</strong>學校課程、教科書內容與評量方式多反映中上階級的精緻型語言碼 (Elaborated Code) 與高雅文化品味，使具備相應身體化文化資本的優勢階級學生更容易獲得教師肯定與高分，勞工階級學生則在無形中處於不利地位。</li>
+                <li><strong>文化資本轉化為制度化資本與社會資源（客體化與制度化資本）：</strong>優勢家庭具備豐富的客體化文化資本（如藏書、樂器、才藝與學習資源），能支持子女在升學體制中取得亮眼學業成就，進而轉化為「制度化文化資本」（名校學歷、證照），藉此在職場與社會上延續階級優勢。</li>
+              </ol>
+            </div>
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1.5">(2) 文化雜食作為優勢文化資本之原因 (4 分)</h4>
+              <ol class="list-decimal pl-5 space-y-2">
+                <li><strong>建構跨階級的社會資本與人際溝通優勢：</strong>兼具高雅文化與大眾文化素養的「文化雜食者」，能依據不同場合靈活切換談資，向上可融入精英圈層、向下能與大眾打成一片，大幅拓展跨階級的人際網絡與社會資本。</li>
+                <li><strong>展現新形態的「秀異 (Distinction)」與文化包容力：</strong>在強調多元與跨界的當代社會中，單一品味已顯狹隘；能同時駕馭多元文化並展現高度文化包容力與鑑賞彈性，本身即需雄厚的時間與經濟資源支撐，成為區隔上層精英的新形態「秀異」象徵。</li>
+              </ol>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700 space-y-1">
+            <div>⚡ <strong>核心考點關鍵字</strong>：</div>
+            <div>• <strong>階級再製二因</strong>：① 學校評量偏向主流文化與語言碼（身體化資本）；② 文化資本轉化為學歷與社會資源（客體化 → 制度化資本）。</div>
+            <div>• <strong>文化雜食 (Cultural Omnivorousness) 二優勢</strong>：① 跨階級溝通與社會資本；② 新形態的「秀異 (Distinction)」與多元文化包容力。</div>
+          </div>
+        `
+      },
+      {
+        id: "phi-3",
+        subjectKey: "philosophy",
+        subjectName: "教育理念與實務",
+        type: "非選擇題",
+        number: "第三題",
+        points: 10,
+        tags: ["蓋佐與顧巴", "社會系統理論", "規範層面", "個人層面", "角色衝突", "教師進修"],
+        scenario: "陳老師在學校服務三年後，想依據現行《教師進修研究等專業發展辦法》向學校申請全時進修碩士班一年。然而，陳老師兼任教學組長工作績效深獲學校肯定，學校希望他能暫緩進修，繼續兼任行政工作，陳老師的抉擇因此面臨兩難。請依據蓋佐 (J. Getzels) 和顧巴 (E. Guba) (1957) 所提出之社會系統理論回答問題：",
+        visualHtml: `
+          <div class="bg-white border border-slate-200 rounded-xl p-3 my-2 overflow-x-auto">
+            <svg viewBox="0 0 520 150" class="w-full max-w-[520px] mx-auto h-auto" aria-label="蓋佐與顧巴社會系統理論圖">
+              <defs>
+                <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                </marker>
+              </defs>
+              <!-- 層面標籤 -->
+              <text x="260" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="#5b21b6">規範層面 (Nomothetic)</text>
+              <text x="260" y="142" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f766e">人格／個人層面 (Idiographic)</text>
+              <!-- 左：社會系統 -->
+              <rect x="8" y="56" width="66" height="36" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.3"/>
+              <text x="41" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">社會系統</text>
+              <!-- 上排節點 -->
+              <rect x="112" y="28" width="66" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+              <text x="145" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">機構</text>
+              <rect x="227" y="28" width="66" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+              <text x="260" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">角色</text>
+              <rect x="342" y="28" width="66" height="28" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.3"/>
+              <text x="375" y="46" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">期待</text>
+              <!-- 下排節點 -->
+              <rect x="112" y="94" width="66" height="28" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+              <text x="145" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#134e4a">個人</text>
+              <rect x="227" y="94" width="66" height="28" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+              <text x="260" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#134e4a">人格</text>
+              <rect x="342" y="94" width="66" height="28" rx="6" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.3"/>
+              <text x="375" y="112" text-anchor="middle" font-size="12" font-weight="bold" fill="#134e4a">需求傾向</text>
+              <!-- 右：社會行為 -->
+              <rect x="446" y="56" width="66" height="36" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+              <text x="479" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400e">社會行為</text>
+              <!-- 箭頭 -->
+              <line x1="74" y1="66" x2="108" y2="45" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+              <line x1="74" y1="82" x2="108" y2="105" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+              <line x1="178" y1="42" x2="223" y2="42" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+              <line x1="293" y1="42" x2="338" y2="42" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+              <line x1="178" y1="108" x2="223" y2="108" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+              <line x1="293" y1="108" x2="338" y2="108" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+              <line x1="408" y1="45" x2="442" y2="66" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+              <line x1="408" y1="105" x2="442" y2="82" stroke="#475569" stroke-width="1.4" marker-end="url(#arrow)"/>
+              <!-- 上下雙向互動箭頭 -->
+              <line x1="145" y1="60" x2="145" y2="90" stroke="#94a3b8" stroke-width="1.3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <line x1="260" y1="60" x2="260" y2="90" stroke="#94a3b8" stroke-width="1.3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+              <line x1="375" y1="60" x2="375" y2="90" stroke="#94a3b8" stroke-width="1.3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+            </svg>
+          </div>
+        `,
+        question: "(1) 從規範層面 (nomothetic dimension) 與個人層面 (idiographic dimension) 分析陳老師面臨兩難的原因。(4 分)\n(2) 試建議陳老師兩項說服學校同意其進修規劃的理由，以達到雙贏目標。(6 分)",
+        answerHtml: `
+          <div class="space-y-4 text-slate-700">
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1.5">(1) 從社會系統理論分析陳老師面臨兩難之原因 (4 分)</h4>
+              <p class="text-sm mb-2">依據蓋佐 (Getzels) 與顧巴 (Guba) 之社會系統理論，組織中的行為是由「規範層面」與「個人層面」相互交織而成：</p>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li><strong>規範層面（機構 → 角色 → 期待）：</strong>學校作為組織機構，對兼任教學組長的陳老師寄予高度的「角色期待」，期望其能穩定推動校務、續任行政工作。</li>
+                <li><strong>個人層面（個人 → 人格 → 需求傾向）：</strong>陳老師身為獨立個體，具有強烈的專業成長與自我實現之「需求傾向」，渴望依規進行全時進修碩士學位。</li>
+                <li><strong>兩難原因：</strong>當規範層面的「學校角色期待」與個人層面的「進修需求傾向」產生摩擦與不一致時，便引發了<strong>「角色與人格的衝突」</strong>（或機構期待與個人需求的衝突），致使陳老師陷入抉擇兩難。</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1.5">(2) 說服學校同意進修規劃之兩項雙贏理由 (6 分)</h4>
+              <ol class="list-decimal pl-5 space-y-2 text-sm">
+                <li><strong>將進修成果轉化為學校創新動能，提升組織整體效益（滿足規範層面）：</strong>承諾進修期間將研究主題聚焦於學校課程發展或教學行政實務，學成歸校後將最新的教育理論與研究方法回饋校園、帶領教師專業社群，長遠而言更能提升學校整體辦學績效。</li>
+                <li><strong>建立行政經驗傳承與過渡機制，確保校務運作不受中斷（兼顧組織與個人）：</strong>主動整理教學組業務 SOP、協助培訓或交接給代理／接任人員，並在進修期間提供必要之線上諮詢協助，解除學校對行政斷層的擔憂，同時成就個人專業成長。</li>
+              </ol>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700 space-y-1">
+            <div>⚡ <strong>三種角色衝突秒殺區分</strong>：</div>
+            <div>• <strong>角色間衝突</strong>：一人兼任兩種角色（如既是教師又是家長）。</div>
+            <div>• <strong>角色內衝突</strong>：同一角色面對不同人的期待（如校長要創新 vs. 資深教師要穩定）。</div>
+            <div>• <strong>角色與人格衝突（本題考點 ★）</strong>：組織要我做的事（角色期待）vs. 我內心想做的事（需求傾向）。</div>
+          </div>
+        `
+      },
+      {
+        id: "phi-4",
+        subjectKey: "philosophy",
+        subjectName: "教育理念與實務",
+        type: "綜合題",
+        number: "第四題",
+        points: 6,
+        tags: ["生成式AI", "異化", "Alienation", "去技能化", "人機協作", "教師社群"],
+        scenario: "現今生成式 AI 已成為教師教學的重要工具之一。新手教師小樂發現學校教師對生成式 AI 的運用態度不一：有些教師擅於輔助教學；有些過度依賴，常在未經檢驗下便將 AI 內容用於課堂；也有部分教師抗拒使用。",
+        question: "根據「異化」(alienation) 的概念，勞動者在勞動過程中，可能會逐漸失去對其生產勞動的掌握與認同感。針對情境中教師的教學活動，說明運用生成式 AI 工具導入教學時可能產生的異化現象 (1) 及對應的避免方式 (2)。(6 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1">(1) 異化現象</h4>
+              <p>教師在教學過程中產生<strong>「去技能化 (Deskilling)」</strong>與<strong>主體性喪失</strong>。過度依賴 AI 的教師，未經思考便直接複製貼上 AI 產出，使自己從「教學設計的創作者」降格為「AI 內容的被動傳遞者」，失去對教學過程與成果的實質掌控權；而抗拒 AI 的教師，則因感受專業權威受到科技脅迫，對教學工作產生疏離與不認同感。</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1">(2) 避免方式</h4>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm">
+                <li><strong>堅守「教師為決策主體」的人機協作定位：</strong>明確定位 AI 為「備課與思維的輔助工具」，規定教師必須對 AI 產出進行批判審查、檢驗與二次轉化創作，確保教學設計的主導權始終掌握在教師手中。</li>
+                <li><strong>透過專業社群實施「痛點導向」之 AI 素養研習：</strong>建立同儕教師社群（如世界咖啡館），針對教案撰寫或行政沉重等實際教學痛點，教導教師如何精準下達提示詞（Prompt），並學會除錯與檢驗，提升教師駕馭工具的勝任感與專業自主權。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-950 space-y-1">
+            <div class="font-bold">💡 「異化 (Alienation)」必背學理關鍵字：</div>
+            <div>• <strong>去技能化 (Deskilling)</strong>：人被工具取代，失去原本專業設計能力。</div>
+            <div>• <strong>主體性喪失 (Loss of Agency)</strong>：從「主導者」變成「被動執行者」。</div>
+            <div>• <strong>答題邏輯</strong>：現象（主體降格為工具操作者）→ 避免（重塑教師為最終決策與轉化者）。</div>
+          </div>
+        `
+      },
+      {
+        id: "phi-5",
+        subjectKey: "philosophy",
+        subjectName: "教育理念與實務",
+        type: "綜合題",
+        number: "第五題",
+        points: 6,
+        tags: ["生成式AI", "知識論", "經驗主義", "理性主義", "歸納法", "演繹法"],
+        scenario: "（續第四題）某校推動教師運用生成式 AI 工具導入教學，教師對 AI 的運用態度不一，有些過度依賴且未經檢驗便用於課堂，也有部分教師抗拒使用。學校思考以民主式團體決策凝聚共識。",
+        question: "分別根據經驗主義及理性主義的知識觀，針對情境說明教師可以如何對 AI 工具生成的教學內容進行檢驗？(6 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1">(1) 經驗主義的檢驗方式 (3 分)</h4>
+              <p>依據經驗主義（Empiricism）強調「知識源於感官經驗與實證觀察」之觀點，教師應透過<strong>「實證對照與實驗試教」</strong>來檢驗 AI 生成的內容。具體做法包含：將 AI 生成的教案於課堂中進行試教，實地觀察學生的學習反應與成效；或將 AI 提供的數據與事實資料，與真實世界的客觀文獻、權威實驗數據進行交叉比對與經驗核對。</p>
+            </div>
+            <div>
+              <h4 class="font-bold text-violet-800 mb-1">(2) 理性主義的檢驗方式 (3 分)</h4>
+              <p>依據理性主義（Rationalism）強調「知識源於理性思維、邏輯演繹與先驗原則」之觀點，教師應透過<strong>「邏輯分析與推論檢驗」</strong>來審查 AI 生成的內容。具體做法包含：運用演繹推理（Deduction），檢視 AI 產出內容的推論過程是否符合邏輯規則、前提與結論之間是否有因果謬誤，以及整體概念體系是否具備內部一致性與無矛盾性。</p>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700 space-y-1">
+            <div>⚡ <strong>知識論三大派別檢驗法必背</strong>：</div>
+            <div>• <strong>經驗主義 (Empiricism)</strong>：培根、歸納法 → 感官經驗、實證對照、實驗試教（以事實與經驗為準）。</div>
+            <div>• <strong>理性主義 (Rationalism)</strong>：笛卡兒、演繹法 → 理性思考、邏輯一致性、無矛盾性（以邏輯嚴密為準）。</div>
+            <div>• <strong>實用主義 (Pragmatism)</strong>（補充）：解決問題、實踐效果、工具價值。</div>
+          </div>
+        `
+      },
+      {
+        id: "phi-6",
+        subjectKey: "philosophy",
+        subjectName: "教育理念與實務",
+        type: "綜合題",
+        number: "第六題",
+        points: 8,
+        tags: ["民主式團體決策", "世界咖啡館", "腦力激盪", "延緩批評", "平等對話", "生成式AI"],
+        scenario: "（續第四題）學校教師對生成式 AI 工具的運用態度不一（擅於輔助、過度依賴、抗拒使用），學校開始思考如何使用民主式團體決策方式（如世界咖啡館、腦力激盪）來凝聚共識。",
+        question: "民主式團體決策常見的方式包含世界咖啡館及腦力激盪等，提出運用這些方式凝聚共識時，應注意的兩項溝通原則及相應做法，以解決情境中教師對 AI 工具運用態度不一的問題。(8 分)",
+        answerHtml: `
+          <div class="space-y-3 text-slate-700">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-violet-800 mb-1">(1) 原則一：延緩批評，營造心理安全氛圍 (Defer Judgment)</h4>
+              <p class="text-sm"><strong>相應做法：</strong>在進行腦力激盪或世界咖啡館討論時，規定成員對其他教師提出的 AI 運用經驗、抗拒理由或疑慮「先不作任何批判或否定」。鼓勵各種想法自由湧現，讓對 AI 抗拒或過度依賴的教師都能在低焦慮的環境中坦誠表達，進而共同討論建設性的優化方案。</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <h4 class="font-bold text-violet-800 mb-1">(2) 原則二：平等對話與積極傾聽，尊重多元觀點 (Equal Dialogue &amp; Respect Diversity)</h4>
+              <p class="text-sm"><strong>相應做法：</strong>打破職位與科技熟悉度的界線，建立「人人平等發言與傾聽」的規則（如使用世界咖啡館的「對話桌布」與「發言棒」）。安排擅長使用 AI 的教師分享實務經驗，同時傾聽抗拒使用教師對資訊安全或教學質量的顧慮，透過對話理解彼此立場，進而凝聚出全校性「批判性使用 AI」的共識規範。</p>
+            </div>
+          </div>
+        `,
+        cheatSheetHtml: `
+          <div class="text-sm text-slate-700 space-y-1">
+            <div>⚡ <strong>萬用滿分雙金牌</strong>：不批判（延緩評價）＋ 平等傾聽（連結多元觀點）。</div>
+            <div class="text-xs text-slate-600 pt-1"><strong>世界咖啡館七大原則：</strong>設定情境、營造友善空間、探討攸關問題、鼓勵人人貢獻、連結多元觀點、共同傾聽見解、分享集體智慧。</div>
+          </div>
+        `
+      },
+
       // ==================== 科目一：課程教學與評量 ====================
       {
         id: "cur-1",
@@ -860,7 +1194,7 @@
     const STORAGE_KEY = "exam_114_mastered_ids_v1";
 
     let state = {
-      subject: "all",       // 'all' | 'curriculum' | 'learner'
+      subject: "all",       // 'all' | 'philosophy' | 'curriculum' | 'learner'
       search: "",
       typeFilter: "all",    // 'all' | '非選擇題' | '綜合題' | 'unmastered'
       allAnswersVisible: true,
@@ -968,17 +1302,28 @@
       container.innerHTML = filtered.map(q => {
         const isOpen = !!state.openMap[q.id];
         const isMastered = state.masteredIds.has(q.id);
-        const isCur = q.subjectKey === "curriculum";
-        const badgeColor = isCur
-          ? "bg-indigo-100 text-indigo-800 border-indigo-200"
-          : "bg-teal-100 text-teal-800 border-teal-200";
+        const subjectStyles = {
+          philosophy: {
+            badge: "bg-violet-100 text-violet-800 border-violet-200",
+            border: "border-violet-400"
+          },
+          curriculum: {
+            badge: "bg-indigo-100 text-indigo-800 border-indigo-200",
+            border: "border-indigo-400"
+          },
+          learner: {
+            badge: "bg-teal-100 text-teal-800 border-teal-200",
+            border: "border-teal-400"
+          }
+        };
+        const style = subjectStyles[q.subjectKey] || subjectStyles.curriculum;
 
         return `
           <article class="bg-white rounded-2xl border ${isMastered ? 'border-emerald-300 ring-1 ring-emerald-100' : 'border-slate-200'} shadow-sm overflow-hidden transition-all">
             <!-- 卡片標頭 -->
             <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${badgeColor}">
+                <span class="px-2.5 py-1 rounded-lg text-xs font-bold border ${style.badge}">
                   ${q.subjectName}
                 </span>
                 <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-200/70 text-slate-700">
@@ -1008,10 +1353,12 @@
             <!-- 題目區 -->
             <div class="p-5 space-y-3.5">
               ${q.scenario ? `
-                <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 ${isCur ? 'border-indigo-400' : 'border-teal-400'} text-sm text-slate-600 leading-relaxed whitespace-pre-line">
+                <div class="p-3.5 rounded-xl bg-slate-50 border-l-4 ${style.border} text-sm text-slate-600 leading-relaxed whitespace-pre-line">
                   <span class="font-bold text-slate-800 block mb-1">【試題情境】</span>${q.scenario}
                 </div>
               ` : ''}
+
+              ${q.visualHtml ? q.visualHtml : ''}
 
               <div class="text-base font-bold text-slate-900 leading-relaxed whitespace-pre-line">
                 <span class="text-indigo-600 mr-1">【題目】</span>${q.question}
