@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>110 年度中等學校教師檢定－各科題目與答案複習網頁</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+
+    /* 平滑捲動與自訂捲軸 */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 表格捲動容器優化 */
+    .table-wrapper {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* 列印專用樣式：自動展開解析、白底黑字、隱藏互動控制項 */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+        line-height: 1.5;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .question-card {
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        margin-bottom: 14pt !important;
+        padding: 12pt !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        background-color: #ffffff !important;
+      }
+
+      .explanation-box {
+        display: block !important;
+        background-color: #ffffff !important;
+        border: 1px solid #94a3b8 !important;
+        color: #000000 !important;
+        margin-top: 8pt !important;
+      }
+
+      .option-btn {
+        border: 1px solid #e2e8f0 !important;
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 4pt 8pt !important;
+      }
+
+      .option-btn.is-correct-print {
+        font-weight: 700 !important;
+        border: 1.5px solid #000000 !important;
+      }
+
+      table {
+        font-size: 9pt !important;
+        border-collapse: collapse !important;
+        width: 100% !important;
+      }
+
+      th, td {
+        border: 1px solid #64748b !important;
+        padding: 4pt 6pt !important;
+        color: #000000 !important;
+        background-color: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- 頂部導覽與標題區 -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-slate-900 text-white font-bold text-sm">110</span>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+              中等學校教師檢定－各科題目與答案複習
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">
+            完整收錄 3 大科別共 10 題精選試題、標準答案與深度解析，支援互動自測與講義列印
+          </p>
+        </div>
+
+        <!-- 快捷功能按鈕群 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-show-all" type="button"
+            class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+            全部顯示答案與解析
+          </button>
+          <button id="btn-hide-all" type="button"
+            class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 transition cursor-pointer">
+            全部隱藏（自測模式）
+          </button>
+          <button id="btn-print" type="button"
+            class="px-3 py-2 text-xs sm:text-sm font-medium rounded-lg bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            列印講義
+          </button>
+        </div>
+      </div>
+
+      <!-- 搜尋與篩選控制列 -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col gap-3">
+        <!-- 科別分頁標籤 -->
+        <div class="flex flex-wrap items-center gap-2" id="subject-tabs" role="tablist">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 搜尋框與標記篩選 -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="search-input" type="text" placeholder="搜尋題目、選項、理論關鍵字（如：批判理論、微系統、繼續性、性平法）..."
+              class="w-full pl-10 pr-9 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900 focus:bg-white transition" />
+            <button id="btn-clear-search" type="button" title="清除搜尋"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <button id="btn-bookmark-filter" type="button"
+            class="px-3.5 py-2 text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-amber-50 hover:border-amber-300 transition flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>只看標記複習</span>
+            <span id="bookmark-count" class="px-1.5 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700 font-semibold">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 列印專用頁首 -->
+  <div class="hidden print-only max-w-5xl mx-auto px-4 pt-4 pb-2 border-b-2 border-black mb-4">
+    <h1 class="text-xl font-bold text-black">110 年度中等學校教師檢定－各科題目與答案複習講義</h1>
+    <p class="text-xs text-black mt-1">涵蓋科目：教育理念與實務（3 題）、學習者發展與適性輔導（3 題）、課程教學與評量（4 題）</p>
+  </div>
+
+  <!-- 主內容區 -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
+    <!-- 狀態資訊列 -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs sm:text-sm text-slate-500 no-print">
+      <div id="status-summary">顯示 10 題</div>
+      <div class="flex items-center gap-3">
+        <span id="mode-indicator" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium text-xs">
+          目前模式：複習模式（顯示答案）
+        </span>
+        <button id="btn-reset-quiz" type="button"
+          class="hidden text-xs text-blue-600 hover:text-blue-800 underline cursor-pointer">
+          重置自測作答紀錄
+        </button>
+      </div>
+    </div>
+
+    <!-- 題目卡片列表 -->
+    <div id="questions-container" class="space-y-5">
+      <!-- 由 JS 動態渲染 -->
+    </div>
+
+    <!-- 空狀態提示 -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+      <svg class="w-12 h-12 text-slate-300 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+          d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <p class="text-slate-700 font-medium">找不到符合條件的試題</p>
+      <p class="text-sm text-slate-400 mt-1">請嘗試清除搜尋關鍵字、切換科別，或取消「只看標記複習」篩選。</p>
+      <button id="btn-reset-filters" type="button"
+        class="mt-4 px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+        重設所有篩選
+      </button>
+    </div>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-400 no-print">
+    110 年度中等學校教師檢定複習系統 · 標記紀錄自動儲存於您的瀏覽器本機
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 完整題庫資料（110 年度中等學校教師檢定，共 10 題，零刪減）
+    // =========================================================================
+    const SUBJECTS = [
+      { id: 'all', name: '全部科目', badgeClass: 'bg-slate-100 text-slate-700 border-slate-200' },
+      { id: 'philosophy', name: '教育理念與實務', badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+      { id: 'development', name: '學習者發展與適性輔導', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+      { id: 'curriculum', name: '課程教學與評量', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' }
+    ];
+
+    const QUESTIONS = [
+      // ==================== 科別一：教育理念與實務 ====================
+      {
+        id: 'phil-21',
+        subjectId: 'philosophy',
+        subjectName: '教育理念與實務',
+        numberLabel: '第 21 題',
+        subtitle: '',
+        background: '',
+        question: '21. 現行中小學(含附設幼兒園)校內會議，下列哪一種會議的組成方式，其任一性別委員應占委員總數三分之一以上？',
+        options: [
+          { key: 'A', text: '特殊教育推行委員會會議' },
+          { key: 'B', text: '學校課程發展委員會會議' },
+          { key: 'C', text: '性別平等教育委員會會議' },
+          { key: 'D', text: '校園霸凌事件審議小組會議' }
+        ],
+        answer: 'A',
+        answerText: '(A) 特殊教育推行委員會會議',
+        explanationHtml: `
+          <div class="space-y-3">
+            <p class="font-semibold text-slate-800">各類委員會設置單位與性別比例對照表：</p>
+            <div class="table-wrapper rounded-lg border border-slate-200">
+              <table class="min-w-full text-xs sm:text-sm text-left border-collapse">
+                <thead class="bg-slate-100 text-slate-700 font-semibold">
+                  <tr>
+                    <th class="px-3 py-2 border-b border-slate-200 whitespace-nowrap">委員會</th>
+                    <th class="px-3 py-2 border-b border-slate-200 whitespace-nowrap">設置單位</th>
+                    <th class="px-3 py-2 border-b border-slate-200">特殊委員或比例</th>
+                    <th class="px-3 py-2 border-b border-slate-200">性別比例</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">中央性平會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">教育部</td>
+                    <td class="px-3 py-2">專家、民間、學生、實務工作者≥2/3</td>
+                    <td class="px-3 py-2">女性≥1/2；任一性別≥1/3</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">地方性平會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">直轄市、縣市政府</td>
+                    <td class="px-3 py-2">專家、民間、學生、實務工作者≥1/3</td>
+                    <td class="px-3 py-2">女性≥1/2</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">學校性平會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">各級學校</td>
+                    <td class="px-3 py-2">得聘教師、職工、家長、學生及專家</td>
+                    <td class="px-3 py-2">女性≥1/2</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">教評會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">高級中等以下學校</td>
+                    <td class="px-3 py-2">未兼行政或董事教師≥1/2</td>
+                    <td class="px-3 py-2">任一性別≥1/3</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">考核會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">公立高級中等以下學校</td>
+                    <td class="px-3 py-2">每3人至少1名未兼行政教師</td>
+                    <td class="px-3 py-2">任一性別≥1/3</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">學校申評會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">學校</td>
+                    <td class="px-3 py-2">處理申訴</td>
+                    <td class="px-3 py-2">任一性別≥1/3</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">主管機關教師申評會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">主管機關</td>
+                    <td class="px-3 py-2">處理教師申訴</td>
+                    <td class="px-3 py-2">任一性別≥1/3</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">特諮會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">各級主管機關</td>
+                    <td class="px-3 py-2">行政類代表合計≤1/2</td>
+                    <td class="px-3 py-2">任一性別≥1/3</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">鑑輔會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">各級主管機關</td>
+                    <td class="px-3 py-2">行政類代表合計≤1/2</td>
+                    <td class="px-3 py-2">任一性別≥1/3</td>
+                  </tr>
+                  <tr class="bg-indigo-50/60">
+                    <td class="px-3 py-2 font-bold text-indigo-900 whitespace-nowrap">特推會</td>
+                    <td class="px-3 py-2 font-medium text-indigo-900 whitespace-nowrap">學校</td>
+                    <td class="px-3 py-2 text-indigo-900">特教學生及家長代表</td>
+                    <td class="px-3 py-2 font-semibold text-indigo-900">任一性別委員人數不得少於委員總數三分之一</td>
+                  </tr>
+                  <tr>
+                    <td class="px-3 py-2 font-medium text-slate-800 whitespace-nowrap">遴輔會</td>
+                    <td class="px-3 py-2 whitespace-nowrap">辦理技藝教育的國中</td>
+                    <td class="px-3 py-2">7～15人；校長、輔導主任為當然委員</td>
+                    <td class="px-3 py-2">任一性別≥1/3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `,
+        searchText: '中央性平會 地方性平會 學校性平會 教評會 考核會 學校申評會 主管機關教師申評會 特諮會 鑑輔會 特推會 遴輔會 任一性別三分之一 女性二分之一'
+      },
+      {
+        id: 'phil-23',
+        subjectId: 'philosophy',
+        subjectName: '教育理念與實務',
+        numberLabel: '第 23 題',
+        subtitle: '',
+        background: '',
+        question: '23. 依據現行《性別平等教育法》規定，學校應於受理申請或檢舉後完成調查，必要時，得延長之，調查時間最晚應於幾個月之內完成？',
+        options: [
+          { key: 'A', text: '二個月' },
+          { key: 'B', text: '三個月' },
+          { key: 'C', text: '四個月' },
+          { key: 'D', text: '五個月' }
+        ],
+        answer: 'C',
+        answerText: '(C) 四個月',
+        explanationHtml: `
+          <div class="space-y-2.5 text-sm leading-relaxed">
+            <p><strong class="text-slate-900">核心法規與學理深度分析：</strong>本題考查的是臺灣《性別平等教育法》中關於學校受理校園性別事件後，進行調查程序的法定時效與延長限制。依據《性別平等教育法》第 36 條（或校園性侵害性騷擾或性霸凌防治準則）之規定，其調查時效規範如下：</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-slate-900">常態調查時限（二個月）：</strong>學校或主管機關在受理校園性別事件之申請調查或檢舉後，應於二個月之內完成調查。</li>
+              <li><strong class="text-slate-900">延長調查之限制（最長可再延二個月）：</strong>若因案情複雜等必要情況而無法於二個月內完成，得予以延長。但法規對延長有嚴格限制：
+                <ol class="list-decimal pl-5 mt-1 space-y-1">
+                  <li>延長次數：以二次為限。</li>
+                  <li>每次時間：每次不得超過一個月。</li>
+                  <li>告知義務：延長時應通知申請人、檢舉人及行為人。</li>
+                </ol>
+              </li>
+              <li><strong class="text-slate-900">最晚完成時效計算：</strong>常態 2 個月 + 第一次延長 1 個月 + 第二次延長 1 個月 = <strong class="text-indigo-700">最晚 4 個月</strong>。因此，學校調查時間最晚應於「四個月」之內完成。</li>
+            </ul>
+          </div>
+        `,
+        searchText: '性別平等教育法 第36條 校園性侵害性騷擾或性霸凌防治準則 調查時效 延長二次 每次一個月 四個月'
+      },
+      {
+        id: 'phil-25',
+        subjectId: 'philosophy',
+        subjectName: '教育理念與實務',
+        numberLabel: '第 25 題',
+        subtitle: '',
+        background: '甲老師抱怨：「現在的學生越來越難溝通，我實在無法理解他們在想些什麼？」乙老師也說：「我們老師不能老是抱著權威的心態，應把學生當作朋友，相信同學應該會主動參與。」丙老師也幫腔說：「我更希望引導學生勇於表達自我，和學生進行生命問題的思考與對話。」丁老師則補充道：「有時候，若能考慮到學生拒絕與老師溝通的原因，可能是因為他的家庭背景或經濟因素等原因造成的，就比較能以同理心看待他們。」',
+        question: '25. 丁老師的想法較接近下列哪一種教育理念？',
+        options: [
+          { key: 'A', text: '永恆主義(Perennialism)' },
+          { key: 'B', text: '理性主義(Rationalism)' },
+          { key: 'C', text: '批判理論(Critical Theory)' },
+          { key: 'D', text: '精粹主義(Essentialism)' }
+        ],
+        answer: 'C',
+        answerText: '(C) 批判理論(Critical Theory)',
+        explanationHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <div>
+              <p class="font-semibold text-slate-900">一、批判理論 (Critical Theory) 的核心意涵與丁老師想法之契合：</p>
+              <ul class="list-disc pl-5 mt-1 space-y-1.5">
+                <li><strong class="text-slate-900">核心定義：</strong>批判理論（以法蘭克福學派、Freire 的《受壓迫者教育學》及 Giroux 等人的批判教育學為代表）主張教育並非真空、中立的，學校教育往往潛在複製了既有的權力支配、意識型態宰制與社會階級不平等。</li>
+                <li><strong class="text-slate-900">破除個人化歸因，透視社會結構：</strong>丁老師指出學生「拒絕與老師溝通」背後的根源，可能是「家庭背景或經濟因素等原因」。這種思維不將學生的抗拒行徑簡單歸咎於個人的「品性、態度不端或不努力」，而是將其置於社會階級結構、資源分配不公等權力支配脈絡中去理解，此即是批判理論最核心的「解構結構宰制」與「反省社會複製」之觀點。透過此視角，教師才能真正同理弱勢學生在優勢主流文化體制（如學校）中的無力感與抗拒行為。</li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900">二、其他干擾選項之學理對比與排除：</p>
+              <ul class="list-disc pl-5 mt-1 space-y-1.5">
+                <li><strong class="text-slate-900">(B) 理性主義(Rationalism)：</strong>在哲學上主張真理存在於先天的理性直覺與邏輯演繹中，感官經驗是不可靠且次要的（如笛卡兒的「我思故我在」）。在教育上側重邏輯、數學與抽象思辨的訓練，並不著重社會制度、家庭背景、貧富差距或階級壓迫對個體學習與溝通的實質影響。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        searchText: '批判理論 法蘭克福學派 Freire 受壓迫者教育學 Giroux 社會複製 結構宰制 家庭背景 經濟因素 理性主義 笛卡兒'
+      },
+
+      // ==================== 科別二：學習者發展與適性輔導 ====================
+      {
+        id: 'dev-1',
+        subjectId: 'development',
+        subjectName: '學習者發展與適性輔導',
+        numberLabel: '第 1 題',
+        subtitle: '',
+        background: '',
+        question: '1. 根據布朗費布納(U. Bronfenbrenner)的生態系統論，教育工作者必須重視家庭對青少年成長之影響。此觀點指出下列哪一個系統的重要性？',
+        options: [
+          { key: 'A', text: '外系統(exosystem)' },
+          { key: 'B', text: '中系統(mesosystem)' },
+          { key: 'C', text: '微系統(microsystem)' },
+          { key: 'D', text: '巨系統(macrosystem)' }
+        ],
+        answer: 'C',
+        answerText: '(C) 微系統(microsystem)',
+        explanationHtml: `
+          <div class="space-y-2.5 text-sm leading-relaxed">
+            <p>生態系統論（Ecological Systems Theory）主張個體的發展深受其所處的多重環境系統交互作用影響。由內而外分為：</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-emerald-800">微系統（Microsystem）：</strong>指個體最直接接觸、產生面對面互動的立即環境，如家庭、學校、同儕團體與鄰里。題幹中強調的「家庭對青少年成長之影響」，家庭即是青少年每日生活最直接互動的核心場所，故屬於微系統範疇。</li>
+              <li><strong class="text-slate-900">中系統（Mesosystem）：</strong>指兩個或多個微系統之間的關聯與互動（如親師合作、家庭與學校的溝通）。</li>
+              <li><strong class="text-slate-900">外系統（Exosystem）：</strong>指個體雖未直接參與，但該環境所做出的決策會間接影響個體的系統（如父母的工作職場、社區資源、教育局政策）。</li>
+              <li><strong class="text-slate-900">巨系統（Macrosystem）：</strong>指個體所處社會的文化、價值觀、法律制度、意識形態或社會階級等宏觀系統。</li>
+            </ul>
+          </div>
+        `,
+        searchText: '布朗費布納 Bronfenbrenner 生態系統論 微系統 中系統 外系統 巨系統 家庭 青少年'
+      },
+      {
+        id: 'dev-24',
+        subjectId: 'development',
+        subjectName: '學習者發展與適性輔導',
+        numberLabel: '第 24 題',
+        subtitle: '',
+        background: '',
+        question: '24. 張老師利用導師時間，請同學發表自己對於學習的想法。成績欠佳的小華說：「我爸爸說『社會大學比較實用』，學校學的都不實用，花力氣背死知識是白費工，要用再學就好了。他國中都沒拿到畢業證書，現在賺很多錢、過很好的生活。我越來越不覺得自己是讀書的料，或許我應該早點到業界學習，學習一技之長，累積實務經驗。」下列何者較能充分解釋小華的學習動機？',
+        options: [
+          { key: 'A', text: '自我跛足(self-defeating)' },
+          { key: 'B', text: '自我效能論(self-efficacy theory)' },
+          { key: 'C', text: '需求層次論(hierarchy of needs)' },
+          { key: 'D', text: '期望價值論(expectancy-value theory)' }
+        ],
+        answer: 'D',
+        answerText: '(D) 期望價值論(expectancy-value theory)',
+        explanationHtml: `
+          <div class="space-y-2.5 text-sm leading-relaxed">
+            <p>期望價值論（Expectancy-Value Theory）主張個體的成就行為與動機，是由「對成功的期望（Expectancy of success）」與「對任務所賦予的價值（Value of the task）」兩者乘積共同決定：</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-slate-900">成功期望（Expectancy）：</strong>指個體評估自己能否成功完成該任務的信念。小華坦言：「我越來越不覺得自己是讀書的料」，反映出他在學校學術領域的成功期望極低。</li>
+              <li><strong class="text-slate-900">任務價值（Task Value）：</strong>指個體對該活動重要性、實用性、興趣或代價的評估。小華引述父親觀點：「學校學的都不實用，花力氣背死知識是白費工」，這說明他對學校學科知識所賦予的實用價值與獲得價值極低。</li>
+            </ul>
+            <p>由於小華在學業的「成功期望」與「任務價值」兩端皆呈極低評價，導致其學校學習動機低下，進而傾向提早進入業界。因此，本題以期望價值論的學理框架能獲得最為透徹、充分的解釋。</p>
+          </div>
+        `,
+        searchText: '期望價值論 成功期望 任務價值 學習動機 社會大學 讀書的料 自我效能 自我跛足'
+      },
+      {
+        id: 'dev-25',
+        subjectId: 'development',
+        subjectName: '學習者發展與適性輔導',
+        numberLabel: '第 25 題',
+        subtitle: '',
+        background: '',
+        question: '25. 在閱讀時，張老師教導小玲如何問自己問題，讓自己讀懂，同時也教她要跟自己說：「為了確認我是不是已經了解文章的意義，要問自己幾個問題，看我能不能回答出來。」張老師主要運用哪一種閱讀教學策略？',
+        options: [
+          { key: 'A', text: '摘要教學' },
+          { key: 'B', text: '理解監控' },
+          { key: 'C', text: '交互教學' },
+          { key: 'D', text: '前導組織' }
+        ],
+        answer: 'B',
+        answerText: '(B) 理解監控',
+        explanationHtml: `
+          <div class="space-y-2.5 text-sm leading-relaxed">
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-emerald-800">理解監控（Comprehension Monitoring）：</strong>是後設認知（Metacognition）策略在閱讀理解中的核心應用。它指讀者在閱讀過程中，能主動、自發地扮演監督者的角色，隨時檢視與評估自己「是否讀懂、是否掌握文章主旨」，並在發現理解偏差時及時採取補救措施。</li>
+              <li>題幹中，教師教導小玲「如何問自己問題，讓自己讀懂」，以及進行自我對話：「為了確認我是不是已經了解文章的意義，要問自己幾個問題，看我能不能回答出來」。這種透過自我提問（Self-questioning）來評估自身理解狀態、監控認知歷程的具體作法，即是典型的理解監控策略。</li>
+              <li><strong class="text-slate-900">干擾選項排除：</strong>(C) 交互教學法（Reciprocal Teaching）雖包含提問與監控，但其更強調在小組中透過同儕輪流扮演小老師的社會互動學習歷程，而本題純粹聚焦於個體內在的自主閱讀理解與認知監控，故選 (B) 最為精確。</li>
+            </ul>
+          </div>
+        `,
+        searchText: '理解監控 後設認知 自我提問 閱讀教學策略 交互教學 摘要教學 前導組織'
+      },
+
+      // ==================== 科別三：課程教學與評量 ====================
+      {
+        id: 'curr-5',
+        subjectId: 'curriculum',
+        subjectName: '課程教學與評量',
+        numberLabel: '第 5 題',
+        subtitle: '形成性評量的核心特徵',
+        background: '',
+        question: '5. 王老師掌握學生特定範圍的學習狀況，並使用評量結果來改進教學。此種評量為下列何者？',
+        options: [
+          { key: 'A', text: '診斷性評量' },
+          { key: 'B', text: '安置性評量' },
+          { key: 'C', text: '形成性評量' },
+          { key: 'D', text: '總結性評量' }
+        ],
+        answer: 'C',
+        answerText: '(C) 形成性評量',
+        explanationHtml: `
+          <div class="space-y-2.5 text-sm leading-relaxed">
+            <p class="font-semibold text-slate-900">診斷評量：找病因 → 為什麼不會？；形成性評量：看進度 → 現在學會多少？</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>「找出學習困難的原因」→ 🩺 診斷評量</li>
+              <li>「提供回饋、改進教學」→ 🔄 <strong class="text-amber-800">形成性評量</strong></li>
+              <li>「決定學生是否達到學習目標／課程結束後」→ 🏁 總結性評量</li>
+              <li>「安置、分班、了解學生起點能力」→ 📍 安置評量</li>
+            </ul>
+          </div>
+        `,
+        searchText: '形成性評量 診斷性評量 安置性評量 總結性評量 改進教學 回饋 學習困難'
+      },
+      {
+        id: 'curr-11',
+        subjectId: 'curriculum',
+        subjectName: '課程教學與評量',
+        numberLabel: '第 11 題',
+        subtitle: '社會領域綱要之學科結構表徵',
+        background: '',
+        question: '11. 社會學習領域課程綱要中提到：「因果、互動、結構是分析歷史變遷的重要概念。」此一敘述所表徵的是下列何者？',
+        options: [
+          { key: 'A', text: '事實(fact)' },
+          { key: 'B', text: '概念(concept)' },
+          { key: 'C', text: '通則(generalization)' },
+          { key: 'D', text: '理論(theory)' }
+        ],
+        answer: 'C',
+        answerText: '(C) 通則(generalization)',
+        explanationHtml: `
+          <div class="text-sm leading-relaxed">
+            <p><strong class="text-amber-800">通則</strong>是「一條一般規律」；<strong class="text-slate-900">理論</strong>是「很多概念＋通則組成的完整解釋系統」。</p>
+          </div>
+        `,
+        searchText: '通則 概念 事實 理論 社會學習領域 歷史變遷 因果 互動 結構'
+      },
+      {
+        id: 'curr-13',
+        subjectId: 'curriculum',
+        subjectName: '課程教學與評量',
+        numberLabel: '第 13 題',
+        subtitle: '泰勒 (R. Tyler) 課程組織之「繼續性」原則',
+        background: '',
+        question: '13. 下列關於英語文課程的敘述，何者符合課程設計中的「繼續性(continuity)」原則？',
+        options: [
+          { key: 'A', text: '單元內容編排從單字、句型再到篇章' },
+          { key: 'B', text: '將課文中的主題連結其他學科的內容' },
+          { key: 'C', text: '每單元都包含聽、說、讀、寫的技能' },
+          { key: 'D', text: '單元內容包含先前單元的單字和句型' }
+        ],
+        answer: 'D',
+        answerText: '(D) 單元內容包含先前單元的單字和句型',
+        explanationHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <div class="p-3 rounded-lg bg-amber-50/70 border border-amber-200/80">
+              <p class="font-semibold text-amber-900 mb-1">核心口訣：</p>
+              <ul class="list-disc pl-5 space-y-1 text-amber-950">
+                <li>「反覆練習、持續接觸」→ <strong>繼續性</strong></li>
+                <li>「由簡而繁、由具體而抽象」→ <strong>順序性</strong></li>
+                <li>「跨學科、不同領域互相連結」→ <strong>統整性</strong></li>
+              </ul>
+            </div>
+            <div>
+              <p class="font-semibold text-slate-900 mb-1">泰勒提出課程組織的三大核心規準對照：</p>
+              <ul class="list-disc pl-5 space-y-1.5">
+                <li><strong class="text-amber-800">繼續性 (Continuity)：</strong>指重要、核心的課程內容在不同階段、不同時間點的「直線式重複出現（橫向/縱向的重複出現）」，以加深學習印象並提供反覆練習與熟練的機會。選項 (D)「單元內容包含先前單元的單字和句型」，即是將已學過的核心重點在後續教學中「重複呈現」，使概念得以持續強化，完全符合繼續性原則。</li>
+                <li><strong class="text-slate-900">(A) 順序性 (Sequence)：</strong>指課程內容的組織應由淺入深、由簡入繁、由具體到抽象。後續的學習雖建基於先前的基礎上，但內容是持續在廣度與深度上「加深加廣」，而非單純重複（如：從單字、句型再到篇章，即為順序性之實踐）。</li>
+                <li><strong class="text-slate-900">(B) 統整性 (Integration)：</strong>指橫向課程內容之間的互相關聯性，強調打破學科藩籬，將不同領域、不同學科的學習經驗或主題進行橫向連結，使學習者獲得完整的知識拼圖（如：課文主題連結其他學科，屬於統整性）。</li>
+                <li><strong class="text-slate-900">(C)</strong> 屬於語言教學中聽說讀寫能力的「均衡發展與多元融合設計」，不符合繼續性的重複性核心特點。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        searchText: '泰勒 Tyler 課程組織 繼續性 順序性 統整性 反覆練習 重複呈現 英語文'
+      },
+      {
+        id: 'curr-16',
+        subjectId: 'curriculum',
+        subjectName: '課程教學與評量',
+        numberLabel: '第 16 題',
+        subtitle: '古德拉 (J. Goodlad) 課程層次之落差分析',
+        background: '',
+        question: '16. 李老師和夥伴教師共同備課時，發現自己隨性地配合學校活動指定作文題目，似乎沒有依據課程綱要來發展學生的寫作能力。李老師的情況反映哪兩種課程的落差？',
+        options: [
+          { key: 'A', text: '理想課程和知覺課程' },
+          { key: 'B', text: '運作課程和經驗課程' },
+          { key: 'C', text: '正式課程和知覺課程' },
+          { key: 'D', text: '正式課程和運作課程' }
+        ],
+        answer: 'D',
+        answerText: '(D) 正式課程和運作課程',
+        explanationHtml: `
+          <div class="space-y-3 text-sm leading-relaxed">
+            <p>古德拉提出課程運作的五個不同層次，用以探討課程推動中各節點的落差現象：</p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li><strong class="text-amber-800">正式課程 (Formal Curriculum)：</strong>指由教育行政機關、學校或課程專家委員會，依據法定程序所頒布的課程綱要、教學計畫、課程標準或官方教科書。題幹中的「依據課程綱要發展寫作能力」即代表正式課程。</li>
+              <li><strong class="text-amber-800">運作課程 (Operational Curriculum)：</strong>指教師在教學實務現場、課堂中實際實施、運作與講授的課程內容與實際指定的作業任務。題幹中李老師「隨性配合學校活動指定作文題目」代表他在現場課堂中的實際教學運作，即為運作課程。</li>
+            </ul>
+            <p>因此，當李老師發現自己的實際課堂指定作為（運作課程）偏離並隨性脫離了課程綱要的要求（正式課程）時，此現象反映了正式課程與運作課程之間的落差。</p>
+            <div>
+              <p class="font-semibold text-slate-900 mb-1">其他層次對照：</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li><strong class="text-slate-900">理想課程 (Ideational)：</strong>專家學者基於教育理念、哲學思維所倡導與設計的理想化課程。</li>
+                <li><strong class="text-slate-900">知覺課程 (Perceived)：</strong>教師個人在心智中所認知、解讀與理解到的課程意涵（教師「以為」要教什麼）。</li>
+                <li><strong class="text-slate-900">經驗課程 (Experiential)：</strong>學生在課堂結束後，實質在心中體驗、知覺並內化習得的學習經驗與感受。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        searchText: '古德拉 Goodlad 課程層次 正式課程 運作課程 理想課程 知覺課程 經驗課程 課程綱要'
+      }
+    ];
+
+    // =========================================================================
+    // 2. 應用程式狀態管理
+    // =========================================================================
+    const STORAGE_KEY = 'ntce_110_bookmarks_v1';
+
+    let state = {
+      activeSubject: 'all',
+      searchQuery: '',
+      onlyBookmarked: false,
+      globalShowAnswers: true, // 預設顯示答案與解析（複習模式）
+      openMap: {},             // 個別題目是否展開解析 { [questionId]: boolean }
+      userAnswers: {},         // 自測模式下使用者的作答 { [questionId]: 'A' | 'B' | 'C' | 'D' }
+      bookmarks: loadBookmarks()
+    };
+
+    // 初始化所有題目為展開狀態
+    QUESTIONS.forEach(q => {
+      state.openMap[q.id] = true;
+    });
+
+    function loadBookmarks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return new Set(parsed);
+        }
+      } catch (e) {
+        console.warn('無法讀取 localStorage 標記資料:', e);
+      }
+      return new Set();
+    }
+
+    function saveBookmarks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...state.bookmarks]));
+      } catch (e) {
+        console.warn('無法寫入 localStorage 標記資料:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. DOM 元素參照
+    // =========================================================================
+    const subjectTabsEl = document.getElementById('subject-tabs');
+    const searchInputEl = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('btn-clear-search');
+    const bookmarkFilterBtn = document.getElementById('btn-bookmark-filter');
+    const bookmarkCountEl = document.getElementById('bookmark-count');
+    const questionsContainerEl = document.getElementById('questions-container');
+    const emptyStateEl = document.getElementById('empty-state');
+    const statusSummaryEl = document.getElementById('status-summary');
+    const modeIndicatorEl = document.getElementById('mode-indicator');
+    const resetQuizBtn = document.getElementById('btn-reset-quiz');
+
+    // =========================================================================
+    // 4. 篩選與渲染函式
+    // =========================================================================
+    function getSubjectBadgeClass(subjectId) {
+      const found = SUBJECTS.find(s => s.id === subjectId);
+      return found ? found.badgeClass : 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    function getFilteredQuestions() {
+      const qLower = state.searchQuery.trim().toLowerCase();
+      return QUESTIONS.filter(item => {
+        if (state.activeSubject !== 'all' && item.subjectId !== state.activeSubject) {
+          return false;
+        }
+        if (state.onlyBookmarked && !state.bookmarks.has(item.id)) {
+          return false;
+        }
+        if (qLower) {
+          const haystack = [
+            item.subjectName,
+            item.numberLabel,
+            item.subtitle,
+            item.background,
+            item.question,
+            item.options.map(o => o.text).join(' '),
+            item.answerText,
+            item.searchText
+          ].join(' ').toLowerCase();
+          return haystack.includes(qLower);
+        }
+        return true;
+      });
+    }
+
+    function renderTabs() {
+      subjectTabsEl.innerHTML = SUBJECTS.map(subj => {
+        const count = subj.id === 'all'
+          ? QUESTIONS.length
+          : QUESTIONS.filter(q => q.subjectId === subj.id).length;
+        const isActive = state.activeSubject === subj.id;
+        const activeClasses = isActive
+          ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900';
+
+        return `
+          <button type="button" data-subject="${subj.id}" role="tab" aria-selected="${isActive}"
+            class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border transition cursor-pointer ${activeClasses}">
+            ${subj.name} <span class="ml-1 opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function updateBookmarkUI() {
+      bookmarkCountEl.textContent = state.bookmarks.size;
+      if (state.onlyBookmarked) {
+        bookmarkFilterBtn.classList.add('bg-amber-50', 'border-amber-400', 'text-amber-800');
+        bookmarkFilterBtn.classList.remove('bg-white', 'border-slate-300', 'text-slate-700');
+      } else {
+        bookmarkFilterBtn.classList.remove('bg-amber-50', 'border-amber-400', 'text-amber-800');
+        bookmarkFilterBtn.classList.add('bg-white', 'border-slate-300', 'text-slate-700');
+      }
+    }
+
+    function updateModeUI() {
+      const answeredCount = Object.keys(state.userAnswers).length;
+      if (state.globalShowAnswers) {
+        modeIndicatorEl.textContent = '目前模式：複習模式（顯示答案）';
+        modeIndicatorEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-medium text-xs';
+      } else {
+        modeIndicatorEl.textContent = '目前模式：自測模式（點擊選項判斷對錯）';
+        modeIndicatorEl.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 font-medium text-xs';
+      }
+      resetQuizBtn.classList.toggle('hidden', answeredCount === 0);
+    }
+
+    function renderQuestions() {
+      const filtered = getFilteredQuestions();
+      statusSummaryEl.textContent = `顯示 ${filtered.length} / ${QUESTIONS.length} 題`;
+
+      if (filtered.length === 0) {
+        questionsContainerEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+
+      questionsContainerEl.innerHTML = filtered.map(q => {
+        const isBookmarked = state.bookmarks.has(q.id);
+        const isOpen = !!state.openMap[q.id];
+        const userChoice = state.userAnswers[q.id];
+        const hasAnswered = Boolean(userChoice);
+        const isCorrectAnswer = userChoice === q.answer;
+        const badgeClass = getSubjectBadgeClass(q.subjectId);
+
+        // 渲染選項
+        const optionsHtml = q.options.map(opt => {
+          const isThisCorrect = opt.key === q.answer;
+          const isThisSelected = userChoice === opt.key;
+
+          let btnStyle = 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300';
+          let iconHtml = '';
+
+          if (isOpen || hasAnswered) {
+            if (isThisCorrect) {
+              btnStyle = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-medium';
+              iconHtml = `<span class="ml-auto text-emerald-600 font-bold text-xs sm:text-sm shrink-0">✓ 正確答案</span>`;
+            } else if (isThisSelected && !isThisCorrect) {
+              btnStyle = 'bg-rose-50 border-rose-400 text-rose-900';
+              iconHtml = `<span class="ml-auto text-rose-600 font-bold text-xs sm:text-sm shrink-0">✗ 您的選擇</span>`;
+            }
+          }
+
+          return `
+            <button type="button"
+              data-action="select-option"
+              data-qid="${q.id}"
+              data-opt="${opt.key}"
+              class="option-btn ${isThisCorrect ? 'is-correct-print' : ''} w-full text-left px-3.5 py-2.5 rounded-xl border transition flex items-start sm:items-center gap-2.5 text-sm sm:text-base cursor-pointer ${btnStyle}">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full text-xs font-bold shrink-0 mt-0.5 sm:mt-0 ${
+                (isOpen || hasAnswered) && isThisCorrect
+                  ? 'bg-emerald-600 text-white'
+                  : (isThisSelected && !isThisCorrect ? 'bg-rose-600 text-white' : 'bg-slate-100 text-slate-700')
+              }">${opt.key}</span>
+              <span class="leading-snug">${opt.text}</span>
+              ${iconHtml}
+            </button>
+          `;
+        }).join('');
+
+        // 自測即時回饋橫幅
+        let feedbackHtml = '';
+        if (hasAnswered) {
+          feedbackHtml = isCorrectAnswer
+            ? `<div class="mt-3 px-3.5 py-2 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium flex items-center justify-between no-print">
+                <span>🎉 答對了！標準答案為 ${q.answerText}</span>
+                ${!isOpen ? `<button type="button" data-action="toggle-answer" data-qid="${q.id}" class="underline font-semibold cursor-pointer">展開深度解析</button>` : ''}
+              </div>`
+            : `<div class="mt-3 px-3.5 py-2 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs sm:text-sm font-medium flex items-center justify-between no-print">
+                <span>❌ 答錯了，您選了 (${userChoice})，標準答案為 ${q.answerText}</span>
+                ${!isOpen ? `<button type="button" data-action="toggle-answer" data-qid="${q.id}" class="underline font-semibold cursor-pointer">查看解析</button>` : ''}
+              </div>`;
+        }
+
+        return `
+          <article class="question-card bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 transition">
+            <!-- 卡片頂部標籤與標記按鈕 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold border ${badgeClass}">
+                  ${q.subjectName}
+                </span>
+                <span class="text-xs sm:text-sm font-bold text-slate-700">${q.numberLabel}</span>
+                ${q.subtitle ? `<span class="text-xs sm:text-sm text-slate-500">· ${q.subtitle}</span>` : ''}
+              </div>
+
+              <button type="button" data-action="toggle-bookmark" data-qid="${q.id}"
+                class="no-print inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium border transition cursor-pointer ${
+                  isBookmarked
+                    ? 'bg-amber-50 border-amber-300 text-amber-800'
+                    : 'bg-white border-slate-200 text-slate-500 hover:text-amber-700 hover:border-amber-300'
+                }">
+                <svg class="w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-400 text-amber-500' : 'text-slate-400'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+                ${isBookmarked ? '已標記待加強' : '標記待加強'}
+              </button>
+            </div>
+
+            <!-- 題組背景（若有） -->
+            ${q.background ? `
+              <div class="mb-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+                <span class="font-bold text-slate-900">【題組背景】</span>${q.background}
+              </div>
+            ` : ''}
+
+            <!-- 題幹 -->
+            <h2 class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-4">
+              ${q.question}
+            </h2>
+
+            <!-- 選項列表 -->
+            <div class="grid grid-cols-1 gap-2.5">
+              ${optionsHtml}
+            </div>
+
+            <!-- 自測即時回饋 -->
+            ${feedbackHtml}
+
+            <!-- 獨立顯示/隱藏解析按鈕 -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between no-print">
+              <button type="button" data-action="toggle-answer" data-qid="${q.id}"
+                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition cursor-pointer ${
+                  isOpen
+                    ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    : 'bg-slate-900 text-white hover:bg-slate-800'
+                }">
+                <svg class="w-4 h-4 transition-transform ${isOpen ? 'rotate-180' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+                ${isOpen ? '隱藏答案與解析' : '顯示答案與解析'}
+              </button>
+              <span class="text-xs text-slate-400">
+                ${isOpen ? '' : '點擊上方選項可直接進行自我測驗'}
+              </span>
+            </div>
+
+            <!-- 標準答案與深度解析區塊 -->
+            <div class="explanation-box mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-slate-700 ${isOpen ? 'block' : 'hidden'}">
+              <div class="flex items-center gap-2 pb-2.5 mb-3 border-b border-slate-200">
+                <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold">標準答案</span>
+                <span class="font-bold text-slate-900 text-sm sm:text-base">${q.answerText}</span>
+              </div>
+              <div class="text-slate-700">
+                ${q.explanationHtml}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderTabs();
+      updateBookmarkUI();
+      updateModeUI();
+      renderQuestions();
+    }
+
+    // =========================================================================
+    // 5. 事件監聽器綁定
+    // =========================================================================
+    // 科別分頁點擊
+    subjectTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-subject]');
+      if (!btn) return;
+      state.activeSubject = btn.dataset.subject;
+      renderAll();
+    });
+
+    // 即時搜尋
+    searchInputEl.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      renderQuestions();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderQuestions();
+      searchInputEl.focus();
+    });
+
+    // 只看標記篩選切換
+    bookmarkFilterBtn.addEventListener('click', () => {
+      state.onlyBookmarked = !state.onlyBookmarked;
+      renderAll();
+    });
+
+    // 全部顯示答案與解析
+    document.getElementById('btn-show-all').addEventListener('click', () => {
+      state.globalShowAnswers = true;
+      QUESTIONS.forEach(q => { state.openMap[q.id] = true; });
+      updateModeUI();
+      renderQuestions();
+    });
+
+    // 全部隱藏（自測模式）
+    document.getElementById('btn-hide-all').addEventListener('click', () => {
+      state.globalShowAnswers = false;
+      state.userAnswers = {};
+      QUESTIONS.forEach(q => { state.openMap[q.id] = false; });
+      updateModeUI();
+      renderQuestions();
+    });
+
+    // 重置自測作答紀錄
+    resetQuizBtn.addEventListener('click', () => {
+      state.userAnswers = {};
+      updateModeUI();
+      renderQuestions();
+    });
+
+    // 列印講義
+    document.getElementById('btn-print').addEventListener('click', () => {
+      window.print();
+    });
+
+    // 重設所有篩選（空狀態按鈕）
+    document.getElementById('btn-reset-filters').addEventListener('click', () => {
+      state.activeSubject = 'all';
+      state.searchQuery = '';
+      state.onlyBookmarked = false;
+      searchInputEl.value = '';
+      clearSearchBtn.classList.add('hidden');
+      renderAll();
+    });
+
+    // 題目卡片事件委派（選項作答、展開解析、標記待加強）
+    questionsContainerEl.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+
+      const action = target.dataset.action;
+      const qid = target.dataset.qid;
+
+      if (action === 'toggle-bookmark') {
+        if (state.bookmarks.has(qid)) {
+          state.bookmarks.delete(qid);
+        } else {
+          state.bookmarks.add(qid);
+        }
+        saveBookmarks();
+        updateBookmarkUI();
+        renderQuestions();
+      } else if (action === 'toggle-answer') {
+        state.openMap[qid] = !state.openMap[qid];
+        renderQuestions();
+      } else if (action === 'select-option') {
+        const optKey = target.dataset.opt;
+        // 僅在尚未展開解析時記錄互動自測作答，或允許重新點選確認
+        if (!state.openMap[qid]) {
+          state.userAnswers[qid] = optKey;
+          updateModeUI();
+          renderQuestions();
+        }
+      }
+    });
+
+    // 初始渲染
+    renderAll();
+  </script>
+</body>
+</html>
